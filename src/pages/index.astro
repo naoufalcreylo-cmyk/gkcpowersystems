@@ -1,276 +1,95 @@
 ---
-import Base from "../layouts/Base.astro";
-import Fig from "../components/Fig.astro";
-import PhotoEssay from "../components/PhotoEssay.astro";
-import { company } from "../config";
-
-const trades = [
-  {
-    href: "/expertises/courant-fort/",
-    name: "Courant fort",
-    plain: "L’énergie électrique du bâtiment",
-    scope: "Distribuer l’électricité et maintenir l’alimentation des équipements essentiels.",
-    items: ["Postes de transformation et cellules HTA", "Tableau général basse tension (TGBT) et tableaux divisionnaires", "Protections et sélectivité", "Groupes électrogènes, onduleurs, inverseurs de source", "Éclairage normal et de sécurité"],
-    photo: "cellules-hta-disjoncteur" as const,
-  },
-  {
-    href: "/expertises/courant-faible/",
-    name: "Courant faible",
-    plain: "Sûreté, communication et automatismes",
-    scope: "Contrôler les accès, détecter les incidents et relier les équipements.",
-    items: ["Contrôle d’accès et interphonie", "Détection d’intrusion et vidéosurveillance", "Détection incendie", "Câblage informatique, fibre optique, Wi-Fi", "Domotique et automatismes"],
-    photo: "poste-supervision-video" as const,
-  },
-  {
-    href: "/expertises/fluides/",
-    name: "Fluides",
-    plain: "Eau, air et température",
-    scope: "Distribuer l’eau, ventiler les locaux et réguler la température.",
-    items: ["Plomberie, sanitaires, chauffe-eau", "Surpression, pompage et relevage", "Arrosage automatique", "Ventilation (VMC) et traitement d’air", "Climatisation : split, multi-split, VRV"],
-    photo: "clim-unites-exterieures" as const,
-  },
-];
-
-const needs = [
-  {
-    q: "Vous préparez un bâtiment neuf",
-    a: "Nous partons de vos plans : bilan de puissance, dimensionnement, schémas et coordination entre électricité, sûreté et fluides avant le chantier.",
-    href: "/contact/?besoin=neuf",
-    more: { href: "/entreprise/#methode", label: "Notre méthode" },
-  },
-  {
-    q: "Une installation existante vous inquiète",
-    a: "Déclenchements, échauffements, coffrets exposés : une visite, des mesures et un relevé des points critiques, puis un plan d’action par priorité.",
-    href: "/contact/?besoin=diagnostic",
-    more: { href: "/realisations/diagnostic-electrique/", label: "Exemple de diagnostic" },
-  },
-  {
-    q: "De l’eau dans un local technique",
-    a: "Détection de niveau, pompes, coffrets de commande et refoulement : nous mettons l’eau à distance des équipements électriques.",
-    href: "/contact/?besoin=eau",
-    more: { href: "/realisations/pompage-tanger/", label: "Le cas de Tanger" },
-  },
-  {
-    q: "Vous voulez planifier la maintenance",
-    a: "Contrôles périodiques des tableaux, des protections et des équipements, dépannage et suivi écrit des interventions.",
-    href: "/contact/?besoin=maintenance",
-    more: { href: "/secteurs/", label: "Selon votre type de site" },
-  },
+import Site from "../layouts/Site.astro";
+import Illus from "../components/Illus.astro";
+import Figure from "../components/Figure.astro";
+import StepSequence from "../components/StepSequence.astro";
+import Timeline from "../components/Timeline.astro";
+import CtaBand from "../components/CtaBand.astro";
+import CaseThumb from "../components/CaseThumb.astro";
+import MapMorocco from "../components/MapMorocco.astro";
+import { illus } from "../data/illus";
+import { expertises, allSubs, needs, cases } from "../data/site";
+import { references } from "../data/private";
+import { PREVIEW_ZONE } from "../config";
+const [cf, cfa, fl] = expertises;
+const others = ["diagnostic-electrique", "climatisation"].map((s) => cases.find((c) => c.slug === s)!);
+const path6 = [
+  { h: "Visite et analyse", d: "Un relevé du site et de ses contraintes." }, { h: "Étude et dimensionnement", d: "Des calculs, des plans, des choix expliqués." }, { h: "Installation", d: "Des circuits et des réseaux repérés." },
+  { h: "Essais et contrôles", d: "Des mesures, puis les corrections nécessaires." }, { h: "Réception", d: "Les documents et une prise en main." }, { h: "Maintenance", d: "Un suivi écrit des interventions." },
 ];
 ---
-<Base
-  title="GKC Power Systems · Électricité, sûreté et fluides du bâtiment à Casablanca"
-  description="Basée à Casablanca, GKC Power Systems étudie, installe et entretient les équipements électriques, les systèmes de sécurité et les réseaux de fluides de vos bâtiments."
->
-  <!-- Ouverture -->
-  <section class="opening" aria-labelledby="titre">
-    <div class="wrap">
-      <div class="grid opening__band">
-        <h1 id="titre" class="opening__title"><span>Électricité, sûreté</span> <span>et fluides du bâtiment</span></h1>
-        <div class="opening__intro">
-          <p>Basée à Casablanca, GKC Power Systems étudie, installe et entretient les équipements électriques, les systèmes de sécurité et les réseaux de fluides de vos bâtiments.</p>
-          <p class="opening__links">
-            <a class="textlink" href="#interventions">Voir les interventions <span class="arrow" aria-hidden="true">↓</span></a>
-            <span class="opening__call">ou appelez le <a href={company.phones[0].href} data-track="contact_click" data-track-label="tel_hero">{company.phones[0].label}</a></span>
-          </p>
-        </div>
-      </div>
-      <div class="grid opening__photos">
-        <Fig name="galerie-technique-process" fill priority class="opening__main" tag="Photo de chantier" sizes="(max-width: 720px) 100vw, (max-width: 1360px) 66vw, 840px" />
-        <Fig name="pose-chemin-de-cables" fill class="opening__side" sizes="(max-width: 720px) 0px, 400px" />
-      </div>
+<Site title="GKC Power Systems | Électricité, sûreté et fluides du bâtiment" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité et des réseaux de fluides du bâtiment.">
+  <section class="hero">
+    <div class="hero__img"><Illus name="salle-tgbt" priority /></div>
+    <div class="wrap hero__in">
+      <p class="mono mono--brass">Casablanca · Électricité · Sûreté · Fluides</p>
+      <h1>Électricité, sûreté et fluides du bâtiment</h1>
+      <p class="lead">GKC Power Systems étudie, installe et entretient les équipements électriques, les systèmes de sécurité et les réseaux de fluides de vos bâtiments.</p>
+      <p class="hero__a"><a class="btn" href="/contact/" data-track="contact_click" data-track-label="hero">Parler de votre projet</a><a class="go" href="/realisations/">Voir nos réalisations</a></p>
     </div>
+    <p class="mono hero__c">{illus("salle-tgbt").caption} (illustration)</p>
   </section>
 
-  <!-- Récit de terrain -->
-  <section class="story bg-mineral" id="interventions" aria-labelledby="story-title">
-    <div class="wrap">
-      <div class="grid">
-        <div class="story__head">
-          <p class="kicker">Intervention · Tanger</p>
-          <h2 id="story-title">À Tanger, évacuer l’eau au voisinage des installations électriques</h2>
-        </div>
-      </div>
-      <div class="grid story__body">
-        <div class="story__text">
-          <p class="lead">Après de fortes pluies, l’eau s’est accumulée dans plusieurs zones du site. GKC a installé un système de pompage qui se déclenche selon le niveau d’eau.</p>
-          <p>Sur ce complexe résidentiel et hôtelier, des chambres de tirage étaient partiellement inondées, à proximité d’équipements électriques. Il fallait évacuer l’eau, réduire l’humidité autour des équipements et rendre le site de nouveau accessible pour la suite des contrôles.</p>
-          <Fig name="pompage-vanne" ratio="722 / 424" class="story__tall" sizes="(max-width: 960px) 100vw, 360px" />
-          <a class="textlink" href="/realisations/pompage-tanger/" data-track="case_open" data-track-label="pompage-tanger">Voir le système de pompage <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <div class="story__essay">
-          <PhotoEssay
-            id="essai-pompage"
-            title="Le système de pompage en trois étapes"
-            steps={[
-              { label: "Détecter le niveau", name: "pompage-flotteur-corde", caption: "Les flotteurs commandent le démarrage des pompes selon le niveau d’eau." },
-              { label: "Commander les pompes", name: "pompage-coffrets", caption: "Les coffrets de commande pilotent et protègent les pompes ; leurs voyants signalent l’état de chaque pompe." },
-              { label: "Évacuer l’eau", name: "pompage-deux-pompes", caption: "Les pompes submersibles refoulent l’eau par leurs colonnes vers le réseau d’évacuation." },
-            ]}
-          />
-        </div>
-      </div>
+  <nav class="trio" aria-label="Nos trois métiers"><div class="wrap">{expertises.map((e) => <a href={`/expertises/${e.slug}/`}><span class="mono mono--brass">{e.n}</span><b>{e.name}</b><span class="trio__d">{e.line}</span></a>)}</div></nav>
+
+  <section class="sec proof" aria-labelledby="proof-t"><div class="wrap g12">
+    <div class="proof__f"><Figure name="poste-raccordement" ratio="4 / 5" fig="FIG. 01" caption="Raccordement d’un transformateur MT/BT. Photo de chantier." sizes="(max-width: 860px) 92vw, 552px" pos="30% 60%" /></div>
+    <div class="proof__t" data-reveal>
+      <p class="mono mono--brass">Réalisation · Moyenne tension</p>
+      <h2 id="proof-t">Le travail qui compte se fait capot ouvert</h2>
+      <p class="lead">Un transformateur mis en place, des cellules moyenne tension montées puis raccordées, un local prêt à être contrôlé.</p>
+      <p class="sub">Sur ce poste, le geste a été photographié étape par étape. On y voit ce qui a été posé, où, et dans quel ordre.</p>
+      <a class="go" href="/realisations/poste-mt-bt/" data-track="case_open" data-track-label="poste-mt-bt">Parcourir le chantier du poste</a>
+      <div class="proof__s"><Figure name="poste-transfo-cellules" caption="Transformateur et cellules, vue d’ensemble." fig="FIG. 02" sizes="(max-width: 860px) 92vw, 420px" /></div>
     </div>
+  </div></section>
+
+  <section class="sec sec--2 ruled" aria-labelledby="tan-t"><div class="wrap">
+    <div class="tan__h g12"><div><p class="mono mono--brass">Réalisation · Tanger · Pompage</p><h2 id="tan-t">À Tanger, évacuer l’eau au voisinage des installations électriques</h2></div><p class="sub">Après de fortes pluies, des chambres de tirage étaient partiellement inondées. GKC a mis en place un pompage qui se déclenche selon le niveau d’eau.</p></div>
+    <StepSequence steps={[{ l: "Détecter le niveau", d: "Des flotteurs suspendus dans les regards donnent le signal, sans surveillance humaine.", photo: "pompage-flotteur-corde" }, { l: "Commander les pompes", d: "Les coffrets démarrent, protègent et signalent l’état de chaque pompe.", photo: "pompage-coffrets" }, { l: "Évacuer l’eau", d: "Les pompes submersibles refoulent l’eau par un réseau de conduites et de vannes.", photo: "pompage-vanne" }]} />
+    <p class="tan__l"><a class="go" href="/realisations/pompage-tanger/" data-track="case_open" data-track-label="pompage-tanger">Voir le système de pompage</a></p>
+  </div></section>
+
+  <section class="exp" aria-label="Nos expertises en détail">
+    {[cf, cfa].map((e, i) => <article class:list={["exp__b", { "exp__b--r": i === 1 }]}>
+      <div class="exp__i"><Illus name={i === 0 ? "armoire-cablage" : "brassage"} sizes="(max-width: 900px) 110vw, 66vw" /></div>
+      <div class="exp__t" data-reveal><p class="mono mono--brass">{e.n} / {e.name}</p><h2>{i === 0 ? "De la puissance, bien répartie" : "Un seul réseau pour veiller et communiquer"}</h2><p class="sub">{e.mission}</p><ul class="lines">{allSubs(e).slice(0, 5).map((s) => <li><a href={`/expertises/${e.slug}/#${s.id}`}>{s.label}</a></li>)}</ul><a class="go" href={`/expertises/${e.slug}/`}>Découvrir le {e.name.toLowerCase()}</a></div>
+    </article>)}
+    <article class="exp__w"><div class="exp__wi"><Illus name="local-ventilation" /></div><div class="wrap"><div class="exp__card" data-reveal><div><p class="mono mono--brass">{fl.n} / {fl.name}</p><h2>L’eau, l’air, la température</h2><p class="sub">{fl.mission}</p><a class="go" href="/expertises/fluides/">Découvrir les fluides</a></div><ul class="lines">{allSubs(fl).slice(0, 6).map((s) => <li><a href={`/expertises/fluides/#${s.id}`}>{s.label}</a></li>)}</ul></div></div></article>
   </section>
 
-  <!-- Expertises -->
-  <section class="section trades" aria-labelledby="trades-title">
-    <div class="wrap">
-      <div class="grid trades__head">
-        <h2 id="trades-title">Nos expertises</h2>
-        <p class="trades__intro lead">Trois métiers techniques, souvent sur le même chantier. Les réunir évite les zones grises entre lots, de l’étude à la maintenance.</p>
-      </div>
-      <ol class="trades__list">
-        {trades.map((t, i) => (
-          <li class="trade grid">
-            <div class="trade__name">
-              <span class="trade__n">{String(i + 1).padStart(2, "0")}</span>
-              <h3><a href={t.href}>{t.name}</a></h3>
-              <p class="trade__plain">{t.plain}</p>
-            </div>
-            <div class="trade__scope">
-              <p class="trade__lead">{t.scope}</p>
-              <ul class="ticklist small">{t.items.map((x) => <li>{x}</li>)}</ul>
-              <a class="textlink" href={t.href} aria-label={`Découvrir l’expertise ${t.name}`}>Découvrir <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <div class="trade__photo">
-              <Fig name={t.photo} ratio="4 / 3" bare sizes="(max-width: 720px) 100vw, 380px" />
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <section class="sec sec--m" aria-labelledby="need-t"><div class="wrap">
+    <h2 id="need-t">Quel est votre besoin ?</h2>
+    <ul class="need">{needs.map((n) => <li><a href={`/contact/?besoin=${n.v}`}><b>{n.h}</b><span>{n.d}</span></a></li>)}</ul>
+  </div></section>
 
-  <!-- Besoins -->
-  <section class="section needs bg-mineral" aria-labelledby="needs-title">
-    <div class="wrap">
-      <div class="grid">
-        <div class="needs__head">
-          <h2 id="needs-title">Quel est votre besoin ?</h2>
-          <p class="muted">Pas besoin de connaître le vocabulaire du métier. Décrivez la situation ; nous l’orientons vers la bonne équipe.</p>
-        </div>
-        <ul class="needs__list">
-          {needs.map((n) => (
-            <li class="need">
-              <h3 class="need__q"><a href={n.href} data-track="contact_click" data-track-label={`besoin_${n.href.split("=")[1]}`}>{n.q}<span class="arrow" aria-hidden="true">→</span></a></h3>
-              <p class="need__a">{n.a}</p>
-              <a class="need__more" href={n.more.href}>{n.more.label}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <section class="sec" aria-labelledby="met-t"><div class="wrap"><div class="met__h"><h2 id="met-t">Ce que vous recevez à chaque étape</h2><a class="go" href="/services/">Services & méthode</a></div><Timeline steps={path6} /></div></section>
 
-  <!-- Invitation -->
-  <section class="closing section--tight" aria-labelledby="closing-title">
-    <div class="wrap grid">
-      <h2 id="closing-title" class="closing__title">Un chantier à préparer ou une installation à diagnostiquer ?</h2>
-      <div class="closing__act">
-        <p class="muted">Expliquez-nous le site et la situation. Nous revenons vers vous pour en parler et, si besoin, organiser une visite.</p>
-        <a class="btn" href="/contact/" data-track="contact_click" data-track-label="home_closing">Parler de votre projet</a>
-      </div>
-    </div>
-  </section>
-</Base>
+  <section class="sec sec--2 ruled" aria-labelledby="oth-t"><div class="wrap"><div class="met__h"><h2 id="oth-t">Deux autres dossiers</h2><a class="go" href="/realisations/">Toutes les réalisations</a></div>
+    <div class="oth">{others.map((c) => <a href={`/realisations/${c.slug}/`} data-track="case_open" data-track-label={c.slug}><CaseThumb c={c} sizes="(max-width: 760px) 92vw, 480px" /><span><span class="mono">{c.kind}</span><b>{c.title}</b><span class="sub">{c.teaser}</span></span></a>)}</div>
+  </div></section>
 
+  {(references.length > 0 || PREVIEW_ZONE) && <section class="sec ruled"><div class="wrap refz">
+    {references.length > 0 && <div><h2>Ils nous ont fait confiance</h2><ul class="refl">{references.map((r) => <li>{r}</li>)}</ul></div>}
+    {PREVIEW_ZONE && <div class="refz__m"><MapMorocco /><a class="go" href="/zone/">Zone d’intervention</a></div>}
+  </div></section>}
+
+  <CtaBand img="station-pompage" title="Un chantier à préparer ou une installation à diagnostiquer ?" />
+</Site>
 <style>
-  /* ---------- Ouverture ---------- */
-  .opening { padding-top: clamp(28px, 3vw, 44px); padding-bottom: clamp(48px, 5vw, 72px); }
-  .opening__band { align-items: end; row-gap: 20px; padding-bottom: clamp(28px, 3vw, 40px); }
-  .opening__title { grid-column: 1 / span 7; font-size: clamp(2.375rem, 1.1rem + 3.9vw, 4.5rem); line-height: 1; letter-spacing: -0.022em; }
-  .opening__title span { display: block; white-space: nowrap; }
-  .opening__intro { grid-column: 8 / span 5; }
-  .opening__links { margin-bottom: -8px !important; }
-  .opening__intro p:first-child { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-2); margin-bottom: 14px; }
-  .opening__links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; row-gap: 0; margin: 0; }
-  .opening__call { color: var(--ink-3); font-size: var(--fs-small); }
-  .opening__call a { color: var(--ink); white-space: nowrap; }
-  .opening__photos { height: clamp(300px, 46vh, 470px); row-gap: 24px; }
-  .opening__photos :global(.opening__main) { grid-column: 1 / span 8; }
-  .opening__photos :global(.opening__side) { grid-column: 9 / span 4; }
-
-  @media (max-width: 1100px) {
-    .opening__title { grid-column: 1 / -1; }
-    .opening__intro { grid-column: 1 / span 9; }
-  }
-  @media (max-width: 720px) {
-    .opening { padding-top: 24px; }
-    .opening__intro { grid-column: 1 / -1; }
-    .opening__photos { height: auto; }
-    .opening__photos :global(.opening__main) { grid-column: 1 / -1; }
-    .opening__photos :global(.opening__main .fig__frame) { aspect-ratio: 4 / 3; flex: none; }
-    .opening__photos :global(.opening__side) { display: none; }
-  }
-
-  /* ---------- Récit ---------- */
-  .story { padding-block: var(--space-section); }
-  .story__head { grid-column: 1 / span 9; margin-bottom: clamp(32px, 4vw, 56px); }
-  .story__head h2 { max-width: 20ch; }
-  .story__body { row-gap: 48px; align-items: start; }
-  .story__text { grid-column: 1 / span 4; }
-  .story__text .lead { color: var(--ink); margin-bottom: 18px; }
-  .story__text :global(.story__tall) { margin: 28px 0 12px; }
-  .story__essay { grid-column: 6 / span 7; }
-  @media (max-width: 960px) {
-    .story__head, .story__text, .story__essay { grid-column: 1 / -1; }
-    .story__text { display: grid; grid-template-columns: 1fr; }
-    .story__text :global(.story__tall) { display: none; }
-  }
-
-  /* ---------- Expertises ---------- */
-  .trades__head { align-items: end; margin-bottom: clamp(32px, 4vw, 56px); row-gap: 16px; }
-  .trades__head h2 { grid-column: 1 / span 5; }
-  .trades__intro { grid-column: 7 / span 6; margin: 0; }
-  .trades__list { list-style: none; border-top: 1px solid var(--rule-strong); }
-  .trade { padding-block: clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--rule); row-gap: 20px; align-items: start; }
-  .trade__name { grid-column: 1 / span 4; }
-  .trade__n { display: block; font-family: var(--f-head); font-weight: 500; font-size: 0.875rem; color: var(--ink-3); margin-bottom: 10px; letter-spacing: 0.04em; }
-  .trade__name h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); line-height: 1; letter-spacing: -0.015em; }
-  .trade__name h3 a { text-decoration: none; }
-  .trade__name h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--brass); }
-  .trade__plain { margin-top: 10px; color: var(--ink-2); }
-  .trade__scope { grid-column: 5 / span 4; }
-  .trade__lead { font-size: var(--fs-lead); line-height: 1.4; margin-bottom: 16px; }
-  .trade__scope .ticklist { color: var(--ink-2); margin-bottom: 10px; }
-  .trade__photo { grid-column: 10 / span 3; }
-  @media (max-width: 960px) {
-    .trades__head h2, .trades__intro { grid-column: 1 / -1; }
-    .trade__name { grid-column: 1 / -1; }
-    .trade__scope { grid-column: 1 / span 7; }
-    .trade__photo { grid-column: 8 / span 5; }
-  }
-  @media (max-width: 620px) {
-    .trade__scope, .trade__photo { grid-column: 1 / -1; }
-    .trade__photo { order: -1; }
-  }
-
-  /* ---------- Besoins ---------- */
-  .needs__head { grid-column: 1 / span 4; }
-  .needs__head h2 { margin-bottom: 18px; }
-  .needs__list { grid-column: 6 / span 7; list-style: none; border-top: 1px solid var(--rule-strong); }
-  .need { padding: 22px 0 24px; border-bottom: 1px solid var(--rule); }
-  .need__q { font-size: var(--fs-h3); margin-bottom: 8px; }
-  .need__q a { text-decoration: none; display: inline-flex; gap: 14px; align-items: baseline; }
-  .need__q a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--brass); }
-  .need__q .arrow { font-family: var(--f-body); font-size: 0.8em; color: var(--navy); transition: transform var(--dur) var(--ease); }
-  .need__q a:hover .arrow { transform: translateX(4px); }
-  .need__a { color: var(--ink-2); margin-bottom: 6px; max-width: 40rem; }
-  .need__more { font-size: var(--fs-small); color: var(--navy); display: inline-flex; min-height: 44px; align-items: center; }
-  @media (max-width: 960px) {
-    .needs__head, .needs__list { grid-column: 1 / -1; }
-    .needs__head { margin-bottom: 32px; }
-  }
-
-  /* ---------- Invitation ---------- */
-  .closing { border-top: 1px solid var(--rule); }
-  .closing .grid { align-items: end; row-gap: 24px; }
-  .closing__title { grid-column: 1 / span 7; font-size: var(--fs-h2); max-width: 18ch; }
-  .closing__act { grid-column: 8 / span 5; }
-  .closing__act .btn { margin-top: 8px; }
-  @media (max-width: 960px) { .closing__title, .closing__act { grid-column: 1 / -1; } }
-</style>
-<style>
-  @media (max-width: 560px) { .opening__title span { display: inline; white-space: normal; } }
+  .hero { position: relative; overflow: hidden; } .hero__img { position: absolute; inset: 0; overflow: hidden; } .hero__img :global(img) { animation: settle 1.6s var(--ease) both; } @keyframes settle { from { transform: scale(1.06); } } .hero__img::after { content: ""; position: absolute; inset: 0; background: var(--veil-l); }
+  .hero__in { position: relative; height: min(88vh - 30px, 860px); min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(44px, 6vh, 76px); } .hero h1 { max-width: 12ch; margin: 18px 0 22px; } .hero .lead { max-width: 33em; font-size: 1.1875rem; } .hero__a { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; margin-top: 30px; } .hero__c { position: absolute; right: 0; bottom: 0; padding: 9px 16px; background: var(--color-bg); text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+  .trio { background: var(--color-bg-2); border-top: 1px solid var(--line); } .trio .wrap { display: grid; grid-template-columns: repeat(3, 1fr); } .trio a { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; padding: 32px var(--gap) 36px; text-decoration: none; border-left: 1px solid var(--line); } .trio a:first-child { padding-left: 0; border: 0; } .trio b { font: 500 1.625rem/1.1 var(--font-head); } .trio b::after { content: " →"; color: var(--color-brass); font-family: var(--font-body); font-size: 1.125rem; } .trio__d { grid-column: 2; color: var(--color-text-2); font-size: 0.9688rem; } .trio a::before { content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 48px; background: var(--color-brass); transition: width 0.25s var(--ease); } .trio a:hover::before { width: 100%; }
+  .proof__f { grid-column: 1 / span 5; } .proof__t { grid-column: 7 / span 6; padding-top: clamp(0px, 7vw, 110px); } .proof__t h2 { margin: 16px 0 24px; } .proof__t .sub { margin: 16px 0 14px; } .proof__s { margin-top: clamp(32px, 4vw, 56px); max-width: 420px; }
+  .tan__h { align-items: end; row-gap: 20px; margin-bottom: clamp(32px, 4vw, 60px); } .tan__h > div { grid-column: 1 / span 7; } .tan__h h2 { margin-top: 16px; } .tan__h > p { grid-column: 9 / span 4; } .tan__l { margin-top: 24px; }
+  .exp__b { display: grid; grid-template-columns: 7fr 5fr; background: var(--color-bg); } .exp__i { position: relative; overflow: hidden; min-height: clamp(420px, 39vw, 680px); } .exp__i :global(picture) { position: absolute; inset: 0; } .exp__t { padding: clamp(40px, 5vw, 88px) clamp(24px, 4.5vw, 80px); align-self: center; } .exp__t h2 { margin: 14px 0 16px; } .exp__t .lines { margin: 24px 0 18px; } .exp__b--r { grid-template-columns: 5fr 7fr; background: var(--color-bg-2); } .exp__b--r .exp__i { order: 2; }
+  .exp__wi { aspect-ratio: 21 / 9; overflow: hidden; } .exp__card { position: relative; background: var(--color-raised); margin: -80px 0 var(--space-6); padding: clamp(28px, 4vw, 60px); display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: end; } .exp__card h2 { margin: 14px 0 16px; } .exp__card .go { margin-top: 18px; }
+  .need { margin-top: 36px; } .need a { display: grid; grid-template-columns: 5fr 6fr 32px; gap: 8px var(--gap); align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-2); text-decoration: none; position: relative; } .need li:last-child a { border-bottom: 1px solid var(--line-2); } .need b { font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.125rem)/1.12 var(--font-head); } .need span { color: var(--color-text-2); } .need a::after { content: "→"; color: var(--color-brass); font-size: 1.375rem; justify-self: end; } .need a::before { content: ""; position: absolute; top: -1px; left: 0; width: 48px; height: 1px; background: var(--color-brass); transition: width 0.25s var(--ease); } .need a:hover::before { width: 100%; }
+  .met__h { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px 32px; margin-bottom: clamp(32px, 4vw, 60px); }
+  .oth { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gap); } .oth a { text-decoration: none; display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 24px; align-items: end; } .oth b { display: block; font: 500 1.625rem/1.15 var(--font-head); margin: 8px 0 10px; } .oth .sub { display: block; font-size: 0.9688rem; } .oth .mono { text-transform: none; letter-spacing: 0; } .oth a:hover b { color: var(--color-blue); }
+  .refz { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px clamp(32px, 6vw, 96px); align-items: center; } .refl { columns: 2; column-gap: var(--gap); margin-top: 28px; } .refl li { break-inside: avoid; border-top: 1px solid var(--line-2); padding: 14px 0; font: 500 1.1875rem/1.3 var(--font-head); } .refz__m { max-width: 340px; }
+  @media (max-width: 1100px) { .oth a { grid-template-columns: 1fr; align-content: start; } }
+  @media (max-width: 860px) { .proof__f, .proof__t, .tan__h > div, .tan__h > p { grid-column: 1 / -1; } .proof__t { padding-top: 36px; } .exp__b, .exp__b--r, .exp__card, .refz { grid-template-columns: 1fr; } .exp__b--r .exp__i { order: 0; } .exp__i { min-height: 0; aspect-ratio: 4 / 3; } .need a { grid-template-columns: 1fr 24px; } .need span { grid-column: 1; grid-row: 2; } .need a::after { grid-column: 2; grid-row: 1; } }
+  @media (max-width: 900px) { .hero__img { position: static; aspect-ratio: 4 / 3; } .hero__img::after { display: none; } .hero__in { height: auto; min-height: 0; padding-block: 26px 44px; } .hero__c { top: calc(75vw - 34px); bottom: auto; } .hero h1 { margin: 12px 0 16px; } }
+  @media (max-width: 760px) { .hero__a .btn { width: 100%; } .hero .mono--brass { font-size: 0.6875rem; letter-spacing: 0.02em; } .trio .wrap, .oth { grid-template-columns: 1fr; } .trio a, .trio a:first-child { padding: 24px 0; border-left: 0; border-top: 1px solid var(--line); } .exp__wi { aspect-ratio: 4 / 3; } .exp__card { margin-top: -40px; } .refl { columns: 1; } }
 </style>

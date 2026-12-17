@@ -1,0 +1,7 @@
+---
+import Site from "../layouts/Site.astro"; import Breadcrumb from "../components/Breadcrumb.astro"; import { credits } from "../data/illus";
+---
+<Site title="Crédits photographiques" description="Auteurs et licences des photographies d’illustration utilisées sur le site.">
+  <section class="wrap c"><Breadcrumb items={[["Crédits photographiques"]]} /><h1>Crédits photographiques</h1><p class="lead sub">Les photos des pages Réalisations montrent des chantiers et ont été fournies par l’entreprise. Les images ci-dessous sont des illustrations sous licence libre : elles ne montrent pas de chantiers GKC. Elles ont été recadrées ; les versions recadrées d’images CC BY-SA restent sous la même licence.</p><ul>{credits.map((c) => <li><a href={c.page} rel="noopener">{c.title}</a><span class="sub">{c.artist}, {c.lic}</span></li>)}</ul></section>
+</Site>
+<style>.c { padding-bottom: var(--space-6); } h1 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem); margin: 32px 0 18px; } li { display: grid; grid-template-columns: 2fr 1fr; gap: 4px 32px; padding: 14px 0; border-top: 1px solid var(--line-2); } li a { overflow-wrap: anywhere; text-decoration-color: var(--color-brass); text-underline-offset: 4px; } ul { margin-top: 40px; } @media (max-width: 700px) { li { grid-template-columns: 1fr; } }</style>

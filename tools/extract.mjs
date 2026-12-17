@@ -1,6 +1,6 @@
 import * as mupdf from "mupdf";
 import fs from "fs"; import path from "path"; import crypto from "crypto";
-const src = "../sources"; const out = "../_private/extracted"; fs.mkdirSync(out,{recursive:true});
+const src = "../sources"; const out = "../private/extracted"; fs.mkdirSync(out,{recursive:true});
 const pdfs = {CF:"GKC_POWER_SYSTEMS_Courant_Fort.pdf", FL:"GKC_POWER_SYSTEMS_PRESENTATION_FLUIDE.pdf", PRO:"GKC_POWER_SYSTEMS_Presentation_Professionnelle.pdf"};
 const seen = new Map(); const rows=[];
 for (const [k,f] of Object.entries(pdfs)) {

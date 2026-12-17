@@ -1,5 +1,5 @@
 import sharp from "sharp"; import fs from "fs";
-const X="../_private/extracted/"; const O="../src/assets/photos/"; fs.mkdirSync(O,{recursive:true});
+const X="../private/extracted/"; const O="../src/assets/photos/"; fs.mkdirSync(O,{recursive:true});
 const map={
  "galerie-technique-process": "PRO_p23_1_911x704.png",
  "pose-chemin-de-cables": "PRO_p25_3_524x694.png",

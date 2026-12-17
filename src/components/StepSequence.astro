@@ -1,0 +1,27 @@
+---
+/** Séquence à onglets : image stable, fondu croisé. Sans JS : trois figures empilées. */
+import Figure from "./Figure.astro";
+import type { PhotoKey } from "../data/photos";
+interface Props { steps: { l: string; d: string; photo: PhotoKey }[] }
+const { steps } = Astro.props;
+---
+<div class="seq" data-seq>
+  <div class="seq__tabs" role="tablist" aria-label="Fonctionnement du système de pompage">{steps.map((s, i) => <button type="button" role="tab" id={`sq-t${i}`} aria-controls={`sq-p${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}><span class="mono mono--brass">0{i + 1}</span><span><b>{s.l}</b><small>{s.d}</small></span></button>)}</div>
+  <div class="seq__stage">{steps.map((s, i) => <div role="tabpanel" id={`sq-p${i}`} aria-labelledby={`sq-t${i}`} class:list={{ on: i === 0 }}><p class="seq__nojs">{s.l}. {s.d}</p><Figure name={s.photo} fig={`FIG. 0${i + 1}`} /></div>)}</div>
+</div>
+<script>
+  import { track } from "../scripts/track";
+  document.querySelectorAll<HTMLElement>("[data-seq]").forEach((r) => {
+    const t = [...r.querySelectorAll<HTMLButtonElement>("[role=tab]")], p = [...r.querySelectorAll<HTMLElement>("[role=tabpanel]")];
+    p.forEach((x) => x.querySelector("img")?.setAttribute("loading", "eager"));
+    const sel = (i: number, f = false) => { t.forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); b.tabIndex = i === j ? 0 : -1; p[j].classList.toggle("on", i === j); p[j].setAttribute("aria-hidden", String(i !== j)); }); if (f) t[i].focus(); };
+    sel(0);
+    t.forEach((b, i) => { b.addEventListener("click", () => { sel(i); track("sequence_step", String(i + 1)); }); b.addEventListener("keydown", (e) => { const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: t.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); sel((n + t.length) % t.length, true); } }); });
+  });
+</script>
+<style>
+  .seq { display: grid; grid-template-columns: 1fr minmax(0, 426px); gap: var(--gap); align-items: center; } .seq__tabs button { display: flex; gap: 20px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line-2); padding: 20px 0 22px; cursor: pointer; color: var(--color-text-2); position: relative; } .seq__tabs button:last-child { border-bottom: 1px solid var(--line-2); }
+  b { display: block; font: 500 clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem)/1.1 var(--font-head); } small { display: block; font-size: 0.9688rem; line-height: 1.5; margin-top: 8px; max-width: 46ch; } .mono { padding-top: 6px; } button::before { content: ""; position: absolute; top: -1px; left: 0; height: 1px; width: 0; background: var(--color-brass); transition: width 0.25s var(--ease); } .seq__tabs button[aria-selected="true"] { color: var(--color-text); } .seq__tabs button[aria-selected="true"]::before, .seq__tabs button:hover::before { width: 100%; }
+  :global(html.js) .seq__stage { display: grid; } :global(html.js) .seq__stage > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; } :global(html.js) .seq__stage > div.on { opacity: 1; visibility: visible; } :global(html.js) .seq__nojs { display: none; } :global(html:not(.js)) .seq__tabs { display: none; } :global(html:not(.js)) .seq__stage { display: grid; gap: 28px; } .seq__nojs { margin-bottom: 10px; }
+  @media (max-width: 860px) { .seq { grid-template-columns: 1fr; } .seq__stage { order: -1; } }
+</style>

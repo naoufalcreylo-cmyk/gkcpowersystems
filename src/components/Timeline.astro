@@ -1,0 +1,10 @@
+---
+/** Frise horizontale (verticale sur mobile) : filet continu et points laiton. */
+interface Props { steps: { h: string; d: string; id?: string }[]; label?: string }
+const { steps } = Astro.props;
+---
+<ol class="tl" style={`--n:${steps.length}`}>{steps.map((s, i) => <li id={s.id}><span class="mono mono--brass">0{i + 1}</span><h3>{s.h}</h3><p>{s.d}</p></li>)}</ol>
+<style>
+  .tl { display: grid; grid-template-columns: repeat(var(--n), 1fr); border-top: 1px solid var(--line-2); } li { position: relative; padding: 26px 22px 0 0; scroll-margin-top: 140px; } li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; background: var(--color-brass); } h3 { font-size: 1.3125rem; margin: 8px 0 8px; } p { font-size: 0.9375rem; color: var(--color-text-2); line-height: 1.45; }
+  @media (max-width: 1000px) { .tl { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line-2); } li { padding: 0 0 28px 26px; } li::before { top: 6px; left: -5px; } }
+</style>

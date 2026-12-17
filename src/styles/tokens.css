@@ -1,0 +1,19 @@
+/* Salle technique : seul fichier où des couleurs sont déclarées. */
+:root {
+  --color-bg: #0b1520; --color-bg-2: #111f2e; --color-raised: #172a3d; --color-mineral: #1e2933; --color-deep: #07101a;
+  --color-plate: #eef1f3; --color-concrete: #dadfe3;
+  --color-text: #e8eef3; --color-text-2: #9ba9b6; --color-ink: #0b1520; --color-ink-2: #3a4a59;
+  --color-brass: #d4a24c; --color-brass-hi: #e2b768; --color-blue: #8db4e2; /* teinte du bleu du logo, éclaircie pour le contraste */
+  --color-error: #ff9d8f;
+  --line: rgba(232, 238, 243, 0.1); --line-2: rgba(232, 238, 243, 0.18); --line-field: rgba(232, 238, 243, 0.42);
+  --veil-l: linear-gradient(78deg, rgba(11, 21, 32, 0.98) 0%, rgba(11, 21, 32, 0.88) 34%, rgba(11, 21, 32, 0.1) 62%, rgba(11, 21, 32, 0) 100%);
+  --veil-b: linear-gradient(0deg, rgba(11, 21, 32, 0.85) 0%, rgba(11, 21, 32, 0) 46%);
+  --font-head: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --ratio-wide: 21 / 9; --ratio-page: 16 / 9; --ratio-card: 3 / 2; --ratio-tall: 4 / 5; --ratio-mob: 4 / 3;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: clamp(72px, 8.5vw, 128px);
+  --gutter: clamp(20px, 4vw, 56px); --gap: clamp(20px, 2.4vw, 36px); --maxw: 1400px;
+  --head-h: 80px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (max-width: 1179px) { :root { --head-h: 64px; } }

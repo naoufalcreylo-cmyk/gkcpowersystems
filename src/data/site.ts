@@ -1,0 +1,114 @@
+import type { PhotoKey } from "./photos";
+
+/* ───────── Expertises : source unique du méga-menu, du footer et des pages ───────── */
+export interface Sub { id: string; label: string; text: string; gets: string[]; photo?: PhotoKey }
+export interface Group { id: string; title: string; intro: string; subs: Sub[] }
+export interface Expertise { slug: string; n: string; name: string; line: string; mission: string; h1: string; intro: string; groups: Group[] }
+
+export const expertises: Expertise[] = [
+  {
+    slug: "courant-fort", n: "01", name: "Courant fort",
+    line: "Distribuer l’électricité et maintenir l’alimentation des équipements essentiels.",
+    mission: "Du poste de transformation à la dernière prise : dimensionner, protéger, raccorder, puis garder l’installation en état.",
+    h1: "L’énergie, du poste jusqu’à l’usage",
+    intro: "Nous étudions, posons et entretenons la chaîne électrique du bâtiment, avec une question simple à chaque étage : que se passe-t-il si cet élément s’arrête ?",
+    groups: [{ id: "chaine", title: "Les maillons de la chaîne", intro: "", subs: [
+      { id: "postes-hta", label: "Postes HTA/BT et transformateurs", photo: "poste-transfo-cellules", text: "Le poste reçoit la moyenne tension (HTA) et la ramène à la basse tension (BT) utilisée par le bâtiment. Nous intervenons sur les cellules d’arrivée, de départ, de comptage et de protection, sur le transformateur et sur ses raccordements, avec les vérifications de mise à la terre et d’interverrouillage.", gets: ["Contrôle de l’état d’exploitation du transformateur", "Coordination entre protections HTA, transformateur et TGBT", "Maintenance périodique et sécurisation du local"] },
+      { id: "tgbt", label: "Tableaux généraux basse tension (TGBT)", photo: "disjoncteurs-depart-bt", text: "Le tableau général basse tension (TGBT) répartit l’énergie sur l’ensemble du site ; les tableaux divisionnaires la distribuent zone par zone. Nous câblons, repérons et organisons les départs pour qu’une intervention future reste lisible, chemins de câbles compris.", gets: ["Schéma unifilaire et repérage des circuits", "Tableaux câblés, cheminements accessibles", "Équilibrage des charges entre phases"] },
+      { id: "protection", label: "Protection et sélectivité", photo: "mesure-pince", text: "La sélectivité consiste à faire déclencher la protection la plus proche du défaut, et elle seule : un incident sur un circuit ne doit pas éteindre tout le bâtiment. Elle se calcule, se règle, puis se vérifie sur place.", gets: ["Notes de calcul : chute de tension, court-circuit, capacité", "Réglage des disjoncteurs, différentiels et parafoudres", "Contrôle du serrage et inspection thermographique"] },
+      { id: "secours", label: "Groupes électrogènes et inverseurs de source", text: "Quand le réseau s’interrompt, un inverseur de source bascule les charges essentielles vers le groupe électrogène, automatiquement ou à la main. Le groupe ne vaut que par ses essais : démarrage, basculement, batteries et alarmes.", gets: ["Liste des charges à secourir", "Raccordement, commande et essais de basculement", "Contrôle des alarmes et des batteries"] },
+      { id: "onduleurs", label: "Onduleurs (ASI)", text: "L’alimentation sans interruption (ASI), ou onduleur, couvre l’instant où le groupe n’a pas encore démarré. Elle protège les équipements sensibles : informatique, sécurité, commande.", gets: ["Dimensionnement selon les charges sensibles", "Raccordement et essais", "Suivi de l’état des batteries"] },
+      { id: "eclairage", label: "Éclairage normal et de sécurité", photo: "bureaux-1", text: "Un bon éclairage se prépare sur plan : implantation des luminaires, commandes, niveau attendu selon l’usage. L’éclairage de sécurité suit sa propre logique, celle de l’évacuation.", gets: ["Étude d’implantation", "Choix de luminaires économes", "Essais et vérification du fonctionnement"] },
+      { id: "diagnostic", label: "Diagnostic électrique", photo: "tableau-bt-intermediaire", text: "Disjonctions répétées, échauffements, coffrets exposés à l’humidité : avant de remplacer, il faut comprendre. Nous relevons l’architecture, mesurons, puis hiérarchisons ce qui est urgent et ce qui peut attendre.", gets: ["Relevé de l’existant et mesures", "Constats illustrés, risques associés", "Plan d’action par priorité"] },
+    ] }],
+  },
+  {
+    slug: "courant-faible", n: "02", name: "Courant faible",
+    line: "Contrôler les accès, détecter les incidents et relier les équipements.",
+    mission: "Les systèmes qui ouvrent, observent, alertent et communiquent, conçus comme un seul réseau.",
+    h1: "Ce que le bâtiment voit, entend et transmet",
+    intro: "Accès, vidéo, alarme, incendie, réseau : trois questions suffisent pour commencer. Les équipements viennent ensuite.",
+    groups: [
+      { id: "acces", title: "Qui entre ?", intro: "Chaque porte a une règle. Le système la fait appliquer et en garde la trace.", subs: [
+        { id: "controle-acces", label: "Contrôle d’accès et interphonie", text: "Badge, code ou empreinte : le mode d’identification dépend du local, du passage et du niveau d’exigence. Nous associons lecteurs, serrures électroniques, portiques ou barrières, et l’interphonie ou la visiophonie pour les visiteurs.", gets: ["Plan des accès et niveaux d’autorisation", "Lecteurs, serrures et interphones raccordés", "Gestion centralisée des droits"] },
+      ] },
+      { id: "detection", title: "Comment une alerte est-elle détectée ?", intro: "Repérer tôt, prévenir les bonnes personnes. Aucun système ne supprime le risque ; il raccourcit le délai de réaction.", subs: [
+        { id: "intrusion", label: "Détection d’intrusion", text: "Contacts d’ouverture, détecteurs, protection périmétrique, sirènes et centrale : l’ensemble se règle selon les horaires d’occupation, pour alerter sans déclencher à tort.", gets: ["Zones et horaires d’armement définis", "Transmission des alertes", "Essai de chaque détecteur"] },
+        { id: "videosurveillance", label: "Vidéosurveillance", photo: "poste-supervision-video", text: "Caméras IP intérieures et extérieures, enregistreur et consultation à distance. Le travail utile se fait avant la pose : angle, contre-jour, hauteur, durée de conservation.", gets: ["Plan d’implantation des caméras", "Enregistrement et accès distant configurés", "Prise en main par vos équipes"] },
+        { id: "incendie", label: "Détection incendie", photo: "declencheur-manuel", text: "Détecteurs automatiques, déclencheurs manuels, centrale et dispositifs d’alarme, en système conventionnel ou adressable (chaque point est identifié individuellement).", gets: ["Implantation selon les locaux", "Essais point par point avant mise en service", "Maintenance et essais périodiques"] },
+      ] },
+      { id: "reseaux", title: "Comment les systèmes communiquent-ils ?", intro: "Images, alarmes et données passent par la même colonne vertébrale.", subs: [
+        { id: "cablage", label: "Câblage structuré et fibre optique", photo: "baie-de-brassage", text: "Un câblage structuré relie chaque prise à une baie repérée, en cuivre ou en fibre. Bien étiqueté, il se modifie en quelques minutes ; mal étiqueté, il se refait.", gets: ["Baies et switches installés, prises repérées", "Tests et certification du câblage", "Plan de brassage"] },
+        { id: "wifi", label: "Wi-Fi", text: "La couverture dépend des murs, des usages et du nombre d’utilisateurs. Les bornes se placent d’après le bâtiment, et non d’après les prises disponibles.", gets: ["Implantation des bornes", "Réseaux séparés selon les usages", "Vérification de la couverture"] },
+        { id: "domotique", label: "Automatismes et domotique", text: "Éclairage, volets, portails, climatisation : des scénarios simples, pilotés depuis un point central, que les occupants peuvent comprendre et reprendre en main.", gets: ["Scénarios définis avec vous", "Équipements raccordés et programmés", "Commande manuelle conservée"] },
+      ] },
+    ],
+  },
+  {
+    slug: "fluides", n: "03", name: "Fluides",
+    line: "Distribuer l’eau, ventiler les locaux et réguler la température.",
+    mission: "L’eau qui arrive, celle qu’il faut évacuer, l’air que l’on renouvelle et la température que l’on tient.",
+    h1: "L’eau et l’air sous contrôle",
+    intro: "Réseaux, pompes, ventilation et climatisation : des installations discrètes tant qu’elles sont bien réglées.",
+    groups: [
+      { id: "eau", title: "Eau", intro: "Amener, mettre en pression, évacuer.", subs: [
+        { id: "plomberie", label: "Plomberie et production d’eau chaude", text: "Alimentation, évacuation, équipements sanitaires et chauffe-eau électriques, gaz ou solaires. En rénovation, la recherche de fuite passe avant l’ouverture des murs.", gets: ["Réseaux PPR, PEHD, cuivre, PVC ou acier galvanisé", "Raccordement des appareils", "Recherche et réparation de fuites"] },
+        { id: "surpression", label: "Surpression et relevage", text: "La surpression garantit un débit correct aux points les plus éloignés ; le relevage remonte les eaux que la pente ne suffit pas à évacuer. Les réseaux incendie (RIA, sprinkler) ont leurs propres groupes.", gets: ["Dimensionnement débit et hauteur", "Local technique raccordé", "Mise en service et contrôle"] },
+        { id: "pompage", label: "Pompage et évacuation des eaux", photo: "pompage-coffrets", text: "Détection de niveau, coffret de commande, pompes submersibles et conduites de refoulement : une chaîne à vérifier de bout en bout, côté eau comme côté électricité.", gets: ["Seuils de déclenchement réglés", "Commande et protections contrôlées", "Essais de démarrage"] },
+        { id: "arrosage", label: "Arrosage automatique", text: "Goutte-à-goutte pour les massifs, aspersion pour les grandes surfaces : réseaux enterrés ou en surface, programmables et pilotables à distance.", gets: ["Découpage en secteurs d’arrosage", "Programmation", "Pompe et réseau raccordés"] },
+      ] },
+      { id: "air", title: "Air", intro: "Renouveler, traiter, tempérer.", subs: [
+        { id: "ventilation", label: "Ventilation (VMC) et traitement d’air", text: "La ventilation mécanique contrôlée (VMC) renouvelle l’air des locaux fermés. Nous partons des besoins du bâtiment, puis réglons les débits une fois le réseau posé.", gets: ["Étude des besoins", "Gaines et équipements installés", "Réglage et entretien"] },
+        { id: "climatisation", label: "Climatisation (split, multi-split, VRV)", photo: "clim-intervention-unite", text: "Du split individuel au système à débit de réfrigérant variable (VRV) qui alimente plusieurs zones. Nous assurons aussi le dépannage : recherche de fuite, circuit frigorifique, coffret électrique associé.", gets: ["Choix du système selon les zones", "Installation, mise en service", "Entretien, diagnostic et réparation"] },
+      ] },
+    ],
+  },
+];
+export const allSubs = (e: Expertise) => e.groups.flatMap((g) => g.subs);
+
+/* ───────── Méthode et prestations ───────── */
+export const method = [
+  { id: "etude", h: "Étude", d: "Visite du site, relevé de l’existant, besoins et contraintes d’exploitation.", out: "Un relevé et une liste de points à trancher" },
+  { id: "conception", h: "Conception", d: "Architecture technique, dimensionnement, choix des équipements.", out: "Plans, schémas et notes de calcul" },
+  { id: "installation", h: "Installation", d: "Pose, câblage, raccordement, repérage.", out: "Une installation repérée" },
+  { id: "mise-en-service", h: "Mise en service", d: "Contrôles, mesures, essais de fonctionnement, corrections éventuelles.", out: "Des essais effectués et une prise en main" },
+  { id: "maintenance", h: "Maintenance", d: "Contrôles périodiques, dépannage, améliorations.", out: "Un suivi écrit des interventions" },
+];
+export const services = [
+  { id: "etudes-conseils", h: "Études & conseils", d: "Bilan de puissance, analyse des besoins, comparaison des solutions possibles avant d’engager un budget.", gets: "Des recommandations chiffrables par lot" },
+  { id: "prestation-conception", h: "Conception", d: "Dimensionnement des installations, plans d’exécution, schémas unifilaires, choix et coordination des équipements.", gets: "Un dossier technique exploitable sur le chantier" },
+  { id: "prestation-installation", h: "Installation", d: "Pose et raccordement des tableaux, chemins de câbles, luminaires, systèmes de sécurité, réseaux et équipements fluides.", gets: "Des circuits et des réseaux repérés" },
+  { id: "prestation-mise-en-service", h: "Mise en service", d: "Mesures, réglages, essais de démarrage et de basculement, puis formation des utilisateurs.", gets: "Une installation essayée en votre présence" },
+  { id: "maintenance-preventive", h: "Maintenance préventive", d: "Serrage, nettoyage, thermographie, essais des protections et des secours, selon un calendrier convenu.", gets: "Des visites planifiées et leur compte rendu" },
+  { id: "maintenance-corrective", h: "Maintenance corrective", d: "Recherche de l’origine d’une panne, réparation ou remplacement du composant, puis contrôle du fonctionnement.", gets: "La cause expliquée, pas seulement la pièce changée" },
+  { id: "renovation", h: "Rénovation & mise à niveau", d: "Reprise de tableaux anciens, remplacement d’équipements, rééquilibrage et sécurisation d’un réseau existant.", gets: "Un phasage compatible avec l’occupation du site" },
+  { id: "suivi-travaux", h: "Suivi des travaux", d: "Coordination entre électricité, sûreté et fluides, contrôle de l’avancement et des points d’arrêt.", gets: "Un interlocuteur unique pour les trois lots" },
+];
+
+/* ───────── Réalisations ───────── */
+export type Lot = "courant-fort" | "courant-faible" | "fluides";
+export interface Case { slug: string; lots: Lot[]; kind: string; title: string; short: string; teaser: string; photo?: PhotoKey }
+export const cases: Case[] = [
+  { slug: "poste-mt-bt", lots: ["courant-fort"], kind: "Moyenne tension", short: "Poste de transformation MT/BT", title: "Équiper un poste de transformation, du transformateur aux cellules", teaser: "Mise en place du transformateur, montage des cellules et raccordements dans un local dédié.", photo: "poste-cellules" },
+  { slug: "plateau-bureaux", lots: ["courant-fort", "courant-faible"], kind: "Tertiaire", short: "Plateau de bureaux", title: "Éclairer et protéger un plateau de bureaux", teaser: "Dalles LED encastrées et détection incendie, dans les bureaux et la salle de réunion.", photo: "bureaux-2" },
+  { slug: "residentiel", lots: ["courant-fort"], kind: "Résidentiel", short: "Projets résidentiels", title: "Deux projets résidentiels, à Marrakech et Dar Bouazza", teaser: "Deux projets d’habitation de l’entreprise." },
+  { slug: "pompage-tanger", lots: ["fluides"], kind: "Tanger · Pompage", short: "Pompage et évacuation des eaux", title: "Remettre au sec un site traversé par les réseaux électriques", teaser: "Détection de niveau, commande, pompes submersibles et refoulement après de fortes pluies.", photo: "pompage-coffret-interieur" },
+  { slug: "diagnostic-electrique", lots: ["courant-fort"], kind: "Tanger · Diagnostic", short: "Diagnostic après intempéries", title: "Lire un réseau électrique avant d’y toucher", teaser: "Deux postes, un réseau enterré, des constats classés et un plan d’action proposé.", photo: "transformateur-poste" },
+  { slug: "climatisation", lots: ["fluides"], kind: "Août 2026 · Climatisation", short: "Climatisation : fuite et remise en service", title: "Deux pannes sous un même symptôme", teaser: "Une fuite frigorifique le premier jour, un défaut électrique le second.", photo: "clim-unites-exterieures" },
+];
+
+/* ───────── Secteurs ───────── */
+export const sectors = [
+  { id: "residentiel", h: "Résidentiel et ensembles immobiliers", line: "Parties communes, logements, espaces extérieurs", q: ["Qui coupe et rétablit l’alimentation des parties communes ?", "La pression d’eau tient-elle au dernier étage ?", "Comment les visiteurs s’annoncent-ils ?"], s: "Une résidence en construction : tableaux des logements, interphonie, surpression et arrosage à coordonner avant la livraison.", l: ["courant-fort#tgbt", "courant-faible#controle-acces", "fluides#surpression"] },
+  { id: "hotellerie", h: "Hôtellerie", line: "Des sites occupés jour et nuit", q: ["Quelles charges doivent rester alimentées en cas de coupure ?", "Peut-on entretenir la climatisation sans fermer d’étage ?", "Les alarmes arrivent-elles à la bonne personne, la nuit ?"], s: "Un hôtel en exploitation : essais de basculement du secours et entretien des unités, planifiés zone par zone.", l: ["courant-fort#secours", "courant-faible#incendie", "fluides#climatisation"] },
+  { id: "tertiaire", h: "Bureaux et tertiaire", line: "Confort, réseaux et sécurité des occupants", q: ["Le tableau a-t-il la réserve pour un nouvel aménagement ?", "Le câblage suit-il les cloisons ?", "La détection incendie couvre-t-elle chaque bureau ?"], s: "Un plateau réaménagé : éclairage, câblage et détection repris en même temps que le faux plafond.", l: ["courant-fort#eclairage", "courant-faible#cablage", "fluides#ventilation"] },
+  { id: "industrie", h: "Industrie et locaux techniques", line: "Puissance, continuité, accès en hauteur", q: ["Quelle puissance reste disponible avant une extension ?", "Un défaut sur une machine arrête-t-il toute la ligne ?", "Les réseaux restent-ils accessibles pour la maintenance ?"], s: "Un atelier qui s’étend : bilan de puissance, nouveaux départs et cheminements en hauteur.", l: ["courant-fort#protection", "courant-fort#diagnostic", "fluides#pompage"] },
+];
+
+/* ───────── Besoins (accueil → contact) ───────── */
+export const needs = [
+  { v: "neuf", h: "Un bâtiment neuf à équiper", d: "Bilan de puissance, plans et coordination des trois lots avant l’ouverture du chantier." },
+  { v: "diagnostic", h: "Une installation qui pose problème", d: "Disjonctions, échauffements, armoires exposées : mesures sur place et rapport classé par priorité." },
+  { v: "eau", h: "De l’eau dans un local technique", d: "Analyse des arrivées d’eau, pompage automatique et mise à distance des équipements électriques." },
+  { v: "maintenance", h: "Une maintenance à planifier", d: "Calendrier de contrôles et compte rendu après chaque passage." },
+];

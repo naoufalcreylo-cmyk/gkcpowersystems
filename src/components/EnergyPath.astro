@@ -1,0 +1,15 @@
+---
+/** Schéma de principe original : parcours de l'énergie, avec équivalent texte. */
+const b = [["Réseau", "Arrivée HTA"], ["Poste", "HTA → BT"], ["TGBT", "Répartition"], ["Tableaux", "Par zone"], ["Usages", "Courants"]];
+---
+<figure class="ep">
+  <svg viewBox="0 0 1000 270" aria-hidden="true">
+    <path class="w" d="M30 70H970M480 70V196M480 196H840" /><path class="b" d="M160 196H480" />
+    {b.map(([t, s], i) => <g transform={`translate(${30 + i * 205} 36)`}><rect width="140" height="68" /><text x="14" y="30">{t}</text><text class="s" x="14" y="51">{s}</text></g>)}
+    <g transform="translate(30 162)"><rect class="k" width="160" height="68" /><text x="14" y="30">Secours</text><text class="s" x="14" y="51">Groupe, onduleur</text></g>
+    <g transform="translate(400 162)"><rect class="k" width="160" height="68" /><text x="14" y="30">Inverseur</text><text class="s" x="14" y="51">Réseau / secours</text></g>
+    <g transform="translate(780 162)"><rect class="k" width="190" height="68" /><text x="14" y="30">Charges essentielles</text><text class="s" x="14" y="51">Maintenues</text></g>
+  </svg>
+  <figcaption><span class="mono mono--brass">Schéma de principe</span> Le réseau alimente le poste de transformation, qui alimente le tableau général (TGBT), puis les tableaux de zone et les usages. En cas de coupure, l’inverseur relie les charges essentielles au groupe électrogène ou à l’onduleur. Ce schéma ne décrit aucun site particulier.</figcaption>
+</figure>
+<style>.ep { border: 1px solid var(--line-2); background: var(--color-bg-2); padding: clamp(16px, 2.5vw, 36px); } svg { width: 100%; } rect { fill: var(--color-bg); stroke: var(--color-text-2); } .k { stroke: var(--color-brass); } .w { fill: none; stroke: var(--color-text-2); } .b { fill: none; stroke: var(--color-brass); stroke-dasharray: 7 6; } text { fill: var(--color-text); font: 500 19px var(--font-head); } .s { fill: var(--color-text-2); font: 400 13px var(--font-mono); } figcaption { font-size: 0.9375rem; color: var(--color-text-2); margin-top: 18px; max-width: 80ch; } figcaption span { margin-right: 10px; } @media (max-width: 760px) { svg { display: none; } figcaption { margin: 0; } figcaption span { display: block; margin-bottom: 6px; } }</style>

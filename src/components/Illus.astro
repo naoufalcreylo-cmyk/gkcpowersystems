@@ -1,0 +1,18 @@
+---
+/** Illustration sous licence libre, recadrée séparément pour ordinateur (d) et mobile (m). */
+import { getImage } from "astro:assets";
+import { illus, type IllusKey } from "../data/illus";
+interface Props { name: IllusKey; sizes?: string; priority?: boolean; alt?: string; class?: string }
+const { name, sizes = "100vw", priority = false, alt, class: cls } = Astro.props;
+const a = illus(name);
+const set = async (src: ImageMetadata, format: "avif" | "webp") => { const W = [640, 960, 1280, 1920, 2560].filter((w) => w < src.width).concat(Math.min(src.width, 2880)); return (await getImage({ src, format, widths: W, quality: format === "avif" ? 52 : 72 })).srcSet.attribute; };
+const fb = await getImage({ src: a.d, format: "jpg", width: 1280, quality: 78 });
+---
+<picture class:list={["illus", cls]}>
+  <source media="(max-width: 1000px)" type="image/avif" srcset={await set(a.m, "avif")} sizes={sizes} width={a.m.width} height={a.m.height} />
+  <source media="(max-width: 1000px)" type="image/webp" srcset={await set(a.m, "webp")} sizes={sizes} width={a.m.width} height={a.m.height} />
+  <source type="image/avif" srcset={await set(a.d, "avif")} sizes={sizes} />
+  <source type="image/webp" srcset={await set(a.d, "webp")} sizes={sizes} />
+  <img src={fb.src} alt={alt ?? a.alt} width={a.d.width} height={a.d.height} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" />
+</picture>
+<style>.illus, .illus img { display: block; width: 100%; height: 100%; } .illus img { object-fit: cover; }</style>

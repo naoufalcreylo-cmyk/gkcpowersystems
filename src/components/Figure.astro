@@ -1,0 +1,39 @@
+---
+/** Photo réelle fournie par le client. Cadre « plaque » ; largeur affichée ≤ pixels utiles / 1,5 : jamais d'agrandissement. */
+import { Picture } from "astro:assets";
+import { photo, type PhotoKey } from "../data/photos";
+import { PREVIEW_CASES } from "../config";
+interface Props { name: PhotoKey; ratio?: "3 / 2" | "4 / 5" | "16 / 9"; fig?: string; caption?: string | false; pos?: string; priority?: boolean; sizes?: string; zoom?: boolean; alt?: string; class?: string }
+const { name, ratio = "3 / 2", fig, caption, pos, priority = false, sizes: hint, zoom = false, alt, class: cls } = Astro.props;
+const p = photo(name);
+const show = p.src && (!p.sensitive || PREVIEW_CASES);
+const src = p.src as ImageMetadata;
+const [a, b] = ratio.split("/").map(Number);
+const useful = show ? Math.min(src.width, (src.height * a) / b) : 0;
+const max = Math.round(useful / 1.5);
+// Le recadrage « cover » consomme plus de largeur que le cadre : sizes en tient compte.
+const k = show ? Math.max(1, src.width / src.height / (a / b)) * 1.02 : 1;
+const px = Math.min(max, Number(hint?.match(/(\d+)px$/)?.[1] ?? 480) + 30);
+const sizes = `(max-width: 760px) ${Math.ceil(92 * k)}vw, ${Math.ceil(px * k)}px`;
+const cap = caption === undefined ? p.caption : caption;
+---
+{show && (
+  <figure class:list={["fig", cls]} style={`--max:${max}px;--r:${ratio};--pos:${pos ?? p.pos ?? "50% 50%"}`}>
+    <div class="fig__f">
+      <Picture src={src} alt={alt ?? p.alt} widths={[400, 640, 900].filter((w) => w < src.width).concat(src.width)} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} />
+      {zoom && <button type="button" class="fig__z" data-zoom aria-label={`Agrandir : ${p.caption}`}><span aria-hidden="true">+</span></button>}
+    </div>
+    {cap && <figcaption class="mono">{fig && <span>{fig}</span>}{cap}</figcaption>}
+  </figure>
+)}
+<style>
+  .fig { width: 100%; max-width: var(--max); border: 1px solid var(--line-2); background: var(--color-bg-2); }
+  .fig__f { position: relative; aspect-ratio: var(--r); overflow: hidden; }
+  .fig__f :global(picture), .fig__f :global(img) { display: block; width: 100%; height: 100%; }
+  .fig__f :global(img) { object-fit: cover; object-position: var(--pos); transform: scale(1.015); }
+  figcaption { padding: 11px 14px; border-top: 1px solid var(--line-2); text-transform: none; letter-spacing: 0.01em; font-size: 0.8125rem; }
+  figcaption span { color: var(--color-brass); margin-right: 12px; letter-spacing: 0.06em; }
+  .fig__z { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: zoom-in; }
+  .fig__z span { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; display: grid; place-items: center; background: var(--color-bg); font: 400 1.25rem/1 var(--font-mono); color: var(--color-brass); }
+  .fig__z:focus-visible { outline-offset: -4px; }
+</style>

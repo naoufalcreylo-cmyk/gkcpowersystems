@@ -1,0 +1,17 @@
+---
+/** Carte originale : trait de côte simplifié d'après coordonnées géographiques, nord et centre du Maroc. Aucune frontière tracée. */
+import { PREVIEW_ZONE } from "../config";
+const coast: [number, number][] = [[-9.82,29.35],[-9.62,30.1],[-9.62,30.42],[-9.89,30.63],[-9.83,31.1],[-9.77,31.51],[-9.35,32.0],[-9.25,32.3],[-9.28,32.53],[-8.95,32.8],[-8.52,33.25],[-8.3,33.32],[-7.95,33.48],[-7.62,33.61],[-7.1,33.87],[-6.84,34.04],[-6.6,34.3],[-6.3,34.85],[-6.16,35.2],[-6.03,35.47],[-5.93,35.79],[-5.6,35.84],[-5.36,35.9],[-5.3,35.6],[-5.07,35.4],[-4.68,35.2],[-4.3,35.16],[-3.93,35.25],[-3.4,35.21],[-3.1,35.3],[-2.97,35.43],[-2.9,35.2],[-2.5,35.12],[-2.21,35.09]];
+const X = (l: number) => (l + 10.6) * 62, Y = (a: number) => (36.4 - a) * 74;
+const d = coast.map(([l, a], i) => `${i ? "L" : "M"}${X(l).toFixed(1)} ${Y(a).toFixed(1)}`).join("");
+const cities = [
+  { n: "Casablanca", s: "Siège", l: -7.62, a: 33.59, k: 1 }, { n: "Tanger", s: "Pompage, diagnostic", l: -5.83, a: 35.76, k: 0, below: 1 }, { n: "Dar Bouazza", s: "Résidentiel", l: -7.82, a: 33.52, k: 0, below: 1 }, { n: "Marrakech", s: "Résidentiel", l: -8.0, a: 31.63, k: 0 },
+  ...(PREVIEW_ZONE ? [{ n: "Rabat", s: "", l: -6.84, a: 34.04, k: 0, below: 1 }] : []),
+];
+---
+<svg class="map" viewBox="0 0 540 530" role="img" aria-label={`Carte du nord et du centre du Maroc : ${cities.map((c) => c.n).join(", ")}.`}>
+  <g class="grat">{[-10, -8, -6, -4].map((l) => <path d={`M${X(l)} 0V530`} />)}{[35, 33, 31].map((a) => <path d={`M0 ${Y(a)}H540`} />)}</g>
+  <path class="sea" d={d} />
+  {cities.map((c) => <g transform={`translate(${X(c.l)} ${Y(c.a)})`}>{c.k ? <rect x="-7" y="-7" width="14" height="14" class="hq" /> : <circle r="4.5" class="pt" />}<text x={"below" in c ? -14 : 18} y={"below" in c ? -5 : 1} text-anchor={"below" in c ? "end" : "start"}>{c.n}</text><text class="s" x={"below" in c ? -14 : 18} y={"below" in c ? 12 : 18} text-anchor={"below" in c ? "end" : "start"}>{c.s}</text></g>)}
+</svg>
+<style>.map { width: 100%; height: auto; } .grat path { stroke: var(--line); stroke-width: 1; } .sea { fill: none; stroke: var(--color-text-2); stroke-width: 1.6; stroke-linejoin: round; } .hq, .pt { fill: var(--color-brass); } text { fill: var(--color-text); font: 500 19px var(--font-head); } .s { fill: var(--color-text-2); font: 400 12.5px var(--font-mono); }</style>

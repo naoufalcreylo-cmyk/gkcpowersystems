@@ -1,0 +1,22 @@
+---
+/** En-tête de page interne : image 16:9 propre à la page, fil d'Ariane, titre et intro. */
+import Illus from "./Illus.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import { illus, type IllusKey } from "../data/illus";
+interface Props { img: IllusKey; crumbs: [string, string?][]; index?: string; title: string; intro: string }
+const { img, crumbs, index, title, intro } = Astro.props;
+---
+<section class="ph">
+  <div class="ph__img"><Illus name={img} priority sizes="(max-width: 1000px) 100vw, (max-width: 1800px) 66vw, 1120px" /></div>
+  <div class="wrap ph__in">
+    <Breadcrumb items={crumbs} />
+    <div class="ph__t">{index && <p class="mono mono--brass">{index}</p>}<h1>{title}</h1><p class="lead">{intro}</p><slot /></div>
+    <p class="mono ph__c">{illus(img).caption} (illustration)</p>
+  </div>
+</section>
+<style>
+  .ph { position: relative; background: var(--color-bg-2); border-bottom: 1px solid var(--line); overflow: hidden; } .ph__img { position: absolute; inset: 0 0 0 auto; height: 100%; aspect-ratio: 16 / 9; max-width: 64%; }
+  .ph__in { position: relative; min-height: clamp(460px, 37vw, 580px); display: flex; flex-direction: column; } .ph__t { margin-block: auto; padding-block: 36px 24px; width: min(33%, 480px); } .ph__t h1 { font-size: clamp(2.25rem, 1.2rem + 2.7vw, 3.75rem); margin: 14px 0 20px; } .ph__t .lead { color: var(--color-text-2); font-size: 1.125rem; }
+  .ph__in :global(.crumb) { max-width: 33%; } .ph__c { position: absolute; right: var(--gutter); bottom: 0; background: var(--color-bg); padding: 8px 14px; text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+  @media (max-width: 1000px) { .ph__img { position: static; max-width: none; width: 100%; height: auto; aspect-ratio: 4 / 3; } .ph__in { min-height: 0; } .ph__t { width: auto; max-width: 620px; padding-block: 22px 40px; } .ph__in :global(.crumb) { max-width: none; } .ph__c { position: static; order: -1; align-self: flex-start; padding: 8px 0 0; background: none; } }
+</style>

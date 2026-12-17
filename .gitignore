@@ -3,7 +3,7 @@ dist/
 .astro/
 tools/node_modules/
 # Documents privés du client : ne jamais publier
-_private/
+private/
 sources/
 tools/screens/
 *.log
@@ -11,3 +11,5 @@ tools/screens/
 .env.*
 src/assets/photos-private/
 src/data/private-details.ts
+_private/
+!.env.apercu

@@ -263,6 +263,60 @@ export const photoMeta = {
     pos: "40% 50%",
     source: `${SRC_FL}, p. 27`,
   },
+  "poste-cellules": {
+    alt: "Rangée de cellules moyenne tension en cours de montage dans un local blanc ; capots ouverts, escabeau et marchepied orange au premier plan.",
+    caption: "Cellules moyenne tension en cours de montage.",
+    source: "Maquette client",
+  },
+  "poste-disjoncteur": {
+    alt: "Disjoncteur de cellule moyenne tension posé au sol devant la cellule ouverte.",
+    caption: "Disjoncteur de cellule, avant mise en place.",
+    source: "Maquette client",
+  },
+  "poste-local": {
+    alt: "Local technique blanc éclairé par des réglettes, rangée de cellules électriques à gauche.",
+    caption: "Le local technique et son éclairage.",
+    source: "Maquette client",
+  },
+  "poste-raccordement": {
+    pos: "30% 60%",
+    alt: "Technicien ganté travaillant sur le dessus d’un transformateur à ailettes.",
+    caption: "Raccordement du transformateur.",
+    source: "Maquette client",
+  },
+  "poste-transfo-cellules": {
+    alt: "Transformateur à ailettes relié par trois câbles en arc ; rangée de cellules moyenne tension à l’arrière-plan.",
+    caption: "Transformateur raccordé, cellules à l’arrière-plan.",
+    source: "Maquette client",
+  },
+  "poste-transfo": {
+    alt: "Transformateur gris à ailettes et ses trois câbles en arc, dans un local technique blanc.",
+    caption: "Transformateur MT/BT dans son local.",
+    source: "Maquette client",
+  },
+  "poste-vue": {
+    alt: "Vue du local technique : transformateur à gauche, cellules au fond, éclairage au plafond.",
+    caption: "Vue d’ensemble du poste.",
+    source: "Maquette client",
+  },
+  "bureaux-1": {
+    pos: "50% 78%",
+    alt: "Faux plafond de bureau avec dalles LED encastrées et détecteur rouge.",
+    caption: "Dalles LED et détecteur en faux plafond.",
+    source: "Maquette client",
+  },
+  "bureaux-2": {
+    pos: "50% 0%",
+    alt: "Salle de réunion : dalles LED et détecteur rouge au plafond, grande fenêtre avec store.",
+    caption: "Salle de réunion : éclairage et détection.",
+    source: "Maquette client",
+  },
+  "bureaux-3": {
+    pos: "50% 10%",
+    alt: "Bureau individuel meublé, détecteur rouge au centre du plafond.",
+    caption: "Détecteur au plafond d’un bureau.",
+    source: "Maquette client",
+  },
 } satisfies Record<string, PhotoMeta>;
 
 export type PhotoKey = keyof typeof photoMeta;

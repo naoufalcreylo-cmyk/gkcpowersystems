@@ -1,48 +1,14 @@
 ---
-import Base from "../../layouts/Base.astro";
-import PageIntro from "../../components/PageIntro.astro";
-import Fig from "../../components/Fig.astro";
-import type { PhotoKey } from "../../data/photos";
-
-const trades: { href: string; title: string; plain: string; scope: string; photo: PhotoKey }[] = [
-  { href: "/expertises/courant-fort/", title: "Courant fort", plain: "L’énergie électrique du bâtiment", scope: "Postes HTA/BT, TGBT et tableaux, chemins de câbles, protections, éclairage, groupes électrogènes et onduleurs.", photo: "cellules-hta-disjoncteur" },
-  { href: "/expertises/courant-faible/", title: "Courant faible", plain: "Sûreté, détection et communication", scope: "Vidéosurveillance, contrôle d’accès, détection d’intrusion et d’incendie, réseaux informatiques, domotique.", photo: "poste-supervision-video" },
-  { href: "/expertises/fluides/", title: "Fluides", plain: "Eau, pompage, air et climatisation", scope: "Plomberie, distribution d’eau, pompage et surpression, eau incendie, arrosage, climatisation, ventilation.", photo: "clim-unites-exterieures" },
-];
+import Site from "../../layouts/Site.astro"; import Illus from "../../components/Illus.astro"; import Breadcrumb from "../../components/Breadcrumb.astro"; import CtaBand from "../../components/CtaBand.astro"; import { expertises, allSubs } from "../../data/site"; import type { IllusKey } from "../../data/illus";
+const im: IllusKey[] = ["chemin-cables-2", "camera-jaune", "manometres-2"];
 ---
-<Base title="Nos expertises : courant fort, courant faible et fluides" description="Les trois métiers de GKC Power Systems : courant fort, courant faible et fluides du bâtiment. Études, installation, mise en service et maintenance.">
-  <PageIntro kicker="Expertises" title="Trois métiers techniques, un seul interlocuteur" lead="Un bâtiment fonctionne quand son électricité, ses systèmes de sécurité et ses réseaux de fluides sont pensés ensemble. Chaque métier a sa page détaillée." />
-  <section class="section--tight" aria-label="Les trois expertises">
-    <div class="wrap">
-      <ul class="list">
-        {trades.map((t) => (
-          <li>
-            <a class="row grid" href={t.href}>
-              <div class="row__fig"><Fig name={t.photo} ratio="3 / 2" bare sizes="(max-width: 760px) 100vw, 400px" /></div>
-              <div class="row__text">
-                <h2>{t.title}</h2>
-                <p class="row__plain">{t.plain}</p>
-                <p class="row__scope">{t.scope}</p>
-                <span class="row__more">Découvrir <span class="arrow" aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  <div class="section--tight"></div>
-</Base>
+<Site title="Expertises : courant fort, courant faible, fluides" description="Les trois métiers de GKC Power Systems et leurs sous-services : électricité, sûreté et réseaux, eau et air.">
+  <section class="wrap top"><Breadcrumb items={[["Expertises"]]} /><h1>Trois métiers, un même bâtiment</h1><p class="lead sub">Une pompe dépend d’un tableau, une caméra d’un réseau, une alarme d’un secours. Choisissez une entrée ; nous relierons le reste.</p></section>
+  <section class="pan" aria-label="Les trois métiers">{expertises.map((e, i) => <a href={`/expertises/${e.slug}/`}><Illus name={im[i]} sizes="(max-width: 900px) 100vw, (max-width: 1700px) 600px, 40vw" /><span class="pan__t"><span class="mono mono--brass">{e.n}</span><b>{e.name}</b><span>{e.line}</span></span></a>)}</section>
+  <section class="sec wrap idx">{expertises.map((e) => <div><h2>{e.name}</h2><ul class="lines">{allSubs(e).map((s) => <li><a href={`/expertises/${e.slug}/#${s.id}`}>{s.label}</a></li>)}</ul></div>)}</section>
+  <CtaBand title="Vous hésitez entre deux métiers ?" text="Décrivez la situation sans vous soucier du vocabulaire." />
+</Site>
 <style>
-  .list { list-style: none; border-top: 2px solid var(--ink); }
-  .list li { border-bottom: 1px solid var(--rule); }
-  .row { text-decoration: none; color: inherit; padding: 28px 0; align-items: center; row-gap: 20px; }
-  .row__fig { grid-column: 1 / span 4; }
-  .row__text { grid-column: 6 / span 6; }
-  .row h2 { font-size: var(--fs-h2); margin-bottom: 4px; }
-  .row__plain { color: var(--ink-3); margin: 0 0 12px; }
-  .row__scope { color: var(--ink-2); margin: 0 0 16px; max-width: 38rem; }
-  .row__more { font-weight: 500; color: var(--navy); border-bottom: 1px solid currentColor; }
-  .row:hover h2 { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  @media (max-width: 760px) { .row__fig, .row__text { grid-column: 1 / -1; } }
+  .top { padding-bottom: clamp(32px, 4vw, 56px); } .top h1 { margin: clamp(20px, 3vw, 44px) 0 18px; max-width: 14ch; } .pan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; } .pan a { position: relative; height: 660px; overflow: hidden; text-decoration: none; } .pan :global(picture) { position: absolute; inset: 0; } .pan :global(img) { transition: transform 0.25s var(--ease); } .pan a:hover :global(img) { transform: scale(1.03); } .pan a::after { content: ""; position: absolute; inset: 0; background: var(--veil-b); } .pan__t { position: absolute; z-index: 1; inset: auto 0 0; padding: 28px clamp(20px, 2.6vw, 40px) 34px; display: grid; gap: 8px; background: var(--color-bg); } .pan b { font: 500 clamp(1.875rem, 1.2rem + 1.8vw, 2.75rem)/1 var(--font-head); } .pan a:focus-visible { outline-offset: -4px; }
+  .idx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--gap); } .idx h2 { font-size: 1.625rem; margin-bottom: 18px; } @media (max-width: 900px) { .pan, .idx { grid-template-columns: 1fr; } .pan a { height: 440px; } }
 </style>

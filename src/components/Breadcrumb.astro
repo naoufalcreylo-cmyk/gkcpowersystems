@@ -1,0 +1,8 @@
+---
+interface Props { items: [string, string?][] }
+const { items } = Astro.props;
+---
+<nav class="crumb mono" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li>{items.map(([l, h]) => <li>{h ? <a href={h}>{l}</a> : <span aria-current="page">{l}</span>}</li>)}</ol></nav>
+<style>
+  .crumb { font-size: 0.75rem; text-transform: none; letter-spacing: 0.02em; padding-top: 14px; } ol { display: flex; flex-wrap: wrap; } li { display: flex; align-items: center; min-height: 32px; } li + li::before { content: "/"; margin: 0 9px; color: var(--color-brass); } a { text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; } a:hover { color: var(--color-text); text-decoration: underline; } [aria-current] { color: var(--color-text); }
+</style>
