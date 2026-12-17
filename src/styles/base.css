@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--color-bg); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 24px); -webkit-text-size-adjust: 100%; }
+html { background: var(--color-bg); color-scheme: dark; scroll-padding-top: calc(var(--head-h) + 24px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 1.0625rem/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; } img, svg { display: block; max-width: 100%; } a { color: inherit; }
@@ -28,9 +28,21 @@ p { max-width: 66ch; text-wrap: pretty; }
 .lines a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 46px; padding: 9px 0; text-decoration: none; } .lines a:hover { color: var(--color-blue); } .lines a::after { content: "→"; color: var(--color-brass); }
 /* plaque signalétique */
 .plate { display: block; background: var(--color-plate); line-height: 0; } .plate img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.logo { display: block; line-height: 0; } .logo img { width: 100%; height: auto; }
 .skip { position: absolute; left: -9999px; z-index: 100; background: var(--color-brass); color: var(--color-ink); padding: 14px 20px; } .skip:focus { left: 12px; top: 12px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pre { opacity: 0; transform: translateY(14px); } .in { opacity: 1; transform: none; transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+/* ── Animations (classe .motion posée par scripts/motion.ts) ── */
+html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: hidden; }
+.motion [data-reveal].pre { opacity: 0; transform: translateY(32px); } .motion [data-reveal].in { opacity: 1; transform: none; transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: var(--d, 0s); }
+.words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; } .words .w > span { display: inline-block; }
+.motion .words.pre .w > span { transform: translateY(110%); } .motion .words.in .w > span { transform: none; transition: transform 1s var(--ease-out) calc(var(--i) * 40ms + var(--d, 0s)); }
+.motion [data-clip].pre { clip-path: inset(0 0 100% 0); } .motion [data-clip].in { clip-path: inset(0 0 0 0); transition: clip-path 1.3s var(--ease-io) var(--d, 0s); }
+.motion [data-clip].pre img { transform: scale(1.18); } .motion [data-clip].in img { transform: scale(1.015); transition: transform 1.8s var(--ease-out) var(--d, 0s); }
+[data-parallax] { will-change: transform; }
+/* Repère lettré de section, façon plan électrique */
+.tag { display: inline-flex; align-items: center; gap: 12px; font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text); }
+.tag b { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--color-brass); color: var(--color-brass); font-weight: 500; }
+.thin { font-family: var(--font-head); font-weight: 200; letter-spacing: -0.04em; line-height: 0.82; }
 html.lock { overflow: hidden; }
 @media (max-width: 900px) { body { font-size: 1.0625rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } .pre { opacity: 1; transform: none; } }

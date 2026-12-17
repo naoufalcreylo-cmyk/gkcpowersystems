@@ -2,6 +2,7 @@
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans-condensed/latin-500.css";
+import "@fontsource/ibm-plex-sans-condensed/latin-200.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import fBody from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import fHead from "@fontsource/ibm-plex-sans-condensed/files/ibm-plex-sans-condensed-latin-500-normal.woff2?url";
@@ -45,11 +46,7 @@ const org = { "@context": "https://schema.org", "@type": "LocalBusiness", name: 
     <Footer />
     <script>
       import "../scripts/track";
-      // Révélation : seuls les blocs situés sous l'écran sont masqués puis révélés, une fois.
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-        document.querySelectorAll("[data-reveal]").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); } });
-      }
+      import "../scripts/motion";
     </script>
   </body>
 </html>

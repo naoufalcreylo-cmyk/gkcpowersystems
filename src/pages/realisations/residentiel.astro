@@ -1,6 +1,6 @@
 ---
-import CasePage from "../../components/CasePage.astro"; import { detail } from "../../data/private";
-const a = detail("resid-marrakech", "Projet résidentiel à Marrakech"), b = detail("resid-dar-bouazza", "Projet résidentiel à Dar Bouazza");
+import CasePage from "../../components/CasePage.astro";
+const a = "Projet El Fath, Marrakech", b = "Projet Dar Bouazza";
 ---
 <CasePage slug="residentiel" description="Deux projets résidentiels de GKC Power Systems, à Marrakech et à Dar Bouazza." intro="Un dossier volontairement court : nous ne publions que ce qui est documenté." facts={[["Type de site", "Résidentiel"], ["Lieux", "Marrakech, Dar Bouazza"], ["Intervention", "Détail à venir"]]} img="nuit-4" cta="Une villa ou une résidence en projet ?" besoin="neuf">
   <section><h2>Les deux projets</h2><ul class="rows"><li><b>{a}</b><span>Photos et détail des lots à venir.</span></li><li><b>{b}</b><span>Photos et détail des lots à venir.</span></li></ul></section>

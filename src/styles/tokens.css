@@ -14,6 +14,6 @@
   --ratio-wide: 21 / 9; --ratio-page: 16 / 9; --ratio-card: 3 / 2; --ratio-tall: 4 / 5; --ratio-mob: 4 / 3;
   --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: clamp(72px, 8.5vw, 128px);
   --gutter: clamp(20px, 4vw, 56px); --gap: clamp(20px, 2.4vw, 36px); --maxw: 1400px;
-  --head-h: 80px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --head-h: 80px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (max-width: 1179px) { :root { --head-h: 64px; } }

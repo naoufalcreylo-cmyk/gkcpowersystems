@@ -82,19 +82,44 @@ export const services = [
   { id: "maintenance-preventive", h: "Maintenance préventive", d: "Serrage, nettoyage, thermographie, essais des protections et des secours, selon un calendrier convenu.", gets: "Des visites planifiées et leur compte rendu" },
   { id: "maintenance-corrective", h: "Maintenance corrective", d: "Recherche de l’origine d’une panne, réparation ou remplacement du composant, puis contrôle du fonctionnement.", gets: "La cause expliquée, pas seulement la pièce changée" },
   { id: "renovation", h: "Rénovation & mise à niveau", d: "Reprise de tableaux anciens, remplacement d’équipements, rééquilibrage et sécurisation d’un réseau existant.", gets: "Un phasage compatible avec l’occupation du site" },
+  { id: "contrats-maintenance", h: "Contrats de maintenance", d: "Un contrat annuel fixe la fréquence des visites, les équipements suivis et la façon de nous appeler en cas de panne.", gets: "Un calendrier de visites, un compte rendu à chaque passage" },
   { id: "suivi-travaux", h: "Suivi des travaux", d: "Coordination entre électricité, sûreté et fluides, contrôle de l’avancement et des points d’arrêt.", gets: "Un interlocuteur unique pour les trois lots" },
 ];
 
 /* ───────── Réalisations ───────── */
 export type Lot = "courant-fort" | "courant-faible" | "fluides";
-export interface Case { slug: string; lots: Lot[]; kind: string; title: string; short: string; teaser: string; photo?: PhotoKey }
+export interface Case { slug: string; lots: Lot[]; client?: string; kind: string; title: string; short: string; teaser: string; photo?: PhotoKey; tall?: PhotoKey }
 export const cases: Case[] = [
-  { slug: "poste-mt-bt", lots: ["courant-fort"], kind: "Moyenne tension", short: "Poste de transformation MT/BT", title: "Équiper un poste de transformation, du transformateur aux cellules", teaser: "Mise en place du transformateur, montage des cellules et raccordements dans un local dédié.", photo: "poste-cellules" },
-  { slug: "plateau-bureaux", lots: ["courant-fort", "courant-faible"], kind: "Tertiaire", short: "Plateau de bureaux", title: "Éclairer et protéger un plateau de bureaux", teaser: "Dalles LED encastrées et détection incendie, dans les bureaux et la salle de réunion.", photo: "bureaux-2" },
-  { slug: "residentiel", lots: ["courant-fort"], kind: "Résidentiel", short: "Projets résidentiels", title: "Deux projets résidentiels, à Marrakech et Dar Bouazza", teaser: "Deux projets d’habitation de l’entreprise." },
-  { slug: "pompage-tanger", lots: ["fluides"], kind: "Tanger · Pompage", short: "Pompage et évacuation des eaux", title: "Remettre au sec un site traversé par les réseaux électriques", teaser: "Détection de niveau, commande, pompes submersibles et refoulement après de fortes pluies.", photo: "pompage-coffret-interieur" },
-  { slug: "diagnostic-electrique", lots: ["courant-fort"], kind: "Tanger · Diagnostic", short: "Diagnostic après intempéries", title: "Lire un réseau électrique avant d’y toucher", teaser: "Deux postes, un réseau enterré, des constats classés et un plan d’action proposé.", photo: "transformateur-poste" },
+  { slug: "barry-callebaut", lots: ["courant-faible", "courant-fort"], client: "Barry Callebaut", kind: "Industrie · Détection incendie", short: "Barry Callebaut : détection incendie", title: "Une détection incendie adressable dans une usine en activité", teaser: "Centrale, détecteurs, déclencheurs, sirènes et éclairage de sécurité, posés entre les cuves et les tuyauteries.", photo: "bc-declencheur", tall: "bc-echelle" },
+  { slug: "frdisi", lots: ["courant-faible"], client: "FRDISI · SUPTECH Santé", kind: "Enseignement · Vidéosurveillance", short: "FRDISI : précâblage et vidéosurveillance", title: "Trois établissements câblés et placés sous vidéosurveillance", teaser: "Mohammedia, Essaouira et Fquih Ben Salah : baies, câblage certifié, caméras IP et formation des responsables.", photo: "fr-mosaique", tall: "fr-baie" },
+  { slug: "poste-mt-bt", lots: ["courant-fort"], kind: "Moyenne tension", short: "Poste de transformation MT/BT", title: "Équiper un poste de transformation, du transformateur aux cellules", teaser: "Mise en place du transformateur, montage des cellules et raccordements dans un local dédié.", photo: "poste-cellules", tall: "poste-raccordement" },
+  { slug: "pompage-tanger", lots: ["fluides"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Pompage", short: "HIST : pompage et évacuation", title: "Remettre au sec un site traversé par les réseaux électriques", teaser: "Détection de niveau, commande, pompes submersibles et refoulement après de fortes pluies.", photo: "pompage-coffret-interieur" },
+  { slug: "hist-fuites", lots: ["fluides"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Réseau d’eau", short: "HIST : deux fuites d’eau reprises", title: "Deux regards ouverts, deux fuites reprises", teaser: "Jonctions déposées, coudes et brides remontés, contrôle sans fuite apparente, le 16 décembre 2026.", photo: "hf-apres", tall: "hf-bride" },
+  { slug: "diagnostic-electrique", lots: ["courant-fort"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Diagnostic", short: "HIST : diagnostic électrique", title: "Lire un réseau électrique avant d’y toucher", teaser: "Deux postes, un réseau enterré, des constats classés et un plan d’action proposé.", photo: "transformateur-poste", tall: "transformateur-poste" },
+  { slug: "agma", lots: ["courant-faible"], client: "AGMA", kind: "Tertiaire · Maintenance incendie", short: "AGMA : détection incendie remise en service", title: "Une boucle de détection défaillante, un bâtiment de nouveau protégé", teaser: "Diagnostic de la boucle, câble remplacé, essais de chaque étage et remise en service.", photo: "ag-sirene" },
+  { slug: "plateau-bureaux", lots: ["courant-fort", "courant-faible"], kind: "Tertiaire", short: "Plateau de bureaux", title: "Éclairer et protéger un plateau de bureaux", teaser: "Dalles LED encastrées et détection incendie, dans les bureaux et la salle de réunion.", photo: "bureaux-2", tall: "bureaux-3" },
   { slug: "climatisation", lots: ["fluides"], kind: "Août 2026 · Climatisation", short: "Climatisation : fuite et remise en service", title: "Deux pannes sous un même symptôme", teaser: "Une fuite frigorifique le premier jour, un défaut électrique le second.", photo: "clim-unites-exterieures" },
+  { slug: "residentiel", lots: ["courant-fort"], client: "El Fath · Dar Bouazza", kind: "Résidentiel", short: "Projets El Fath et Dar Bouazza", title: "Deux projets résidentiels, à Marrakech et Dar Bouazza", teaser: "Projet El Fath à Marrakech et projet Dar Bouazza." },
+];
+
+/* ───────── Références (liste validée avec le client) et matériel ───────── */
+export const references: { name: string; detail: string; logo?: string; href: string }[] = [
+  { name: "Projet HIST", detail: "Tanger · pompage, diagnostic, réseau d’eau", href: "/realisations/pompage-tanger/" },
+  { name: "AGMA Assurance", detail: "Maintenance de la détection incendie", logo: "agma.svg", href: "/realisations/agma/" },
+  { name: "Barry Callebaut", detail: "Détection incendie adressable", logo: "barry-callebaut.svg", href: "/realisations/barry-callebaut/" },
+  { name: "FRDISI", detail: "Fondation de recherche, de développement et d’innovation en sciences et ingénierie · Mohammedia", logo: "frdisi.png", href: "/realisations/frdisi/" },
+  { name: "SUPTECH Santé", detail: "École supérieure · Essaouira", logo: "suptech.png", href: "/realisations/frdisi/" },
+  { name: "Projet El Fath", detail: "Résidentiel · Marrakech", href: "/realisations/residentiel/" },
+  { name: "Projet Dar Bouazza", detail: "Résidentiel · Dar Bouazza", href: "/realisations/residentiel/" },
+];
+export const brands: { name: string; use: string; logo?: string }[] = [
+  { name: "Hikvision", use: "Vidéosurveillance", logo: "hikvision.svg" },
+  { name: "Elkron", use: "Détection incendie et alarme" },
+  { name: "Somfy", use: "Domotique", logo: "somfy.svg" },
+  { name: "ZKTeco", use: "Serrures électroniques", logo: "zkteco.png" },
+  { name: "IMOU", use: "Caméras", logo: "imou.png" },
+  { name: "Nexans", use: "Câbles", logo: "nexans.svg" },
+  { name: "Finsecur", use: "Centrales incendie adressables", logo: "finsecur.svg" },
 ];
 
 /* ───────── Secteurs ───────── */

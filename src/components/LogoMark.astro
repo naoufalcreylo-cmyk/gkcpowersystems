@@ -1,0 +1,15 @@
+---
+/** Logo d'un client ou d'une marque en blanc détouré (tools/logos-white.mjs) ; sans fichier, le nom en typographie. */
+import { getImage } from "astro:assets";
+interface Props { logo?: string; name: string; h?: number }
+const { logo, name, h = 40 } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/logos-w/*.png", { eager: true });
+const f = logo ? files[`../assets/logos-w/${logo.replace(/\.\w+$/, ".png")}`]?.default : undefined;
+const img = f ? await getImage({ src: f, height: Math.min(f.height, h * 3), format: "webp" }) : null;
+const w = f ? Math.round((f.width / f.height) * h) : 0;
+---
+{img ? <img class="lm" src={img.src} alt={name} width={w} height={h} loading="lazy" decoding="async" /> : <span class="lm lm--t" style={`--h:${h}px`}>{name}</span>}
+<style>
+  .lm { display: block; height: auto; max-width: 100%; object-fit: contain; opacity: 0.86; transition: opacity 0.3s; }
+  .lm--t { display: flex; align-items: center; height: var(--h); font: 500 calc(var(--h) * 0.6)/1 var(--font-head); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); white-space: nowrap; }
+</style>

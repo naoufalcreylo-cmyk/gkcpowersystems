@@ -1,0 +1,8 @@
+---
+import CasePage from "../../components/CasePage.astro";
+---
+<CasePage slug="agma" description="AGMA : maintenance corrective du système de détection incendie, remplacement du câble de boucle et essais de chaque étage." intro="Un défaut sur le système de détection incendie de bureaux occupés. Il fallait trouver la cause, réparer, puis prouver que tout fonctionnait, étage par étage." facts={[["Client", "AGMA"], ["Type de site", "Bureaux sur plusieurs niveaux"], ["Intervention", "Maintenance corrective et essais fonctionnels"], ["Système", "Détection incendie"]]} lead={{ name: "ag-sirene", ratio: "4 / 5" }} gallery={[{ name: "ag-detecteur", ratio: "4 / 5" }]} cta="Une alarme en défaut, un contrat de maintenance à mettre en place ?" besoin="maintenance">
+  <section><h2>Diagnostic</h2><p>Inspection complète de la centrale et des équipements, puis diagnostic de la boucle de détection : c’est le câble de la boucle qui était en cause.</p></section>
+  <section><h2>Travaux</h2><ul class="rows"><li><b>Réparation</b><span>Remplacement du câble de boucle défectueux, pour rétablir la communication entre les équipements.</span></li><li><b>Alimentations</b><span>Vérification de l’alimentation principale et de secours.</span></li><li><b>Détecteurs</b><span>Contrôle des détecteurs de fumée à chaque niveau, à l’aérosol de test.</span></li><li><b>Alarme générale</b><span>Essai de déclenchement, sirènes vérifiées à chaque étage, réception par la centrale, réinitialisation.</span></li></ul></section>
+  <section class="res"><h2>Résultat constaté</h2><p>Détection correcte des alarmes, sirènes déclenchées sur tous les étages, aucune anomalie relevée après l’intervention. Le système a été remis en service.</p></section>
+</CasePage>

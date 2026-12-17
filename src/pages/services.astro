@@ -1,8 +1,8 @@
 ---
 import Site from "../layouts/Site.astro"; import PageHero from "../components/PageHero.astro"; import Timeline from "../components/Timeline.astro"; import CtaBand from "../components/CtaBand.astro"; import { method, services } from "../data/site";
 ---
-<Site title="Services et méthode" description="Cinq étapes et huit prestations : études, conception, installation, mise en service, maintenance, rénovation et suivi de travaux." og="conduits-pose">
-  <PageHero img="conduits-pose" crumbs={[["Services & méthode"]]} title="Une étape finit quand la suivante peut commencer" intro="Cinq étapes, huit prestations. Confiez-nous l’ensemble, ou seulement la partie qui vous manque." />
+<Site title="Services et méthode" description="Cinq étapes et neuf prestations : études, conception, installation, mise en service, maintenance, rénovation et suivi de travaux." og="conduits-pose">
+  <PageHero img="conduits-pose" crumbs={[["Services & méthode"]]} title="Une étape finit quand la suivante peut commencer" intro="Cinq étapes, neuf prestations. Confiez-nous l’ensemble, ou seulement la partie qui vous manque." />
   <section class="sec wrap" id="methode" aria-labelledby="m"><h2 id="m">La méthode</h2><div class="tl-w"><Timeline steps={method} /></div></section>
   <section class="sec sec--m" id="prestations" aria-labelledby="p"><div class="wrap g12"><div class="l"><h2 id="p">Les prestations</h2><p class="sub">Chacune peut faire l’objet d’une demande séparée.</p></div><div class="r">{services.map((s) => <article id={s.id}><h3>{s.h}</h3><div><p>{s.d}</p><p class="get"><span class="mono mono--brass">Vous recevez</span>{s.gets}</p></div></article>)}</div></div></section>
   <section class="sec wrap x"><h2>Appliqué à chaque métier</h2><ul class="lines"><li><a href="/expertises/courant-fort/#diagnostic">Diagnostic électrique</a></li><li><a href="/expertises/courant-faible/#incendie">Essais de détection incendie</a></li><li><a href="/expertises/fluides/#climatisation">Entretien et dépannage de climatisation</a></li></ul></section>

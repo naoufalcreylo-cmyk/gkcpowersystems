@@ -2,12 +2,12 @@
 import Site from "../../layouts/Site.astro"; import PageHero from "../../components/PageHero.astro"; import CaseThumb from "../../components/CaseThumb.astro"; import Figure from "../../components/Figure.astro"; import CtaBand from "../../components/CtaBand.astro"; import { cases, expertises } from "../../data/site";
 const [a, ...rest] = cases;
 ---
-<Site title="Réalisations" description="Six dossiers : poste de transformation, plateau de bureaux, résidentiel, pompage et diagnostic à Tanger, climatisation." og="chantier-grues">
-  <PageHero img="chantier-grues" crumbs={[["Réalisations"]]} title="Six dossiers à ouvrir" intro="Ce qui était demandé, ce qui a été fait, ce que les images montrent. Les points en attente sont signalés." />
+<Site title="Réalisations" description="Dix dossiers : Barry Callebaut, FRDISI, AGMA, projet HIST à Tanger, poste de transformation, bureaux, climatisation, résidentiel." og="chantier-grues">
+  <PageHero img="chantier-grues" crumbs={[["Réalisations"]]} title="Dix dossiers à ouvrir" intro="Ce qui était demandé, ce qui a été fait, ce que les images montrent. Les points en attente sont signalés." />
   <section class="sec wrap">
     <div class="flt" role="group" aria-label="Filtrer par métier" data-flt hidden><button type="button" aria-pressed="true" data-f="">Tous</button>{expertises.map((e) => <button type="button" aria-pressed="false" data-f={e.slug}>{e.name}</button>)}<span class="vh" role="status" data-st></span></div>
-    <article class="big" data-l={a.lots.join(" ")}><Figure name="poste-transfo-cellules" ratio="3 / 2" fig="À LA UNE" sizes="(max-width: 900px) 92vw, 733px" /><div><p class="mono mono--brass">{a.kind}</p><h2><a href={`/realisations/${a.slug}/`} data-track="case_open" data-track-label={a.slug}>{a.title}</a></h2><p class="sub">{a.teaser}</p></div></article>
-    <div class="lst">{rest.map((c) => <a href={`/realisations/${c.slug}/`} data-l={c.lots.join(" ")} data-track="case_open" data-track-label={c.slug}><CaseThumb c={c} sizes="(max-width: 760px) 92vw, 424px" /><span class="mono">{c.kind}</span><b>{c.title}</b><span class="sub">{c.teaser}</span></a>)}</div>
+    <article class="big" data-l={a.lots.join(" ")}><div data-clip><Figure name={a.photo!} ratio="3 / 2" fig="À LA UNE" sizes="(max-width: 900px) 92vw, 733px" /></div><div><p class="mono mono--brass">{a.kind}</p><h2 data-words><a href={`/realisations/${a.slug}/`} data-track="case_open" data-track-label={a.slug}>{a.title}</a></h2><p class="sub">{a.teaser}</p></div></article>
+    <div class="lst">{rest.map((c, i) => <a data-reveal style={`--d:${(i % 3) * 0.08}s`} href={`/realisations/${c.slug}/`} data-l={c.lots.join(" ")} data-track="case_open" data-track-label={c.slug}><CaseThumb c={c} sizes="(max-width: 760px) 92vw, 424px" /><span class="mono">{c.kind}</span><b>{c.title}</b><span class="sub">{c.teaser}</span></a>)}</div>
   </section>
   <CtaBand title="Votre chantier ressemble à l’un d’eux ?" />
 </Site>

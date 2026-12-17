@@ -2,17 +2,21 @@
 /** Illustration sous licence libre, recadrée séparément pour ordinateur (d) et mobile (m). */
 import { getImage } from "astro:assets";
 import { illus, type IllusKey } from "../data/illus";
-interface Props { name: IllusKey; sizes?: string; priority?: boolean; alt?: string; class?: string }
-const { name, sizes = "100vw", priority = false, alt, class: cls } = Astro.props;
+interface Props { name: IllusKey; sizes?: string; priority?: boolean; alt?: string; class?: string; frame?: number; frameM?: number; zoom?: number }
+const { name, sizes: hint = "100vw", priority = false, alt, class: cls, frame, frameM, zoom = 1 } = Astro.props;
 const a = illus(name);
+// Un cadre plus étroit que l'image (cover) ou une marge de parallaxe demandent plus de pixels : on multiplie sizes.
+const scale = (sz: string, k: number) => sz.replace(/(\d+(?:\.\d+)?)(vw|px)/g, (_m, n, u) => `${Math.ceil(+n * k)}${u}`);
+const kD = Math.max(1, frame ? a.d.width / a.d.height / frame : 1) * zoom, kM = Math.max(1, frameM ? a.m.width / a.m.height / frameM : 1) * zoom;
+const sizesD = scale(hint, kD), sizesM = scale(hint, kM);
 const set = async (src: ImageMetadata, format: "avif" | "webp") => { const W = [640, 960, 1280, 1920, 2560].filter((w) => w < src.width).concat(Math.min(src.width, 2880)); return (await getImage({ src, format, widths: W, quality: format === "avif" ? 52 : 72 })).srcSet.attribute; };
 const fb = await getImage({ src: a.d, format: "jpg", width: 1280, quality: 78 });
 ---
 <picture class:list={["illus", cls]}>
-  <source media="(max-width: 1000px)" type="image/avif" srcset={await set(a.m, "avif")} sizes={sizes} width={a.m.width} height={a.m.height} />
-  <source media="(max-width: 1000px)" type="image/webp" srcset={await set(a.m, "webp")} sizes={sizes} width={a.m.width} height={a.m.height} />
-  <source type="image/avif" srcset={await set(a.d, "avif")} sizes={sizes} />
-  <source type="image/webp" srcset={await set(a.d, "webp")} sizes={sizes} />
+  <source media="(max-width: 1000px)" type="image/avif" srcset={await set(a.m, "avif")} sizes={sizesM} width={a.m.width} height={a.m.height} />
+  <source media="(max-width: 1000px)" type="image/webp" srcset={await set(a.m, "webp")} sizes={sizesM} width={a.m.width} height={a.m.height} />
+  <source type="image/avif" srcset={await set(a.d, "avif")} sizes={sizesD} />
+  <source type="image/webp" srcset={await set(a.d, "webp")} sizes={sizesD} />
   <img src={fb.src} alt={alt ?? a.alt} width={a.d.width} height={a.d.height} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" />
 </picture>
 <style>.illus, .illus img { display: block; width: 100%; height: 100%; } .illus img { object-fit: cover; }</style>
