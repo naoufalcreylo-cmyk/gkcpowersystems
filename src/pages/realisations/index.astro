@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Fig from "../../components/Fig.astro";
+---
+<Base title="Réalisations : interventions documentées" description="Interventions documentées de GKC Power Systems : système de pompage à Tanger, diagnostic d’un réseau électrique, réparation et remise en service d’une climatisation.">
+  <PageIntro kicker="Réalisations" title="Des interventions documentées, photo par photo" lead="Chaque page décrit une intervention à partir de son dossier technique : la situation de départ, ce qui a été fait, ce qui a été vérifié. Sans extrapoler au-delà." />
+
+  <section class="section--tight" aria-label="Interventions">
+    <div class="wrap">
+      <article class="lead-case grid">
+        <a class="lead-case__fig" href="/realisations/pompage-tanger/" tabindex="-1" aria-hidden="true" data-track="case_open" data-track-label="pompage-tanger">
+          <Fig name="pompage-deux-pompes" ratio="722 / 424" bare priority sizes="(max-width: 900px) 100vw, 760px" />
+        </a>
+        <div class="lead-case__text">
+          <p class="k">Fluides · Tanger</p>
+          <h2><a href="/realisations/pompage-tanger/" data-track="case_open" data-track-label="pompage-tanger">À Tanger, évacuer l’eau au voisinage des installations électriques</a></h2>
+          <p>Après des pluies exceptionnelles, de l’eau s’accumulait près d’équipements électriques. Détection de niveau, coffrets de commande, pompes submersibles et refoulement : un système automatique, vérifié avant mise en service.</p>
+          <a class="textlink" href="/realisations/pompage-tanger/" aria-hidden="true" tabindex="-1">Voir le système de pompage <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <div class="grid others">
+        <article class="small-case">
+          <a href="/realisations/diagnostic-electrique/" class="small-case__link" data-track="case_open" data-track-label="diagnostic-electrique">
+            <Fig name="cellules-hta-disjoncteur" ratio="3 / 2" bare sizes="(max-width: 760px) 100vw, 600px" />
+            <p class="k">Courant fort · Tanger</p>
+            <h2>Comprendre un réseau électrique avant de le corriger</h2>
+            <p>Postes de transformation, TGBT, réseau enterré : architecture relevée, constats et plan d’action proposé en trois phases.</p>
+          </a>
+        </article>
+        <article class="small-case">
+          <a href="/realisations/climatisation/" class="small-case__link" data-track="case_open" data-track-label="climatisation">
+            <Fig name="clim-manometre" ratio="3 / 2" bare sizes="(max-width: 760px) 100vw, 600px" />
+            <p class="k">Fluides · 8 et 9 août 2026</p>
+            <h2>Une fuite frigorifique, un coffret en défaut, deux jours</h2>
+            <p>Recherche et réparation de fuite, contrôle du coffret électrique associé, essais finaux et remise en service.</p>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="section--tight"></div>
+</Base>
+
+<style>
+  .k { font-size: var(--fs-small); color: var(--ink-3); margin: 0 0 8px; }
+  .lead-case { align-items: end; row-gap: 24px; padding-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--rule); }
+  .lead-case__fig { grid-column: 1 / span 5; display: block; }
+  .lead-case__text { grid-column: 7 / span 6; }
+  .lead-case h2 { font-size: var(--fs-h2); margin-bottom: 16px; }
+  .lead-case h2 a { text-decoration: none; }
+  .lead-case h2 a:hover { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .lead-case__text > p:not(.k) { color: var(--ink-2); }
+  .others { padding-top: clamp(40px, 5vw, 72px); row-gap: 48px; }
+  .small-case { grid-column: span 6; }
+  .small-case__link { display: block; text-decoration: none; color: inherit; }
+  .small-case .k { margin-top: 18px; }
+  .small-case h2 { font-size: var(--fs-h3); margin-bottom: 10px; max-width: 26ch; }
+  .small-case p:not(.k) { color: var(--ink-2); margin: 0; max-width: 34rem; }
+  .small-case__link:hover h2 { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  @media (max-width: 900px) { .lead-case__fig, .lead-case__text { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .small-case { grid-column: 1 / -1; } }
+</style>

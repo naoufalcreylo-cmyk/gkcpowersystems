@@ -1,0 +1,170 @@
+---
+import Base from "../../layouts/Base.astro";
+import Fig from "../../components/Fig.astro";
+import NextSteps from "../../components/NextSteps.astro";
+import { SHOW_CASE_DETAILS } from "../../config";
+import { caseDetail } from "../../data/case-details";
+import "../../styles/case.css";
+
+const site = caseDetail("diagnostic-site", "Complexe résidentiel et hôtelier");
+const architecture = [
+  { h: "Deux postes de transformation", d: "Chacun abaisse la moyenne tension (HTA) en basse tension et alimente son propre tableau général." },
+  { h: "Deux tableaux généraux (TGBT)", d: "Ils répartissent l’énergie vers les départs basse tension. Une liaison BT relie les deux postes." },
+  { h: "Réseau basse tension enterré", d: "Des câbles enterrés et des chambres de tirage desservent les différentes zones du site." },
+  { h: "Coffrets et tableaux intermédiaires", d: "Ils assurent la distribution locale avant les tableaux terminaux." },
+  { h: "Distribution finale", d: "Villas, hôtel et services communs, dont certains exigent une continuité de fonctionnement." },
+];
+const findings = [
+  { h: "Réseau extérieur", d: "Humidité, infiltrations, drainage insuffisant ; protection mécanique et sectorisation à renforcer." },
+  { h: "Tableaux et coffrets", d: "Étanchéité, organisation, fixation, repérage et sécurisation des accès à améliorer selon les zones." },
+  { h: "Protections", d: "Coordination, sélectivité, serrage, thermographie et réglages à contrôler." },
+  { h: "Postes de transformation", d: "Points de vigilance : ancienneté, étanchéité, état de l’huile, conditions d’implantation et maintenance." },
+];
+const risks = [
+  { h: "Techniques", d: "déclenchements étendus, échauffements, vieillissement, perte de fiabilité." },
+  { h: "Humains", d: "accès non sécurisés, signalisation insuffisante, procédures d’intervention à formaliser." },
+  { h: "Exploitation", d: "interruptions de service, maintenance corrective, responsabilité en cas d’incident." },
+];
+const plan = [
+  { n: "Phase 1", h: "Diagnostic approfondi", t: "3 à 4 semaines", items: ["Mesures de terre", "Tests d’isolement", "Thermographie", "Rapport technique validé"] },
+  { n: "Phase 2", h: "Sécurisation urgente", t: "1 mois", items: ["Remplacement des coffrets critiques", "Sécurisation des connexions", "Protection contre les infiltrations"] },
+  { n: "Phase 3", h: "Mise en conformité", t: "2 à 3 mois", items: ["Réhabilitation du réseau extérieur", "Mise à niveau des tableaux", "Validation par un bureau de contrôle"] },
+];
+---
+<Base title="Diagnostic d’un réseau électrique à Tanger" description="Diagnostic du réseau électrique d’un complexe résidentiel et hôtelier à Tanger : architecture, constats, risques et plan d’action proposé en trois phases.">
+  <header class="case-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/realisations/">Réalisations</a> / Diagnostic électrique</p>
+      <div class="grid">
+        <div class="case-head__title">
+          <p class="kicker">Diagnostic · Courant fort</p>
+          <h1>Comprendre un réseau électrique avant de le corriger</h1>
+        </div>
+        <div class="case-facts">
+          <dl>
+            <div><dt>Lieu</dt><dd>Tanger</dd></div>
+            <div><dt>Site</dt><dd>{site}</dd></div>
+            <div><dt>Métier</dt><dd>Courant fort : postes HTA/BT, TGBT, réseau BT</dd></div>
+            <div><dt>Prestation</dt><dd>Visites, mesures, rapport de diagnostic et plan d’action proposé</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap case-hero">
+    <div class="gallery">
+      <Fig name="transformateur-poste" class="g-7" ratio="4 / 3" priority tag="Photo de diagnostic" sizes="(max-width: 860px) 100vw, 720px" />
+      <Fig name="disjoncteurs-depart-bt" class="g-5" ratio="4 / 3" sizes="(max-width: 860px) 100vw, 520px" />
+    </div>
+  </div>
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="wrap grid">
+      <div class="chapter__label"><span class="n">01</span><h2 id="c1">Pourquoi un diagnostic</h2></div>
+      <div class="chapter__body">
+        <p class="lead">Le diagnostic a été engagé après des perturbations liées aux intempéries.</p>
+        <p>L’objectif : comprendre l’état réel du réseau, identifier les points faibles et proposer une trajectoire pour le fiabiliser, le sécuriser et structurer sa maintenance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="wrap grid">
+      <div class="chapter__label"><span class="n">02</span><h2 id="c2">L’architecture relevée</h2></div>
+      <div class="chapter__body">
+        <p>Le réseau décrit dans le rapport est centralisé. L’énergie suit ce chemin :</p>
+        <ol class="arch">
+          {architecture.map((a) => (<li><h3>{a.h}</h3><p>{a.d}</p></li>))}
+        </ol>
+      </div>
+      <div class="chapter__wide strip">
+        <Fig name="cellules-hta" ratio="native" sizes="(max-width: 760px) 100vw, 600px" />
+        <Fig name="tableau-bt-intermediaire" ratio="native" sizes="(max-width: 760px) 100vw, 330px" />
+        <Fig name="mesure-pince" ratio="native" sizes="(max-width: 760px) 100vw, 330px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="wrap grid">
+      <div class="chapter__label"><span class="n">03</span><h2 id="c3">Les constats</h2></div>
+      <div class="chapter__body">
+        <p>Synthèse des anomalies relevées lors des visites et décrites dans le rapport. Les points de vulnérabilité tiennent surtout à l’humidité, aux infiltrations, au drainage, à la protection mécanique et à la sectorisation.</p>
+        <dl class="findings">
+          {findings.map((f) => (<div><dt>{f.h}</dt><dd>{f.d}</dd></div>))}
+        </dl>
+        <h3>Les risques associés</h3>
+        <dl class="risks">
+          {risks.map((r) => (<div><dt>{r.h}</dt><dd>{r.d}</dd></div>))}
+        </dl>
+      </div>
+      {SHOW_CASE_DETAILS && (
+        <div class="chapter__wide">
+          <div class="strip">
+            <Fig name="coffrets-facade" ratio="native" sizes="(max-width: 760px) 100vw, 540px" />
+            <Fig name="cheminement-exterieur" ratio="native" sizes="(max-width: 760px) 100vw, 450px" />
+            <Fig name="chambre-de-tirage" ratio="native" sizes="(max-width: 760px) 100vw, 450px" />
+          </div>
+          <p class="preview-flag">Aperçu interne : ces trois vues du site sont masquées en production tant que le client ne les a pas validées.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="chapter plan-chapter" aria-labelledby="c4">
+    <div class="wrap grid">
+      <div class="chapter__label"><span class="n">04</span><h2 id="c4">Le plan d’action proposé</h2></div>
+      <div class="chapter__body">
+        <p>Le rapport recommande une démarche progressive en trois phases. <strong>Il s’agit d’une proposition</strong> : cette page ne décrit pas les travaux réalisés à sa suite.</p>
+      </div>
+      <ol class="chapter__wide plan">
+        {plan.map((p) => (
+          <li>
+            <p class="plan__n">{p.n} <span>· durée estimée {p.t}</span></p>
+            <h3>{p.h}</h3>
+            <ul class="ticklist">{p.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <div class="chapter__body plan__after">
+        <p class="note">Le rapport préconise aussi un suivi périodique, le contrôle régulier des protections et une documentation technique centralisée.</p>
+      </div>
+    </div>
+  </section>
+
+  <NextSteps
+    title="Une installation à faire diagnostiquer ?"
+    links={[
+      { href: "/expertises/courant-fort/", label: "Expertise courant fort", note: "Postes, tableaux, protections, secours" },
+      { href: "/realisations/", label: "Autres réalisations" },
+    ]}
+    contactHref="/contact/?besoin=diagnostic&cas=diagnostic-electrique"
+  />
+</Base>
+
+<style>
+  .arch { list-style: none; margin-top: 20px; border-left: 2px solid var(--ink); }
+  .arch li { position: relative; padding: 2px 0 20px 26px; }
+  .arch li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+  .arch li:last-child { padding-bottom: 0; }
+  .arch li:last-child::before { background: var(--brass); border-color: var(--brass); }
+  .arch h3 { margin: 0 0 4px !important; font-size: 1.1875rem !important; }
+  .arch p { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+
+  .findings, .risks { border-top: 1px solid var(--rule-strong); margin-top: 20px; }
+  .findings div, .risks div { display: grid; grid-template-columns: 12rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .findings dt, .risks dt { font-family: var(--f-head); font-weight: 500; font-size: 1.125rem; }
+  .findings dd, .risks dd { margin: 0; color: var(--ink-2); font-size: var(--fs-small); }
+  @media (max-width: 600px) { .findings div, .risks div { grid-template-columns: 1fr; gap: 4px; } }
+
+  .plan-chapter { background: var(--mineral); }
+  .plan { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .plan > li { background: #fff; padding: 24px; border-top: 3px solid var(--navy); }
+  .plan__n { font-family: var(--f-head); font-weight: 500; margin: 0 0 6px; }
+  .plan__n span { color: var(--ink-3); font-weight: 400; font-family: var(--f-body); font-size: var(--fs-small); }
+  .plan h3 { font-size: var(--fs-h3); margin-bottom: 14px; }
+  .plan .ticklist { font-size: var(--fs-small); color: var(--ink-2); }
+  .plan__after { margin-top: 8px; }
+  @media (max-width: 900px) { .plan { grid-template-columns: 1fr; } }
+</style>

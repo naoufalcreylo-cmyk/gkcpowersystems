@@ -1,0 +1,26 @@
+---
+import Fig from "./Fig.astro";
+import type { PhotoKey } from "../data/photos";
+interface Props { main: PhotoKey; side: PhotoKey; mainTag?: string; sideTag?: string; mainCaption?: string; sideCaption?: string; priority?: boolean; reverse?: boolean; height?: string }
+const { main, side, mainTag, sideTag, mainCaption, sideCaption, priority = true, reverse = false, height = "clamp(300px, 44vh, 460px)" } = Astro.props;
+---
+<div class="wrap">
+  <div class:list={["grid pair", { "pair--rev": reverse }]} style={`--h:${height}`}>
+    <Fig name={main} fill priority={priority} tag={mainTag} caption={mainCaption} class="pair__main" sizes="(max-width: 720px) 100vw, (max-width: 1360px) 66vw, 840px" />
+    <Fig name={side} fill tag={sideTag} caption={sideCaption} class="pair__side" sizes="(max-width: 720px) 100vw, 420px" />
+  </div>
+</div>
+<style>
+  .pair { row-gap: 28px; align-items: start; }
+  .pair :global(.fig__frame) { height: var(--h); flex: none; }
+  .pair :global(.pair__main) { grid-column: 1 / span 8; }
+  .pair :global(.pair__side) { grid-column: 9 / span 4; }
+  .pair--rev :global(.pair__main) { grid-column: 5 / span 8; grid-row: 1; }
+  .pair--rev :global(.pair__side) { grid-column: 1 / span 4; grid-row: 1; }
+  @media (max-width: 720px) {
+    .pair :global(.fig__frame) { height: auto; }
+    .pair :global(.pair__main), .pair :global(.pair__side), .pair--rev :global(.pair__main), .pair--rev :global(.pair__side) { grid-column: 1 / -1; grid-row: auto; }
+    .pair :global(.pair__main .fig__frame) { aspect-ratio: 4 / 3; flex: none; }
+    .pair :global(.pair__side .fig__frame) { aspect-ratio: 4 / 3; flex: none; }
+  }
+</style>

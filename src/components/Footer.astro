@@ -1,0 +1,57 @@
+---
+import { company, nav } from "../config";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="grid site-footer__top">
+      <div class="site-footer__id">
+        <p class="site-footer__name">GKC Power Systems</p>
+        <p class="site-footer__base">Courant fort, courant faible et fluides du bâtiment.<br />Études, installation et maintenance.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Nous joindre</h2>
+        <address>
+          {company.phones.map((p) => (
+            <a href={p.href} data-track="contact_click" data-track-label="tel_footer">{p.label}</a>
+          ))}
+          <a href={`mailto:${company.email}`} data-track="contact_click" data-track-label="mail_footer">{company.email}</a>
+          <span>{company.street}<br />{company.city}, {company.country}</span>
+        </address>
+      </div>
+      <nav class="site-footer__col" aria-label="Expertises">
+        <h2 class="site-footer__h">Expertises</h2>
+        <ul>{nav.expertises.map((e) => <li><a href={e.href}>{e.label}</a></li>)}</ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Pied de page">
+        <h2 class="site-footer__h">Le site</h2>
+        <ul>
+          {nav.main.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__legal">© {year} GKC Power Systems · {company.city}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: rgba(255, 255, 255, 0.86); padding: clamp(56px, 6vw, 88px) 0 28px; font-size: var(--fs-small); }
+  .site-footer__top { row-gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .site-footer__id { grid-column: span 4; }
+  .site-footer__col { grid-column: span 2; }
+  .site-footer__col:nth-child(2) { grid-column: 6 / span 3; }
+  .site-footer__name { font-family: var(--f-head); font-weight: 500; font-size: 1.75rem; color: #fff; margin-bottom: 10px; line-height: 1.1; }
+  .site-footer__h { font-family: var(--f-body); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 14px; }
+  .site-footer ul { list-style: none; display: grid; gap: 2px; }
+  address { font-style: normal; display: grid; gap: 2px; }
+  address span { margin-top: 8px; line-height: 1.5; }
+  .site-footer a { color: #fff; text-decoration-color: rgba(255,255,255,.35); display: inline-flex; min-height: 36px; align-items: center; }
+  .site-footer__legal { margin: 24px 0 0; color: rgba(255,255,255,.56); font-size: 0.8125rem; }
+  @media (max-width: 960px) {
+    .site-footer__id { grid-column: 1 / -1; }
+    .site-footer__col, .site-footer__col:nth-child(2) { grid-column: span 6; }
+    .site-footer__col:nth-child(2) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) { .site-footer__col, .site-footer__col:nth-child(2) { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Fig from "../../components/Fig.astro";
+import type { PhotoKey } from "../../data/photos";
+
+const trades: { href: string; title: string; plain: string; scope: string; photo: PhotoKey }[] = [
+  { href: "/expertises/courant-fort/", title: "Courant fort", plain: "L’énergie électrique du bâtiment", scope: "Postes HTA/BT, TGBT et tableaux, chemins de câbles, protections, éclairage, groupes électrogènes et onduleurs.", photo: "cellules-hta-disjoncteur" },
+  { href: "/expertises/courant-faible/", title: "Courant faible", plain: "Sûreté, détection et communication", scope: "Vidéosurveillance, contrôle d’accès, détection d’intrusion et d’incendie, réseaux informatiques, domotique.", photo: "poste-supervision-video" },
+  { href: "/expertises/fluides/", title: "Fluides", plain: "Eau, pompage, air et climatisation", scope: "Plomberie, distribution d’eau, pompage et surpression, eau incendie, arrosage, climatisation, ventilation.", photo: "clim-unites-exterieures" },
+];
+---
+<Base title="Nos expertises : courant fort, courant faible et fluides" description="Les trois métiers de GKC Power Systems : courant fort, courant faible et fluides du bâtiment. Études, installation, mise en service et maintenance.">
+  <PageIntro kicker="Expertises" title="Trois métiers techniques, un seul interlocuteur" lead="Un bâtiment fonctionne quand son électricité, ses systèmes de sécurité et ses réseaux de fluides sont pensés ensemble. Chaque métier a sa page détaillée." />
+  <section class="section--tight" aria-label="Les trois expertises">
+    <div class="wrap">
+      <ul class="list">
+        {trades.map((t) => (
+          <li>
+            <a class="row grid" href={t.href}>
+              <div class="row__fig"><Fig name={t.photo} ratio="3 / 2" bare sizes="(max-width: 760px) 100vw, 400px" /></div>
+              <div class="row__text">
+                <h2>{t.title}</h2>
+                <p class="row__plain">{t.plain}</p>
+                <p class="row__scope">{t.scope}</p>
+                <span class="row__more">Découvrir <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="section--tight"></div>
+</Base>
+<style>
+  .list { list-style: none; border-top: 2px solid var(--ink); }
+  .list li { border-bottom: 1px solid var(--rule); }
+  .row { text-decoration: none; color: inherit; padding: 28px 0; align-items: center; row-gap: 20px; }
+  .row__fig { grid-column: 1 / span 4; }
+  .row__text { grid-column: 6 / span 6; }
+  .row h2 { font-size: var(--fs-h2); margin-bottom: 4px; }
+  .row__plain { color: var(--ink-3); margin: 0 0 12px; }
+  .row__scope { color: var(--ink-2); margin: 0 0 16px; max-width: 38rem; }
+  .row__more { font-weight: 500; color: var(--navy); border-bottom: 1px solid currentColor; }
+  .row:hover h2 { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  @media (max-width: 760px) { .row__fig, .row__text { grid-column: 1 / -1; } }
+</style>

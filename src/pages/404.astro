@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { nav, company } from "../config";
+---
+<Base title="Page introuvable" description="Cette page n’existe pas ou a été déplacée.">
+  <section class="nf">
+    <div class="wrap grid">
+      <div class="nf__head">
+        <p class="kicker">Erreur 404</p>
+        <h1 id="titre">Cette page n’existe pas ou a été déplacée</h1>
+        <p class="lead">Le lien est peut-être incomplet. Voici les pages les plus consultées.</p>
+      </div>
+      <ul class="nf__links">
+        <li><a href="/">Accueil</a></li>
+        {nav.expertises.map((e) => <li><a href={e.href}>{e.label}</a> <span>{e.desc}</span></li>)}
+        {nav.main.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+        <li><a href="/contact/">Contact</a> <span>ou appelez le <a href={company.phones[0].href}>{company.phones[0].label}</a></span></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: clamp(48px, 7vw, 112px) 0; }
+  .nf .grid { row-gap: 32px; }
+  .nf__head { grid-column: 1 / span 6; }
+  .nf__head h1 { margin-bottom: 16px; }
+  .nf__links { grid-column: 8 / span 5; list-style: none; border-top: 2px solid var(--ink); }
+  .nf__links li { padding: 12px 0; border-bottom: 1px solid var(--rule); display: grid; }
+  .nf__links > li > a { font-family: var(--f-head); font-weight: 500; font-size: 1.25rem; min-height: 32px; }
+  .nf__links span { font-size: var(--fs-small); color: var(--ink-3); }
+  @media (max-width: 900px) { .nf__head, .nf__links { grid-column: 1 / -1; } }
+</style>

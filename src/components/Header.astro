@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/gkc-logo-header.png";
+import { nav, company } from "../config";
+
+// Chemin sans le préfixe de base (déploiement sous /gkcpowersystems/ sur GitHub Pages).
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const path = (base && Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname) || "/";
+const isActive = (href: string) => path.startsWith(href);
+const inExpertises = path.startsWith("/expertises/");
+---
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="GKC Power Systems — accueil">
+      <Image src={logo} alt="GKC Power Systems" width={430} widths={[220, 330, 430]} sizes="(max-width: 960px) 156px, 215px" loading="eager" fetchpriority="high" class="brand__img" />
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--menu" data-disclosure>
+          <a href="/expertises/" class="nav__link" data-disclosure-trigger aria-current={inExpertises ? "true" : undefined}>
+            Expertises<svg class="nav__chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <div class="nav__panel" id="nav-expertises" data-disclosure-panel>
+            <ul>
+              {nav.expertises.map((e) => (
+                <li>
+                  <a href={e.href} class="nav__sub" aria-current={isActive(e.href) ? "page" : undefined}>
+                    <span class="nav__sub-label">{e.label}</span>
+                    <span class="nav__sub-desc">{e.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        {nav.main.map((n) => (
+          <li class="nav__item"><a href={n.href} class="nav__link" aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a></li>
+        ))}
+        <li class="nav__item nav__item--contact-m">
+          <a class="nav__link" href="/contact/">Contact</a>
+          <p class="nav__direct">
+            <a href={company.phones[0].href} data-track="contact_click" data-track-label="tel_menu">{company.phones[0].label}</a><br />
+            <a href={`mailto:${company.email}`} data-track="contact_click" data-track-label="mail_menu">{company.email}</a>
+          </p>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="btn site-header__cta" href="/contact/" data-track="contact_click" data-track-label="header">Parler de votre projet</a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-btn__label">Menu</span>
+      <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  // Menu « Expertises » : ouverture au clic et au clavier, fermeture par Échap ou clic extérieur.
+  document.querySelectorAll<HTMLElement>("[data-disclosure]").forEach((item) => {
+    const trigger = item.querySelector<HTMLAnchorElement>("[data-disclosure-trigger]")!;
+    const panel = item.querySelector<HTMLElement>("[data-disclosure-panel]")!;
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", panel.id);
+    const set = (open: boolean) => {
+      trigger.setAttribute("aria-expanded", String(open));
+      item.classList.toggle("is-open", open);
+    };
+    trigger.addEventListener("click", (e) => { e.preventDefault(); set(trigger.getAttribute("aria-expanded") !== "true"); });
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === " ") { e.preventDefault(); set(trigger.getAttribute("aria-expanded") !== "true"); }
+      if (e.key === "ArrowDown") { e.preventDefault(); set(true); panel.querySelector<HTMLAnchorElement>("a")?.focus(); }
+    });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && item.classList.contains("is-open")) { set(false); trigger.focus(); e.stopPropagation(); }
+    });
+    document.addEventListener("click", (e) => { if (!item.contains(e.target as Node)) set(false); });
+    item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget as Node)) set(false); });
+  });
+
+  // Menu mobile
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  if (btn && header) {
+    header.classList.add("has-js");
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("menu-open", open);
+      document.documentElement.classList.toggle("no-scroll", open);
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("menu-open")) { set(false); btn.focus(); } });
+    window.matchMedia("(min-width: 961px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 40; background: #fff;
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header__bar { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
+  .brand { display: block; flex: none; padding: 6px 0; }
+  .brand__img { width: 215px; height: auto; }
+
+  .nav { margin-left: auto; }
+  .nav__list { list-style: none; display: flex; align-items: center; gap: 4px; }
+  .nav__item { position: relative; }
+  .nav__link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 400;
+  }
+  .nav__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .nav__link[aria-current] { box-shadow: inset 0 -2px 0 var(--brass); }
+  .nav__chev { transition: transform var(--dur) var(--ease); }
+  .is-open .nav__chev { transform: rotate(180deg); }
+
+  .nav__panel {
+    position: absolute; top: calc(100% + 22px); left: 0; width: 360px;
+    background: #fff; border: 1px solid var(--rule); border-top: 2px solid var(--navy);
+    box-shadow: 0 18px 40px -24px rgba(16, 30, 43, 0.35);
+    padding: 8px 0; display: none;
+  }
+  .is-open .nav__panel { display: block; }
+  .nav__panel ul { list-style: none; }
+  .nav__sub { display: grid; gap: 2px; padding: 12px 20px; text-decoration: none; color: var(--ink); }
+  .nav__sub:hover, .nav__sub:focus-visible { background: var(--mineral); }
+  .nav__sub[aria-current] .nav__sub-label { box-shadow: inset 0 -2px 0 var(--brass); }
+  .nav__sub-label { font-family: var(--f-head); font-weight: 500; font-size: 1.125rem; justify-self: start; }
+  .nav__sub-desc { font-size: 0.875rem; color: var(--ink-3); line-height: 1.4; }
+
+  .nav__item--contact-m { display: none; }
+  .site-header__cta { flex: none; }
+  .menu-btn { display: none; }
+
+  /* Écrans intermédiaires */
+  @media (max-width: 1180px) {
+    .site-header__bar { gap: 16px; }
+    .nav__link { padding: 0 10px; }
+  }
+
+  /* Mobile et tablette */
+  @media (max-width: 960px) {
+    .brand__img { width: 156px; }
+    .site-header__cta { display: none; }
+    .menu-btn {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; min-width: 44px;
+      padding: 0 4px 0 12px; background: none; border: 0; color: var(--ink); font: 500 1rem var(--f-body); cursor: pointer;
+    }
+    :global(html:not(.js)) .menu-btn { display: none; }
+    .menu-btn__icon { position: relative; width: 22px; height: 12px; display: inline-block; }
+    .menu-btn__icon span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform var(--dur) var(--ease), top var(--dur) var(--ease); }
+    .menu-btn__icon span:first-child { top: 0; }
+    .menu-btn__icon span:last-child { top: 10px; }
+    .menu-open .menu-btn__icon span:first-child { top: 5px; transform: rotate(45deg); }
+    .menu-open .menu-btn__icon span:last-child { top: 5px; transform: rotate(-45deg); }
+
+    /* Sans JavaScript : la navigation reste visible sous le logo. */
+    :global(html:not(.js)) .site-header .site-header__bar { height: auto; flex-wrap: wrap; padding-block: 10px; }
+    :global(html:not(.js)) .site-header .nav { margin: 0; width: 100%; }
+    :global(html:not(.js)) .site-header .nav__list { flex-wrap: wrap; }
+    :global(html:not(.js)) .site-header .nav__panel { display: none; }
+
+    :global(html.js) .nav {
+      position: fixed; inset: var(--header-h) 0 0 0; background: #fff; overflow-y: auto;
+      padding: 8px var(--gutter) 40px; display: none; border-top: 1px solid var(--rule);
+    }
+    .menu-open .nav { display: block; }
+    :global(html.js) .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+    :global(html.js) .nav__item { border-bottom: 1px solid var(--rule); }
+    :global(html.js) .nav__link { padding: 0; min-height: 60px; width: 100%; font-family: var(--f-head); font-weight: 500; font-size: 1.5rem; justify-content: space-between; }
+    :global(html.js) .nav__link[aria-current] { box-shadow: none; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
+    :global(html.js) .nav__panel { position: static; width: auto; border: 0; box-shadow: none; padding: 0 0 12px; }
+    :global(html.js) .nav__sub { padding: 10px 0; }
+    :global(html.js) .nav__item--contact-m { display: block; border-bottom: 0; }
+    .nav__direct { margin: 8px 0 0; line-height: 2.2; color: var(--ink-2); }
+    .nav__direct a { color: var(--navy); }
+  }
+</style>
+<style is:global>
+  html.no-scroll { overflow: hidden; }
+</style>

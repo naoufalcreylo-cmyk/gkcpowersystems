@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+tools/node_modules/
+# Documents privés du client : ne jamais publier
+_private/
+sources/
+tools/screens/
+*.log
+.env
+.env.*
+src/assets/photos-private/
+src/data/private-details.ts

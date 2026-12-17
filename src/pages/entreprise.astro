@@ -1,0 +1,122 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Fig from "../components/Fig.astro";
+import NextSteps from "../components/NextSteps.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/brand/gkc-logo-complet.png";
+import { company } from "../config";
+
+const method = [
+  { h: "Analyse", d: "Comprendre le besoin, l’existant et les contraintes du site.", out: "Relevé, liste des contraintes" },
+  { h: "Étude", d: "Définir l’architecture technique et dimensionner les installations.", out: "Bilan de puissance, notes de calcul" },
+  { h: "Conception", d: "Arrêter la solution, les équipements et les cheminements.", out: "Schémas, plans d’exécution" },
+  { h: "Installation", d: "Poser et raccorder : tableaux, câblages, chemins de câbles, réseaux, équipements.", out: "Installation repérée" },
+  { h: "Essais et mise en service", d: "Contrôler, mesurer, corriger si nécessaire, puis démarrer en sécurité. Former les utilisateurs.", out: "Essais consignés, prise en main" },
+  { h: "Suivi et maintenance", d: "Contrôles périodiques, dépannage, évolutions de l’installation.", out: "Suivi écrit des interventions" },
+];
+---
+<Base title="L’entreprise : GKC Power Systems à Casablanca" description="GKC Power Systems, société basée à Casablanca : courant fort, courant faible et fluides du bâtiment, de l’étude à la maintenance, pour le résidentiel, le tertiaire, l’industrie et l’immobilier.">
+  <PageIntro kicker="L’entreprise" title="Une société technique basée à Casablanca" lead="GKC Power Systems accompagne les projets résidentiels, tertiaires, industriels et immobiliers sur trois métiers complémentaires : le courant fort, le courant faible et les fluides." />
+
+  <div class="wrap">
+    <div class="strip">
+      <Fig name="reseaux-process-inox" ratio="native" priority tag="Photo de chantier" sizes="(max-width: 760px) 100vw, 420px" />
+      <Fig name="services-en-hauteur-tableaux" ratio="native" sizes="(max-width: 760px) 100vw, 420px" />
+      <Fig name="chemin-de-cables-detecteur" ratio="native" sizes="(max-width: 760px) 100vw, 420px" />
+    </div>
+  </div>
+
+  <section class="section who" aria-labelledby="who-title">
+    <div class="wrap grid">
+      <div class="who__logo">
+        <Image src={logo} alt="Logo GKC Power Systems" width={560} widths={[400, 560, 840, 1120]} sizes="(max-width: 900px) 80vw, 460px" />
+      </div>
+      <div class="who__text">
+        <h2 id="who-title">Trois métiers, une seule coordination</h2>
+        <p>Dans un bâtiment, l’électricité alimente les pompes et la climatisation, les systèmes de sécurité partagent les chemins de câbles, et un défaut sur un réseau se répercute sur les autres. Nous réunissons ces trois métiers pour que les installations soient pensées ensemble, du premier relevé à la maintenance.</p>
+        <dl class="facts-list">
+          <div><dt>Courant fort</dt><dd>Électricité, distribution d’énergie, tableaux, protections, éclairage, secours.</dd></div>
+          <div><dt>Courant faible</dt><dd>Sécurité électronique, détection incendie, communication, connectivité, domotique.</dd></div>
+          <div><dt>Fluides</dt><dd>Plomberie, eau et pompage, climatisation, ventilation, arrosage, eau incendie.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mineral" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="grid mhead">
+        <h2 id="method-title">Notre méthode, étape par étape</h2>
+        <p class="muted mhead__p">La même démarche s’applique à un chantier neuf comme à une installation existante. Chaque étape produit un livrable que vous pouvez relire.</p>
+      </div>
+      <ol class="method">
+        {method.map((m, i) => (
+          <li>
+            <span class="method__n">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{m.h}</h3>
+            <p>{m.d}</p>
+            <p class="method__out"><span>Livrable</span> {m.out}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section where" aria-labelledby="where-title">
+    <div class="wrap grid">
+            <div class="where__text">
+        <h2 id="where-title">Où nous trouver</h2>
+        <address>
+          <p><strong>{company.name}</strong><br />{company.street}<br />{company.city}, {company.country}</p>
+          <p>{company.phones.map((p, i) => (<>{i > 0 && <br />}<a href={p.href} data-track="contact_click" data-track-label="phone">{p.label}</a></>))}<br /><a href={`mailto:${company.email}`} data-track="contact_click" data-track-label="email">{company.email}</a></p>
+        </address>
+        <p class="muted small">Deux des interventions présentées sur ce site se situent à Tanger. Pour un projet dans une autre ville, décrivez-le-nous : nous vous dirons ce qui est possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <NextSteps
+    links={[
+      { href: "/expertises/", label: "Nos trois expertises" },
+      { href: "/realisations/", label: "Nos interventions documentées" },
+      { href: "/secteurs/", label: "Les secteurs où nous intervenons" },
+    ]}
+    contactHref="/contact/"
+  />
+</Base>
+
+<style>
+  .who .grid, .who.section > .grid { row-gap: 40px; align-items: center; }
+  .who__logo { grid-column: 1 / span 5; background: #fff; border: 1px solid var(--rule); padding: clamp(24px, 4vw, 56px); }
+  .who__logo img { width: 100%; height: auto; display: block; }
+  .who__text { grid-column: 7 / span 6; }
+  .who__text h2 { margin-bottom: 16px; }
+  .facts-list { border-top: 1px solid var(--rule-strong); margin-top: 24px; }
+  .facts-list div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .facts-list dt { font-family: var(--f-head); font-weight: 500; font-size: 1.125rem; }
+  .facts-list dd { margin: 0; color: var(--ink-2); font-size: var(--fs-small); }
+  @media (max-width: 900px) { .who__logo, .who__text { grid-column: 1 / -1; } .who__logo { max-width: 520px; } }
+  @media (max-width: 520px) { .facts-list div { grid-template-columns: 1fr; gap: 2px; } }
+
+  .mhead { align-items: end; row-gap: 16px; margin-bottom: clamp(28px, 3vw, 44px); }
+  .mhead h2 { grid-column: 1 / span 6; }
+  .mhead__p { grid-column: 7 / span 6; margin: 0; max-width: 36rem; }
+  .method { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--col-gap); }
+  .method li { border-top: 2px solid var(--ink); padding: 18px 0 32px; }
+  .method__n { font-family: var(--f-head); font-weight: 500; color: var(--ink-3); }
+  .method h3 { font-size: var(--fs-h3); margin: 6px 0 8px; }
+  .method p { margin: 0; color: var(--ink-2); font-size: var(--fs-small); }
+  .method__out { margin-top: 12px !important; color: var(--ink) !important; }
+  .method__out span { display: inline-block; font-size: var(--fs-caption); color: var(--ink-3); border: 1px solid var(--rule-strong); padding: 1px 8px; margin-right: 6px; background: #fff; }
+  @media (max-width: 960px) { .mhead h2, .mhead__p { grid-column: 1 / -1; } .method { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .method { grid-template-columns: 1fr; } }
+
+  .where .grid, .where.section > .grid { row-gap: 32px; align-items: center; }
+  .where__fig { grid-column: 1 / span 6; }
+  .where__text { grid-column: 1 / span 7; }
+  .where__text h2 { margin-bottom: 16px; }
+  address { font-style: normal; }
+  address a { font-weight: 500; display: inline-block; min-height: 32px; }
+  @media (max-width: 900px) { .where__fig, .where__text { grid-column: 1 / -1; } }
+</style>

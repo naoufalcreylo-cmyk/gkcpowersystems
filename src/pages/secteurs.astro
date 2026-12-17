@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Fig from "../components/Fig.astro";
+import NextSteps from "../components/NextSteps.astro";
+import type { PhotoKey } from "../data/photos";
+
+const sectors: { id: string; h: string; intro: string; situation: string; trades: string[]; photo: PhotoKey }[] = [
+  {
+    id: "residentiel", h: "Résidentiel et immobilier",
+    intro: "Résidences, villas, ensembles immobiliers : des installations qui doivent rester sûres et simples à exploiter pour les occupants comme pour le syndic.",
+    situation: "Un promoteur prépare la livraison d’une résidence : distribution électrique des logements et des parties communes, interphonie et contrôle d’accès, surpression d’eau potable et arrosage des espaces verts.",
+    trades: ["Courant fort", "Courant faible", "Fluides"], photo: "camera-angle-batiment",
+  },
+  {
+    id: "hotellerie", h: "Hôtellerie et complexes",
+    intro: "Des sites ouverts en permanence, où une coupure ou une fuite se voit tout de suite côté client.",
+    situation: "Un hôtel veut fiabiliser son alimentation secourue et planifier la maintenance de sa climatisation sans fermer de chambres : essais du groupe électrogène et de l’inverseur, contrôles des unités, interventions programmées.",
+    trades: ["Continuité de service", "Climatisation", "Détection incendie"], photo: "clim-unites-exterieures",
+  },
+  {
+    id: "tertiaire", h: "Bureaux et tertiaire",
+    intro: "Plateaux de bureaux, commerces, établissements recevant du public : confort, réseaux informatiques et sécurité des occupants.",
+    situation: "Une entreprise réaménage ses bureaux : nouveaux tableaux divisionnaires, éclairage, câblage informatique et Wi-Fi, détection incendie adaptée au nouveau cloisonnement.",
+    trades: ["Tableaux et éclairage", "Réseaux", "Détection incendie"], photo: "bureau-detection-plafond",
+  },
+  {
+    id: "industrie", h: "Industrie et sites techniques",
+    intro: "Halls de production et locaux techniques : puissance, continuité, réseaux de process et contraintes d’accès en hauteur.",
+    situation: "Un site industriel étend une ligne de production : bilan de puissance, nouveaux départs depuis le TGBT, chemins de câbles en hauteur, réseaux d’air comprimé et d’eau.",
+    trades: ["Bilan de puissance", "Distribution BT", "Réseaux de fluides"], photo: "services-en-hauteur-tableaux",
+  },
+];
+---
+<Base title="Secteurs : résidentiel, hôtellerie, tertiaire, industrie" description="GKC Power Systems intervient sur les bâtiments résidentiels, hôteliers, tertiaires et industriels : électricité, sûreté et fluides adaptés à chaque usage.">
+  <PageIntro kicker="Secteurs" title="Chaque bâtiment a ses contraintes d’exploitation" lead="Les techniques sont les mêmes ; les priorités changent selon le site. Les situations ci-dessous sont des exemples types, pour illustrer la façon dont nous abordons chaque secteur." />
+
+  <nav class="wrap jump" aria-label="Secteurs de cette page">
+    <ul>{sectors.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}</ul>
+  </nav>
+
+  {sectors.map((s, i) => (
+    <section id={s.id} class:list={["sector", { "bg-mineral": i % 2 === 1 }]} aria-labelledby={`${s.id}-t`}>
+      <div class:list={["wrap grid", { rev: i % 2 === 1 }]}>
+        <div class="sector__fig"><Fig name={s.photo} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 620px" /></div>
+        <div class="sector__text">
+          <h2 id={`${s.id}-t`}>{s.h}</h2>
+          <p class="sector__intro">{s.intro}</p>
+          <div class="situation">
+            <p class="situation__k">Exemple de situation <span>(illustratif)</span></p>
+            <p>{s.situation}</p>
+          </div>
+          <ul class="tags" aria-label="Métiers mobilisés">{s.trades.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <NextSteps
+    title="Votre site ne rentre dans aucune case ?"
+    links={[
+      { href: "/expertises/", label: "Voir les trois expertises" },
+      { href: "/realisations/", label: "Voir les interventions documentées" },
+    ]}
+    contactHref="/contact/"
+  />
+</Base>
+
+<style>
+  .jump { padding-bottom: clamp(32px, 4vw, 56px); }
+  .jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--rule-strong); }
+  .jump li { flex: 1 1 200px; border-bottom: 1px solid var(--rule); }
+  .jump a { display: flex; align-items: center; min-height: 52px; padding-right: 12px; text-decoration: none; font-weight: 500; }
+  .jump a::after { content: "↓"; margin-left: 8px; color: var(--ink-3); }
+  .jump a:hover { color: var(--navy); text-decoration: underline; }
+  .sector { padding: clamp(48px, 6vw, 96px) 0; scroll-margin-top: var(--header-h); }
+  .sector .grid { align-items: center; row-gap: 32px; }
+  .sector__fig { grid-column: 1 / span 6; }
+  .sector__text { grid-column: 8 / span 5; }
+  .rev .sector__fig { grid-column: 7 / span 6; grid-row: 1; }
+  .rev .sector__text { grid-column: 1 / span 5; grid-row: 1; }
+  .sector h2 { margin-bottom: 16px; }
+  .sector__intro { color: var(--ink-2); }
+  .situation { border-left: 3px solid var(--brass); padding-left: 18px; margin: 24px 0; }
+  .situation__k { font-size: var(--fs-small); font-weight: 500; margin: 0 0 6px; }
+  .situation__k span { font-weight: 400; color: var(--ink-3); }
+  .situation p:last-child { margin: 0; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { border: 1px solid var(--rule-strong); padding: 4px 12px; font-size: var(--fs-small); background: #fff; }
+  @media (max-width: 900px) { .sector__fig, .sector__text, .rev .sector__fig, .rev .sector__text { grid-column: 1 / -1; grid-row: auto; } }
+</style>

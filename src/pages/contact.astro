@@ -1,0 +1,301 @@
+---
+import Base from "../layouts/Base.astro";
+import { company, SHOW_CASE_DETAILS } from "../config";
+// WhatsApp : visible en production seulement une fois le numéro confirmé par le client.
+const showWa = company.whatsapp.enabled && (company.whatsapp.confirmed || SHOW_CASE_DETAILS);
+
+/** Point d'envoi réel (facultatif). Sans lui, le formulaire prépare un e-mail : aucun envoi n'est simulé. */
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
+const besoins = [
+  { v: "neuf", l: "Équiper un bâtiment neuf ou une extension" },
+  { v: "diagnostic", l: "Diagnostiquer une installation existante" },
+  { v: "eau", l: "Résoudre un problème d’eau ou de pompage" },
+  { v: "maintenance", l: "Mettre en place une maintenance ou un dépannage" },
+  { v: "autre", l: "Autre demande" },
+];
+const disciplines = [
+  { v: "courant-fort", l: "Courant fort" },
+  { v: "courant-faible", l: "Courant faible" },
+  { v: "fluides", l: "Fluides" },
+  { v: "plusieurs", l: "Plusieurs métiers / je ne sais pas" },
+];
+---
+<Base title="Contact : parler de votre projet" description="Contactez GKC Power Systems à Casablanca : +212 665 19 61 41, +212 664 50 70 22, mem.direction@gmail.com, 88, rue Ouled Ziane.">
+  <section class="contact">
+    <div class="wrap grid">
+      <div class="contact__head">
+        <p class="kicker">Contact</p>
+        <h1 id="titre">Parler de votre projet</h1>
+        <p class="lead">Décrivez votre bâtiment et ce que vous cherchez à faire. Un chantier à préparer, une panne, une installation à vérifier : quelques lignes suffisent pour commencer.</p>
+      </div>
+
+      <aside class="direct" aria-labelledby="direct-title">
+        <h2 id="direct-title">Nous joindre directement</h2>
+        <ul class="direct__list">
+          {company.phones.map((p) => (
+            <li><span class="direct__k">Téléphone</span><a href={p.href} data-track="contact_click" data-track-label="phone">{p.label}</a></li>
+          ))}
+          <li><span class="direct__k">E-mail</span><a href={`mailto:${company.email}`} data-track="contact_click" data-track-label="email">{company.email}</a></li>
+          <li><span class="direct__k">Adresse</span><span>{company.street}<br />{company.city}, {company.country}</span></li>
+        </ul>
+        {showWa && (
+          <p class="direct__wa">
+            <a href={company.whatsapp.href} rel="noopener" data-track="contact_click" data-track-label="whatsapp">Écrire sur WhatsApp</a>
+            {!company.whatsapp.confirmed && <span class="preview-note">Aperçu : numéro WhatsApp à confirmer par le client.</span>}
+          </p>
+        )}
+      </aside>
+
+      <div class="formzone">
+        <form id="contact-form" class="form" action={endpoint || `mailto:${company.email}`} method="post" enctype={endpoint ? undefined : "text/plain"} novalidate data-endpoint={endpoint}>
+          <div class="ctx" id="ctx" hidden>
+            <p><span class="ctx__k">Contexte de votre demande</span> <span id="ctx-text"></span></p>
+            <button type="button" class="ctx__clear" id="ctx-clear">Retirer</button>
+          </div>
+
+          <div class="errors" id="errors" tabindex="-1" hidden aria-labelledby="errors-title">
+            <h2 id="errors-title">Le formulaire contient <span id="errors-count"></span></h2>
+            <ul id="errors-list"></ul>
+          </div>
+
+          <fieldset>
+            <legend class="visually-hidden">Vos coordonnées et votre besoin</legend>
+            <div class="field">
+              <label for="f-nom">Nom <span class="req">(obligatoire)</span></label>
+              <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="e-nom" />
+              <p class="field__err" id="e-nom" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-contact">Téléphone ou e-mail <span class="req">(obligatoire)</span></label>
+              <p class="field__hint" id="h-contact">Pour que nous puissions vous répondre.</p>
+              <input id="f-contact" name="contact" type="text" autocomplete="email" inputmode="email" required aria-describedby="h-contact e-contact" />
+              <p class="field__err" id="e-contact" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-besoin">Votre besoin <span class="req">(obligatoire)</span></label>
+              <p class="field__hint" id="h-besoin">Type de bâtiment, ville, ce qui se passe ou ce que vous prévoyez, délai éventuel.</p>
+              <textarea id="f-besoin" name="message" rows="6" required aria-describedby="h-besoin e-besoin"></textarea>
+              <p class="field__err" id="e-besoin" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-societe">Société <span class="opt">(facultatif)</span></label>
+                <input id="f-societe" name="societe" type="text" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="f-ville">Ville <span class="opt">(facultatif)</span></label>
+                <input id="f-ville" name="ville" type="text" autocomplete="address-level2" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-nature">Nature de la demande <span class="opt">(facultatif)</span></label>
+                <select id="f-nature" name="nature">
+                  <option value="">—</option>
+                  {besoins.map((b) => <option value={b.v}>{b.l}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-discipline">Métier concerné <span class="opt">(facultatif)</span></label>
+                <select id="f-discipline" name="discipline">
+                  <option value="">—</option>
+                  {disciplines.map((d) => <option value={d.v}>{d.l}</option>)}
+                </select>
+              </div>
+            </div>
+            <input type="hidden" name="cas" id="f-cas" />
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="submit">{endpoint ? "Envoyer ma demande" : "Préparer mon e-mail"}</button>
+            {!endpoint && <p class="actions__note">Ce bouton prépare un e-mail adressé à {company.email}, que vous relisez et envoyez vous-même. Rien n’est transmis depuis cette page.</p>}
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="draft" id="draft" hidden aria-labelledby="draft-title" tabindex="-1">
+          <h2 id="draft-title">Votre e-mail est prêt</h2>
+          <p>Relisez-le et modifiez-le si besoin. Il n’a pas encore été envoyé.</p>
+          <div class="field">
+            <label for="draft-subject">Objet</label>
+            <input id="draft-subject" type="text" />
+          </div>
+          <div class="field">
+            <label for="draft-body">Message</label>
+            <textarea id="draft-body" rows="12"></textarea>
+          </div>
+          <div class="draft__actions">
+            <a class="btn" id="draft-open" href="#">Ouvrir dans ma messagerie</a>
+            <button type="button" class="btn btn--ghost" id="draft-copy">Copier le texte</button>
+            <button type="button" class="textlink" id="draft-back">Modifier le formulaire</button>
+          </div>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="small muted">Si votre messagerie ne s’ouvre pas, copiez le texte et envoyez-le à <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { track } from "../scripts/track";
+
+  const EMAIL = "mem.direction@gmail.com";
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const endpoint = form.dataset.endpoint || "";
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const labels = {
+    besoin: { neuf: "Équiper un bâtiment neuf ou une extension", diagnostic: "Diagnostiquer une installation existante", eau: "Résoudre un problème d’eau ou de pompage", maintenance: "Mettre en place une maintenance ou un dépannage" } as Record<string, string>,
+    discipline: { "courant-fort": "Courant fort", "courant-faible": "Courant faible", fluides: "Fluides" } as Record<string, string>,
+    cas: { "pompage-tanger": "Intervention de pompage à Tanger", "diagnostic-electrique": "Diagnostic d’un réseau électrique", climatisation: "Intervention de climatisation" } as Record<string, string>,
+  };
+
+  // Contexte transmis par les liens du site (?besoin=…&discipline=…&cas=…)
+  const q = new URLSearchParams(location.search);
+  const nature = $<HTMLSelectElement>("f-nature");
+  const disc = $<HTMLSelectElement>("f-discipline");
+  const cas = $<HTMLInputElement>("f-cas");
+  const parts: string[] = [];
+  const b = q.get("besoin"); if (b && labels.besoin[b]) { nature.value = b; parts.push(labels.besoin[b]); }
+  const d = q.get("discipline"); if (d && labels.discipline[d]) { disc.value = d; parts.push(labels.discipline[d]); }
+  const c = q.get("cas"); if (c && labels.cas[c]) { cas.value = c; parts.push(`depuis la page « ${labels.cas[c]} »`); }
+  if (parts.length) { $("ctx-text").textContent = parts.join(" · "); $("ctx").hidden = false; }
+  $("ctx-clear").addEventListener("click", () => {
+    nature.value = ""; disc.value = ""; cas.value = ""; $("ctx").hidden = true;
+    history.replaceState(null, "", location.pathname);
+    nature.focus();
+  });
+
+  const fields = [
+    { id: "f-nom", err: "e-nom", msg: "Indiquez votre nom.", ok: (v: string) => v.trim().length > 1 },
+    { id: "f-contact", err: "e-contact", msg: "Indiquez un numéro de téléphone ou une adresse e-mail valide.", ok: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || v.replace(/[^\d]/g, "").length >= 9 },
+    { id: "f-besoin", err: "e-besoin", msg: "Décrivez votre besoin en quelques mots.", ok: (v: string) => v.trim().length >= 10 },
+  ];
+
+  function validate() {
+    const bad: { id: string; msg: string }[] = [];
+    for (const f of fields) {
+      const el = $<HTMLInputElement>(f.id); const err = $(f.err);
+      if (!f.ok(el.value)) { bad.push({ id: f.id, msg: f.msg }); el.setAttribute("aria-invalid", "true"); err.textContent = f.msg; err.hidden = false; }
+      else { el.removeAttribute("aria-invalid"); err.hidden = true; }
+    }
+    const box = $("errors");
+    if (bad.length) {
+      $("errors-count").textContent = bad.length === 1 ? "1 erreur" : `${bad.length} erreurs`;
+      $("errors-list").innerHTML = "";
+      for (const e of bad) { const li = document.createElement("li"); const a = document.createElement("a"); a.href = `#${e.id}`; a.textContent = e.msg; a.addEventListener("click", (ev) => { ev.preventDefault(); $(e.id).focus(); }); li.append(a); $("errors-list").append(li); }
+      box.hidden = false; box.focus();
+    } else box.hidden = true;
+    return bad.length === 0;
+  }
+  // Une fois l'erreur affichée, la retirer dès que le champ devient valide.
+  for (const f of fields) $(f.id).addEventListener("input", () => { if ($(f.id).getAttribute("aria-invalid")) { const el = $<HTMLInputElement>(f.id); if (f.ok(el.value)) { el.removeAttribute("aria-invalid"); $(f.err).hidden = true; } } });
+
+  function compose() {
+    const v = (id: string) => $<HTMLInputElement>(id).value.trim();
+    const opt = (s: HTMLSelectElement) => (s.value ? s.options[s.selectedIndex].text : "");
+    const lines = [
+      "Bonjour,", "", v("f-besoin"), "",
+      "—", `Nom : ${v("f-nom")}`, `Contact : ${v("f-contact")}`,
+      !!v("f-societe") && `Société : ${v("f-societe")}`,
+      !!v("f-ville") && `Ville : ${v("f-ville")}`,
+      !!opt(nature) && `Nature : ${opt(nature)}`,
+      !!opt(disc) && `Métier : ${opt(disc)}`,
+      !!cas.value && !!labels.cas[cas.value] && `Page consultée : ${labels.cas[cas.value]}`,
+    ].filter((l): l is string => typeof l === "string");
+    const subject = `Demande de contact – ${opt(nature) || "projet"}${v("f-societe") ? ` – ${v("f-societe")}` : ""}`;
+    return { subject, body: lines.join("\n") };
+  }
+
+  function mailto() {
+    const s = $<HTMLInputElement>("draft-subject").value; const bd = $<HTMLTextAreaElement>("draft-body").value;
+    return `mailto:${EMAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(bd)}`;
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!validate()) return;
+    const status = $("status");
+    if (endpoint) {
+      // Envoi réel : l'état « envoyé » n'apparaît que sur réponse positive du serveur.
+      const btn = $<HTMLButtonElement>("submit"); btn.disabled = true; status.textContent = "Envoi en cours…";
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+        if (!res.ok) throw new Error(String(res.status));
+        status.textContent = "Votre demande a bien été envoyée.";
+        form.reset();
+        track("form_submit_confirmed", "contact");
+      } catch {
+        status.textContent = `L’envoi n’a pas abouti. Réessayez, ou écrivez-nous directement à ${EMAIL}.`;
+      } finally { btn.disabled = false; }
+      return;
+    }
+    const { subject, body } = compose();
+    $<HTMLInputElement>("draft-subject").value = subject;
+    $<HTMLTextAreaElement>("draft-body").value = body;
+    form.hidden = true; const draft = $("draft"); draft.hidden = false; draft.focus();
+    track("email_draft_prepared", "contact");
+  });
+
+  $("draft-open").addEventListener("click", (ev) => { (ev.currentTarget as HTMLAnchorElement).href = mailto(); track("email_draft_opened", "contact"); });
+  $("draft-copy").addEventListener("click", async () => {
+    const txt = `À : ${EMAIL}\nObjet : ${$<HTMLInputElement>("draft-subject").value}\n\n${$<HTMLTextAreaElement>("draft-body").value}`;
+    const st = $("copy-status");
+    try { await navigator.clipboard.writeText(txt); st.textContent = "Texte copié. Collez-le dans votre messagerie."; }
+    catch { const ta = $<HTMLTextAreaElement>("draft-body"); ta.focus(); ta.select(); st.textContent = "Copie automatique impossible : le message est sélectionné, utilisez Ctrl+C."; }
+  });
+  $("draft-back").addEventListener("click", () => { $("draft").hidden = true; form.hidden = false; $("f-besoin").focus(); });
+</script>
+
+<style>
+  .contact { padding: clamp(40px, 5vw, 76px) 0 clamp(64px, 8vw, 120px); }
+  .contact .grid { row-gap: 40px; align-items: start; }
+  .contact__head { grid-column: 1 / span 7; }
+  .contact__head h1 { margin-bottom: 20px; }
+  .contact__head .lead { margin: 0; max-width: 38rem; }
+  .direct { grid-column: 9 / span 4; grid-row: 1 / span 2; background: var(--mineral); padding: 28px; border-top: 3px solid var(--navy); }
+  .direct h2 { font-size: 1.375rem; margin-bottom: 16px; }
+  .direct__list { list-style: none; }
+  .direct__list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .direct__k { font-size: var(--fs-caption); color: var(--ink-3); }
+  .direct__list a { font-weight: 500; font-size: 1.125rem; min-height: 32px; display: inline-flex; align-items: center; }
+  .direct__wa { margin: 16px 0 0; display: grid; gap: 6px; }
+  .direct__wa a { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+  .preview-note { font-size: var(--fs-caption); color: var(--ink-3); border: 1px dashed var(--rule-strong); padding: 4px 8px; }
+  .formzone { grid-column: 1 / span 7; }
+  @media (max-width: 960px) {
+    .contact__head, .formzone { grid-column: 1 / -1; }
+    .direct { grid-column: 1 / -1; grid-row: auto; }
+  }
+
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .field { display: grid; gap: 6px; margin-bottom: 22px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--col-gap); }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  label { font-weight: 500; }
+  .req, .opt { font-weight: 400; color: var(--ink-3); font-size: var(--fs-small); }
+  .field__hint { margin: 0; font-size: var(--fs-small); color: var(--ink-3); }
+  input, textarea, select { font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid #8a949d; border-radius: 0; padding: 11px 12px; min-height: 48px; width: 100%; }
+  textarea { resize: vertical; line-height: 1.5; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+  [aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
+  .field__err { margin: 0; color: #b3261e; font-size: var(--fs-small); font-weight: 500; }
+  .errors { border: 2px solid #b3261e; padding: 18px 20px; margin-bottom: 28px; }
+  .errors:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .errors h2 { font-size: 1.25rem; margin-bottom: 8px; }
+  .errors ul { margin: 0; padding-left: 1.2em; }
+  .errors a { color: #b3261e; font-weight: 500; }
+  .ctx { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--mineral); border-left: 3px solid var(--brass); padding: 12px 16px; margin-bottom: 28px; }
+  .ctx p { margin: 0; font-size: var(--fs-small); }
+  .ctx__k { color: var(--ink-3); display: block; }
+  .ctx__clear { font: inherit; font-size: var(--fs-small); background: none; border: 0; color: var(--navy); text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 4px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+  .actions__note { margin: 0; font-size: var(--fs-small); color: var(--ink-3); flex: 1 1 260px; }
+  .status { min-height: 1.5em; margin-top: 12px; font-weight: 500; }
+  .draft { border: 1px solid var(--rule-strong); padding: clamp(20px, 3vw, 32px); }
+  .draft:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .draft h2 { font-size: var(--fs-h3); margin-bottom: 8px; }
+  .draft__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .draft__actions .textlink { background: none; border: 0; font: inherit; cursor: pointer; }
+</style>

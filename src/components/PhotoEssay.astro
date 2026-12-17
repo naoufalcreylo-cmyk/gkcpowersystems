@@ -1,0 +1,103 @@
+---
+import { Picture } from "astro:assets";
+import { photo, type PhotoKey } from "../data/photos";
+
+interface Step { label: string; name: PhotoKey; caption: string }
+interface Props { id: string; steps: Step[]; title: string }
+const { id, steps, title } = Astro.props;
+const items = steps.map((s) => ({ ...s, p: photo(s.name) }));
+---
+<div class="essay" data-essay id={id}>
+  <p class="visually-hidden" id={`${id}-title`}>{title}</p>
+  <div class="essay__tabs" role="tablist" aria-labelledby={`${id}-title`} data-essay-tabs hidden>
+    {items.map((s, i) => (
+      <button type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="essay__tab">
+        <span class="essay__n">{String(i + 1).padStart(2, "0")}</span>
+        <span>{s.label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="essay__stage">
+    {items.map((s, i) => (
+      <figure class="essay__panel fig" role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} data-index={i} style={`--pos:${s.p.pos ?? "50% 50%"}`}>
+        <h3 class="essay__nojs-label"><span class="essay__n">{String(i + 1).padStart(2, "0")}</span> {s.label}</h3>
+        <div class="fig__frame essay__frame">
+          <Picture src={s.p.src!} alt={s.p.alt} widths={[480, 640, s.p.src!.width]} sizes="(max-width: 960px) 100vw, 760px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={82} loading="lazy" />
+        </div>
+        <figcaption><span class="fig__tag">{String(i + 1).padStart(2, "0")}</span><span>{s.caption}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { track } from "../scripts/track";
+  document.querySelectorAll<HTMLElement>("[data-essay]").forEach((root) => {
+    const tablist = root.querySelector<HTMLElement>("[data-essay-tabs]")!;
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[role=tabpanel]")];
+    tablist.hidden = false;
+    root.classList.add("is-enhanced");
+    // Les panneaux non actifs passent en chargement immédiat pour éviter un cadre vide au changement.
+    panels.forEach((p) => p.querySelector("img")?.setAttribute("loading", "eager"));
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].classList.toggle("is-active", on);
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    select(0);
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => { select(i); track("essay_step", String(i + 1)); });
+      t.addEventListener("keydown", (e) => {
+        const k = e.key;
+        let n = -1;
+        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % tabs.length;
+        if (k === "ArrowLeft" || k === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+        if (k === "Home") n = 0;
+        if (k === "End") n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+</script>
+
+<style>
+  .essay__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); margin-bottom: 18px; }
+  .essay__tabs[hidden] { display: none; }
+  /* Avec JS (classe posée dans <head>) : état final dès le premier rendu, sans décalage. */
+  :global(html.js) .essay__tabs[hidden] { display: grid; }
+  :global(html.js) .essay__nojs-label { display: none; }
+  :global(html.js) .essay:not(.is-enhanced) .essay__stage { display: block; }
+  :global(html.js) .essay:not(.is-enhanced) .essay__panel:not(:first-of-type) { display: none; }
+  .essay__tab {
+    display: flex; align-items: baseline; gap: 10px; text-align: left;
+    min-height: 56px; padding: 14px 12px 12px 0; background: none; border: 0; border-top: 3px solid transparent; margin-top: -2px;
+    font: 500 1.0625rem/1.25 var(--f-body); color: var(--ink-3); cursor: pointer;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .essay__tab:hover { color: var(--ink); }
+  .essay__tab[aria-selected="true"] { color: var(--ink); border-top-color: var(--brass); }
+  .essay__n { font-family: var(--f-head); font-size: 0.875rem; letter-spacing: 0.04em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .essay__frame { aspect-ratio: 722 / 424; }
+  /* Sources de faible définition : la scène reste à taille raisonnable. */
+  .essay__panel { max-width: 520px; }
+
+  /* Sans JavaScript : séquence verticale lisible */
+  .essay:not(.is-enhanced) .essay__stage { display: grid; gap: 40px; }
+  .essay__nojs-label { font-size: 1.25rem; margin-bottom: 12px; display: flex; gap: 10px; align-items: baseline; }
+  .is-enhanced .essay__nojs-label { display: none; }
+  .is-enhanced .essay__panel[hidden] { display: none; }
+  .is-enhanced .essay__panel.is-active .essay__frame img { animation: essay-in 220ms var(--ease); }
+  @keyframes essay-in { from { opacity: 0.35; } to { opacity: 1; } }
+
+  @media (max-width: 560px) {
+    .essay__tabs { grid-template-columns: 1fr; }
+    .essay__tab { border-top: 0; border-left: 3px solid transparent; margin: 0; padding: 12px 0 12px 14px; border-bottom: 1px solid var(--rule); min-height: 48px; }
+    .essay__tab[aria-selected="true"] { border-left-color: var(--brass); }
+  }
+</style>

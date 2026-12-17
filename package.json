@@ -1,0 +1,20 @@
+{
+  "name": "gkc-power-systems",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4380 --host 127.0.0.1",
+    "build": "astro check && astro build",
+    "preview": "astro preview --port 4380 --host 127.0.0.1",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "astro": "^7.5.2",
+    "typescript": "^6.0.3"
+  }
+}
