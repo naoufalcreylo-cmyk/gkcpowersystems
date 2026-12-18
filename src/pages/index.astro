@@ -1,199 +1,223 @@
 ---
-import { Picture } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import Illus from "../components/Illus.astro";
+import Square from "../components/Square.astro";
 import LogoMark from "../components/LogoMark.astro";
-import { illus, type IllusKey } from "../data/illus";
-import { photo } from "../data/photos";
-import { expertises, allSubs, needs, cases, references, brands, services } from "../data/site";
+import type { PhotoKey } from "../data/photos";
+import { expertises, allSubs, needs, cases, references, brands, method } from "../data/site";
 import { company } from "../config";
-const imgs: IllusKey[] = ["armoires-orange", "brassage", "local-ventilation"];
-const proof = cases.filter((c) => c.tall);
+// Trois métiers : intitulés compréhensibles, vraie photo de chantier.
+const trades: Record<string, { t: string; img: PhotoKey }> = {
+  "courant-fort": { t: "Alimentation électrique", img: "poste-cellules" },
+  "courant-faible": { t: "Sûreté et réseaux", img: "fr-baie" },
+  fluides: { t: "Eau et ventilation", img: "hf-bride" },
+};
 const subCount = expertises.reduce((n, e) => n + allSubs(e).length, 0);
-const stats = [
-  { n: references.length, l: "références clients", s: "Industrie, enseignement, assurance, résidentiel" },
-  { n: cases.length, l: "dossiers documentés", s: "Photos de chantier à l’appui" },
-  { n: subCount, l: "savoir-faire", s: "Du poste HTA à l’arrosage" },
-  { n: 3, l: "métiers", s: "Courant fort, courant faible, fluides" },
-];
-const steps = [["Visite et analyse", "Un relevé du site et de ses contraintes."], ["Étude", "Calculs, plans, choix expliqués."], ["Installation", "Circuits et réseaux repérés."], ["Essais", "Mesures, puis corrections."], ["Réception", "Documents et prise en main."], ["Maintenance", "Visites planifiées, comptes rendus."]];
-const tall = (k: NonNullable<(typeof cases)[number]["tall"]>) => photo(k);
-const bc = photo("bc-detecteur");
+// Six dossiers pour la galerie signature, avec leur meilleure photo carrée (côté ≥ 520 px).
+const featured: [string, PhotoKey][] = [["barry-callebaut", "bc-hall"], ["frdisi", "fr-mosaique"], ["poste-mt-bt", "poste-transfo-cellules"], ["hist-fuites", "services-en-hauteur-tableaux"], ["diagnostic-electrique", "transformateur-poste"], ["plateau-bureaux", "bureaux-1"]];
+const works = featured.map(([slug, img]) => ({ c: cases.find((x) => x.slug === slug)!, img }));
+const care = [["Visites préventives", "Contrôles, serrage, essais des détecteurs, sirènes et secours, selon un calendrier convenu."], ["Interventions correctives", "Recherche de la cause, réparation et essais."], ["Comptes rendus écrits", "Ce qui a été vu, fait et recommandé, à chaque passage."]];
+const dg = company.people[0];
 ---
 <Site title="GKC Power Systems | Électricité, sûreté et fluides du bâtiment" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité et des réseaux de fluides du bâtiment.">
-  <section class="hero">
-    <div class="hero__img"><div data-parallax="-0.08"><Illus name="salle-tgbt" priority zoom={1.12} frame={1440 / 800} frameM={0.7} /></div></div>
+  <section class="hero" aria-labelledby="h-t">
+    <div class="hero__img"><Illus name="salle-tgbt" priority frame={1440 / 824} frameM={390 / 780} /></div>
     <div class="wrap hero__in">
-      <p class="tag" data-reveal><b>⚡</b>Casablanca · Électricité · Sûreté · Fluides</p>
-      <h1 data-words>Électricité, sûreté et fluides du bâtiment</h1>
-      <p class="lead" data-reveal style="--d:.35s">GKC Power Systems étudie, installe et entretient les équipements électriques, les systèmes de sécurité et les réseaux de fluides de vos bâtiments.</p>
-      <p class="hero__a" data-reveal style="--d:.5s"><a class="btn" href="/contact/" data-track="contact_click" data-track-label="hero">Parler de votre projet</a><a class="go" href="/realisations/">Voir nos réalisations</a></p>
+      <h1 id="h-t"><span>Électricité,</span> <span>sûreté et fluides</span> <span>du bâtiment</span></h1>
+      <p class="lead">Depuis Casablanca, GKC Power Systems étudie, installe et entretient vos équipements électriques, vos systèmes de sécurité et vos réseaux de fluides.</p>
+      <p class="hero__a"><a class="btn" href="/contact/#devis" data-track="contact_click" data-track-label="hero">Demander un devis</a><a class="go" href="/realisations/">Voir nos réalisations</a></p>
     </div>
-    <div class="hero__cue" aria-hidden="true"><span></span></div>
-    <p class="mono hero__c">{illus("salle-tgbt").caption} (illustration)</p>
   </section>
 
-  <div class="circuit" data-circuit>
-    <svg class="circuit__svg" aria-hidden="true" preserveAspectRatio="none"><path class="c-ghost" /><path class="c-line" /><g class="c-spark"><circle r="14" class="g2" /><circle r="7" class="g1" /><circle r="3.2" class="g0" /></g></svg>
-
-    <section class="sec trades" aria-labelledby="a-t">
-      <span class="node" data-node="l" aria-hidden="true"></span>
-      <div class="wrap">
-        <div class="shead"><p class="tag" data-reveal><b>A</b>Nos métiers</p><h2 id="a-t" data-words>Trois métiers, un seul interlocuteur</h2></div>
-        <div class="tr">
-          {expertises.map((e, i) => <a class="tr__c" href={`/expertises/${e.slug}/`} data-reveal style={`--d:${i * 0.12}s`}>
-            <span class="tr__i" data-clip style={`--d:${i * 0.12}s`}><Illus name={imgs[i]} frame={0.8} frameM={0.8} sizes="(max-width: 900px) 92vw, 460px" alt="" /></span>
-            <span class="tr__n thin">{e.n}</span>
-            <span class="tr__t"><b>{e.name}</b><span>{e.line}</span></span>
-            <span class="tr__l">{allSubs(e).slice(0, 4).map((s) => <span>{s.label}</span>)}</span>
-          </a>)}
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--2 stats" aria-labelledby="b-t">
-      <span class="node" data-node="r" aria-hidden="true"></span>
-      <div class="wrap">
-        <p class="tag" data-reveal><b>B</b>En chiffres</p><h2 id="b-t" class="vh">GKC Power Systems en chiffres</h2>
-        <div class="st">{stats.map((s, i) => <div class="st__i" data-reveal style={`--d:${i * 0.1}s`}><span class="thin st__n">{String(s.n).padStart(2, "0")}</span><span class="st__l">{s.l}</span><span class="st__s">{s.s}</span></div>)}</div>
-        <p class="mono st__src">Chiffres tirés de ce site : références validées par l’entreprise et dossiers publiés.</p>
-      </div>
-    </section>
-
-    <section class="real" aria-labelledby="c-t" data-hscroll>
-      <span class="node" data-node="l" aria-hidden="true"></span>
-      <div class="real__pin">
-        <div class="wrap real__h"><p class="tag"><b>C</b>Réalisations</p><h2 id="c-t">Le travail, photographié sur chantier</h2><a class="go" href="/realisations/">Les {cases.length} dossiers</a></div>
-        <div class="real__t" data-track-x>
-          {proof.map((c, i) => { const p = tall(c.tall!); return <a class="rc" href={`/realisations/${c.slug}/`} data-card data-track="case_open" data-track-label={c.slug}>
-            <span class="rc__i">{p.src && <Picture src={p.src} alt={p.alt} widths={[360, 540].filter((w) => w < p.src!.width).concat(p.src.width)} sizes={`(max-width: 1000px) ${Math.ceil(80 * Math.max(1, p.src.width / p.src.height / 0.6))}vw, ${Math.ceil(445 * Math.max(1, p.src.width / p.src.height / 0.78))}px`} formats={["avif", "webp"]} fallbackFormat="jpg" quality={82} style={`object-position:${p.pos ?? "50% 50%"}`} />}</span>
-            <span class="rc__n mono">{String(i + 1).padStart(2, "0")} / {String(proof.length).padStart(2, "0")}</span>
-            <span class="mono rc__k">{c.kind}</span><b>{c.title}</b>
-          </a>; })}
-          <a class="rc rc--all" href="/realisations/" data-card><span class="thin">{cases.length}</span><b>Voir tous les dossiers</b><span class="go">Réalisations</span></a>
-        </div>
-        <div class="wrap real__bar" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <section class="sec refs" aria-labelledby="d-t" id="references">
-      <span class="node" data-node="r" aria-hidden="true"></span>
-      <div class="wrap">
-        <div class="shead"><p class="tag" data-reveal><b>D</b>Ils nous ont fait confiance</p><h2 id="d-t" data-words>Des sites qui ne peuvent pas s’arrêter</h2></div>
-        <ul class="rf">{references.map((r, i) => <li data-reveal style={`--d:${(i % 4) * 0.08}s`}><a href={r.href}><span class="rf__l"><LogoMark logo={r.logo} name={r.name} h={r.logo === "barry-callebaut.svg" ? 26 : r.logo === "agma.svg" ? 52 : 40} /></span><span class="rf__n">{r.name}</span><span class="rf__d">{r.detail}</span></a></li>)}</ul>
-      </div>
-    </section>
-
-    <section class="sec sec--m maint" aria-labelledby="e-t">
-      <span class="node" data-node="l" aria-hidden="true"></span>
-      <div class="wrap mt">
-        <div>
-          <p class="tag" data-reveal><b>E</b>Contrats de maintenance</p>
-          <h2 id="e-t" data-words>Une installation se protège aussi après la réception</h2>
-          <p class="lead sub" data-reveal>Nous proposons des contrats de maintenance pour l’électricité, la sécurité incendie, la vidéosurveillance et les fluides : des visites planifiées, des essais, et un interlocuteur quand quelque chose tombe en panne.</p>
-          <ul class="mt__l">{[["Visites préventives", "Contrôles, serrage, essais des détecteurs, sirènes et secours, selon un calendrier convenu."], ["Interventions correctives", "Recherche de la cause, réparation, essais, comme sur la boucle de détection d’AGMA."], ["Comptes rendus écrits", "Ce qui a été vu, fait et recommandé, à chaque passage."]].map(([h, d], i) => <li data-reveal style={`--d:${i * 0.1}s`}><span class="mono mono--brass">0{i + 1}</span><b>{h}</b><span>{d}</span></li>)}</ul>
-          <p data-reveal><a class="btn" href="/contact/?besoin=maintenance" data-track="contact_click" data-track-label="maintenance">Demander un contrat</a></p>
-        </div>
-        <figure class="mt__f" data-clip><div><div class="mt__p" data-parallax="0.05"><Picture src={bc.src!} alt={bc.alt} widths={[480, 720, 981]} sizes="(max-width: 900px) 180vw, 1000px" formats={["avif", "webp"]} fallbackFormat="jpg" /></div></div><figcaption class="mono">Barry Callebaut · détecteur posé sous plafond</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="sec needs" aria-labelledby="f-t">
-      <span class="node" data-node="r" aria-hidden="true"></span>
-      <div class="wrap">
-        <div class="shead"><p class="tag" data-reveal><b>F</b>Par où commencer</p><h2 id="f-t" data-words>Quel est votre besoin ?</h2></div>
-        <ul class="nd">{needs.map((n, i) => <li data-reveal style={`--d:${i * 0.08}s`}><a href={`/contact/?besoin=${n.v}`}><span class="thin nd__n">0{i + 1}</span><b>{n.h}</b><span>{n.d}</span><i aria-hidden="true">→</i></a></li>)}</ul>
-      </div>
-    </section>
-
-    <section class="sec sec--2 meth" aria-labelledby="g-t">
-      <span class="node" data-node="l" aria-hidden="true"></span>
-      <div class="wrap">
-        <div class="shead shead--row"><div><p class="tag" data-reveal><b>G</b>Méthode</p><h2 id="g-t" data-words>Ce que vous recevez à chaque étape</h2></div><a class="go" href="/services/">Nos {services.length} prestations</a></div>
-        <ol class="mtd">{steps.map(([h, d], i) => <li data-reveal style={`--d:${i * 0.07}s`}><span class="thin">0{i + 1}</span><b>{h}</b><span>{d}</span></li>)}</ol>
-      </div>
-    </section>
-  </div>
-
-  <section class="brands" aria-labelledby="h-t">
-    <div class="wrap brands__h"><p class="tag"><b>H</b>Le matériel que nous posons</p><h2 id="h-t" class="vh">Marques installées</h2><p class="mono">Marques installées par GKC. Leur citation n’indique pas de partenariat.</p></div>
-    <div class="mq">{[0, 1].map((k) => <ul class="mq__t" aria-hidden={k ? "true" : undefined}>{brands.map((b) => <li class="mq__i"><LogoMark logo={b.logo} name={b.name} h={b.name === "Hikvision" || b.name === "Finsecur" || b.name === "ZKTeco" ? 24 : 34} /><span class="mono">{b.use}</span></li>)}</ul>)}</div>
+  <section class="paper sec trades" aria-labelledby="m-t">
+    <div class="wrap">
+      <div class="th"><h2 id="m-t">Trois métiers, un seul interlocuteur</h2><p class="lead sub">{subCount} prestations, du poste de transformation au réseau d’eau, coordonnées par la même équipe.</p></div>
+      <ul class="tr">
+        {expertises.map((e, i) => <li data-reveal style={`--d:${i * 0.08}s`}><a href={`/expertises/${e.slug}/`}>
+          <Square name={trades[e.slug].img} sizes="(max-width: 760px) 150px, (max-width: 1440px) 30vw, 443px" alt="" />
+          <span class="tr__t"><span class="tr__k">{e.name}</span><h3>{trades[e.slug].t}</h3><span class="tr__d">{e.line}</span><span class="tr__go" aria-hidden="true">Découvrir</span></span>
+        </a></li>)}
+      </ul>
+    </div>
   </section>
 
-  <section class="end" aria-labelledby="end-t">
-    <div class="end__i"><div data-parallax="0.1"><Illus name="station-pompage" zoom={1.55} frame={1440 / 700} frameM={1} alt="" /></div></div>
-    <div class="wrap end__in">
-      <h2 id="end-t" data-words>Un chantier à préparer ou une installation à diagnostiquer ?</h2>
-      <p class="end__a" data-reveal><a class="btn" href="/contact/" data-track="contact_click" data-track-label="cta">Parler de votre projet</a><a class="end__tel" href={company.people[0].phone.href} data-track="contact_click" data-track-label="phone">{company.people[0].phone.label}</a></p>
+  <section class="sec works" aria-labelledby="w-t">
+    <div class="wrap">
+      <div class="wh"><h2 id="w-t">Des chantiers comparables au vôtre</h2><a class="go" href="/realisations/">Voir les {cases.length} dossiers</a></div>
+      <div class="wk" data-works>
+        <div class="wk__stage" aria-hidden="true"></div>
+        <ol class="wk__l">
+          {works.map(({ c, img }, i) => <li><a class:list={["wk__a", { "is-base on": i === 0 }]} href={`/realisations/${c.slug}/`} data-track="case_open" data-track-label={c.slug}>
+            <span class="wk__img"><Square name={img} sizes="(max-width: 900px) 96px, 540px" alt="" /></span>
+            <span class="wk__t"><b>{c.short}</b><span>{c.kind}</span></span>
+            <span class="wk__go" aria-hidden="true">→</span>
+          </a></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec refs" aria-labelledby="r-t" id="references">
+    <div class="wrap">
+      <div class="wh"><h2 id="r-t">Ils nous ont fait confiance</h2><p class="sub">{references.length} clients : industrie, enseignement, assurance et résidentiel.</p></div>
+      <ul class="rf">{references.map((r, i) => <li data-fade style={`--d:${(i % 4) * 0.06}s`}><a href={r.href}><span class="rf__l"><LogoMark logo={r.logo} name={r.name} area={5200} /></span>{r.logo && <span class="rf__n">{r.name}</span>}<span class="rf__d">{r.detail}</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="paper sec maint" aria-labelledby="c-t">
+    <div class="wrap mt">
+      <div class="mt__txt">
+        <h2 id="c-t">Des contrats de maintenance pour vos installations</h2>
+        <p class="lead sub">Électricité, détection incendie, vidéosurveillance et fluides : des visites planifiées, des essais, et un interlocuteur quand quelque chose tombe en panne.</p>
+        <dl class="mt__l">{care.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl>
+        <p class="mt__a"><a class="btn" href="/contact/?besoin=maintenance#devis" data-track="contact_click" data-track-label="maintenance">Demander un contrat de maintenance</a><a class="go" href="/realisations/agma/">Exemple : AGMA</a></p>
+      </div>
+      <figure class="mt__f" data-reveal><Square name="bc-pose" sizes="(max-width: 900px) 92vw, 540px" /><figcaption>Barry Callebaut : fixation d’un déclencheur manuel.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="brands" aria-labelledby="b-t">
+    <div class="wrap"><h2 id="b-t" class="vh">Marques installées</h2>
+      <ul class="br">{brands.map((b) => <li><LogoMark logo={b.logo} name={b.name} area={3800} /></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec start" aria-labelledby="s-t">
+    <div class="wrap sx">
+      <div class="sx__h">
+        <h2 id="s-t">Quel est votre besoin ?</h2>
+        <p class="lead sub">Choisissez une situation : le formulaire de devis s’ouvre avec votre demande déjà amorcée.</p>
+        <p class="sx__a"><a class="btn" href="/contact/#devis" data-track="contact_click" data-track-label="cta">Demander un devis</a></p>
+        <p class="sx__tel">Direction : <a href={dg.phone.href} data-track="contact_click" data-track-label="phone">{dg.phone.label}</a></p>
+      </div>
+      <ul class="nd">{needs.map((n) => <li><a href={`/contact/?besoin=${n.v}#devis`} data-track="contact_click" data-track-label={`besoin-${n.v}`}><b>{n.h}</b><span>{n.d}</span><i aria-hidden="true">→</i></a></li>)}</ul>
+    </div>
+    <div class="wrap md">
+      <h3>Notre méthode</h3>
+      <ol>{method.map((m, i) => <li><span class="md__n">{i + 1}</span><b>{m.h}</b><span>{m.out}</span></li>)}</ol>
+      <a class="go" href="/services/">Services et méthode</a>
     </div>
   </section>
 </Site>
+
+<script>
+  /*
+   * Galerie signature : au survol ou au focus d'un dossier, sa photo se dévoile par une découpe en éclair.
+   * L'image précédente reste en place jusqu'au décodage de la suivante ; un survol rapide annule la transition obsolète.
+   */
+  const wk = document.querySelector<HTMLElement>("[data-works]");
+  if (wk) {
+    const items = [...wk.querySelectorAll<HTMLAnchorElement>(".wk__a")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let base = items[0], target = base, pending: HTMLAnchorElement | null = null;
+    const settle = (a: HTMLAnchorElement) => { base.classList.remove("is-base"); a.classList.remove("is-in"); a.classList.add("is-base"); base = a; pending = null; };
+    const activate = (a: HTMLAnchorElement) => {
+      if (a === target) return;
+      target = a; items.forEach((x) => x.classList.toggle("on", x === a));
+      if (pending && pending !== a) { pending.classList.remove("is-in"); pending = null; }
+      if (a === base) return;
+      const img = a.querySelector<HTMLImageElement>(".wk__img img")!;
+      const go = () => {
+        if (target !== a) return;
+        if (reduce.matches) { settle(a); return; }
+        pending = a; a.classList.remove("is-in"); void a.offsetWidth; a.classList.add("is-in");
+      };
+      img.loading = "eager";
+      (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).then(go, go);
+    };
+    items.forEach((a) => {
+      a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") activate(a); });
+      a.addEventListener("focus", () => activate(a));
+      a.querySelector(".wk__img .sq")!.addEventListener("transitionend", (e) => { if ((e as TransitionEvent).propertyName === "clip-path" && pending === a) settle(a); });
+    });
+  }
+</script>
+
 <style>
-  .hero { position: relative; min-height: calc(100svh - 118px); display: flex; overflow: hidden; }
-  .hero__img { position: absolute; inset: 0; overflow: hidden; } .hero__img > div { position: absolute; inset: -6% 0; } .hero__img :global(img) { animation: settle 2.2s var(--ease-out) both; } @keyframes settle { from { transform: scale(1.12); filter: brightness(0.6); } }
-  .hero__img::after { content: ""; position: absolute; inset: 0; background: var(--veil-l), linear-gradient(0deg, rgba(11, 21, 32, 0.9), rgba(11, 21, 32, 0) 30%); }
-  .hero__in { position: relative; align-self: flex-end; padding-block: 64px clamp(56px, 9vh, 110px); } .hero h1 { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.75rem); max-width: 13ch; margin: 22px 0 26px; line-height: 0.96; }
-  .hero .lead { max-width: 36em; } .hero__a { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; margin-top: 34px; }
-  .hero__cue { position: absolute; left: 50%; bottom: 0; width: 1px; height: 76px; background: var(--line-2); overflow: hidden; } .hero__cue span { position: absolute; inset: 0; background: var(--color-brass); animation: cue 2.2s var(--ease-io) infinite; } @keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-  .hero__c { position: absolute; right: 0; bottom: 0; padding: 9px 16px; background: var(--color-bg); text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+  /* ── Bannière ── */
+  .hero { position: relative; display: flex; align-items: center; min-height: clamp(540px, calc(100svh - var(--head-h)), 900px); overflow: hidden; background: var(--color-deep); }
+  .hero__img { position: absolute; inset: 0; } .hero__img :global(img) { object-position: 62% 50%; animation: settle 0.9s var(--ease-out) both; } @keyframes settle { from { transform: scale(1.025); } }
+  .hero__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 16, 26, 0.92) 0%, rgba(7, 16, 26, 0.82) 36%, rgba(7, 16, 26, 0.35) 54%, rgba(7, 16, 26, 0) 68%), linear-gradient(0deg, rgba(7, 16, 26, 0.45), rgba(7, 16, 26, 0) 28%); }
+  .hero__in { position: relative; padding-block: clamp(40px, 7vh, 88px); }
+  .hero h1 { max-width: 12ch; } .hero .lead { max-width: 31em; margin-top: clamp(18px, 2.4vh, 28px); color: #dfe6ec; }
+  .hero__a { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; margin-top: clamp(24px, 3.6vh, 40px); }
+  @media (min-width: 1024px) { .hero h1 { max-width: none; } .hero h1 span { display: block; } }
 
-  .circuit { position: relative; } .circuit__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
-  .c-ghost { fill: none; stroke: var(--line-2); stroke-width: 1; } .c-line { fill: none; stroke: var(--color-brass); stroke-width: 2; stroke-linecap: round; }
-  .c-spark .g2 { fill: rgba(212, 162, 76, 0.18); } .c-spark .g1 { fill: rgba(226, 183, 104, 0.45); } .c-spark .g0 { fill: #fff6e0; } .c-spark { animation: hum 1.4s ease-in-out infinite; } @keyframes hum { 50% { opacity: 0.75; } }
-  .circuit:global(.static) .c-line { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; } .circuit:global(.static) .c-spark { display: none; }
-  :global(html:not(.motion)) .c-spark { display: none; }
-  .node { position: absolute; top: calc(var(--space-6) + 10px); left: var(--nx, 30px); z-index: 3; width: 13px; height: 13px; transform: translate(-50%, -50%) rotate(45deg); background: var(--color-bg); border: 1px solid var(--color-text-2); transition: background 0.4s, border-color 0.4s, box-shadow 0.4s; }
-  .node:global(.lit) { background: var(--color-brass); border-color: var(--color-brass); box-shadow: 0 0 0 6px rgba(212, 162, 76, 0.15); }
-  .sec, .real { position: relative; } .real .node { top: calc(var(--space-6) - 20px); }
-  .shead { margin-bottom: clamp(36px, 4.5vw, 72px); } .shead h2 { margin-top: 18px; max-width: 18ch; font-size: clamp(2.25rem, 1.3rem + 2.8vw, 4rem); } .shead--row { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px 32px; }
+  /* ── Métiers (papier) ── */
+  .th { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 16px var(--gap); align-items: end; margin-bottom: clamp(36px, 4.4vw, 64px); } .th h2 { max-width: 15ch; } .th .lead { max-width: 34ch; justify-self: end; }
+  .tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .tr a { display: grid; gap: 22px; text-decoration: none; border-radius: var(--radius); }
+  .tr__t { display: grid; gap: 6px; } .tr__k { font-weight: 700; font-size: 0.875rem; color: var(--color-accent); } .tr h3 { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); letter-spacing: -0.03em; } .tr__d { color: var(--color-text-2); max-width: 34ch; }
+  .tr__go { margin-top: 8px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } .tr__go::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform 0.18s var(--ease); } .tr a:hover .tr__go { color: var(--color-blue); } .tr a:hover .tr__go::after { transform: translateX(4px); }
 
-  .tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-  .tr__c { position: relative; display: grid; align-content: start; text-decoration: none; border-top: 1px solid var(--line-2); padding-top: 22px; }
-  .tr__i { display: block; aspect-ratio: 4 / 5; overflow: hidden; } .tr__i :global(img) { transition: transform 0.9s var(--ease-out); } .tr__c:hover .tr__i :global(img) { transform: scale(1.06); }
-  .tr__n { position: absolute; top: 34px; left: 14px; font-size: clamp(5rem, 3rem + 5vw, 8.5rem); color: var(--color-text); text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
-  .tr__t { display: grid; gap: 6px; margin-top: 20px; } .tr__t b { font: 500 2rem/1.05 var(--font-head); } .tr__t b::after { content: " →"; color: var(--color-brass); } .tr__t span { color: var(--color-text-2); }
-  .tr__l { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; } .tr__l span { font-size: 0.8125rem; border: 1px solid var(--line-2); padding: 4px 10px; color: var(--color-text-2); }
+  /* ── Réalisations : galerie signature ── */
+  .works { background: var(--color-bg); }
+  .wh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: clamp(32px, 4vw, 56px); } .wh h2 { max-width: 16ch; } .wh .sub { max-width: 32ch; }
+  .wk { --stage: min(520px, 42%); position: relative; display: grid; grid-template-columns: var(--stage) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); align-items: start; }
+  .wk__stage { aspect-ratio: 1 / 1; border-radius: var(--radius); background: var(--color-bg-2); }
+  .wk__l { border-top: 1px solid var(--line-2); }
+  .wk__a { display: grid; grid-template-columns: minmax(0, 1fr) 32px; align-items: center; gap: 16px; min-height: 88px; padding: 16px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; background: linear-gradient(var(--color-brass), var(--color-brass)) 0 0 / 3px 0% no-repeat; transition: padding 0.25s var(--ease-out), background-size 0.25s var(--ease-out); }
+  /* .wk__a reste non positionné : les photos se placent par rapport à .wk, dans le carré de gauche. */
+  .wk__t { display: grid; gap: 4px; } .wk__t b { font: 700 clamp(1.1875rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--font-head); letter-spacing: -0.02em; } .wk__t span { color: var(--color-text-2); font-size: 0.9375rem; }
+  .wk__go { justify-self: end; font-size: 1.375rem; color: var(--color-brass); opacity: 0; transform: translateX(-8px); transition: opacity 0.2s, transform 0.25s var(--ease-out); }
+  /* Projet actif : barre, retrait et flèche, pas seulement la couleur. */
+  .wk__a.on { padding-left: 22px; background-size: 3px 100%; } .wk__a.on .wk__go { opacity: 1; transform: none; } .wk__a.on b { color: #fff; }
+  .wk__a:focus-visible { outline-offset: -2px; }
+  /* Photos empilées dans le carré de gauche ; la découpe suit un tracé brisé, comme l'éclair du logo. */
+  .wk__img { --hid: polygon(0% 0%, -6% 0%, -16% 47%, -8% 45%, -22% 100%, 0% 100%); --hid-b: polygon(0% 0%, 0% 0%, -10% 47%, -2% 45%, -16% 100%, 0% 100%); --shown: polygon(0% 0%, 116% 0%, 106% 47%, 114% 45%, 100% 100%, 0% 100%);
+    position: absolute; left: 0; top: 0; width: var(--stage); aspect-ratio: 1 / 1; pointer-events: none; }
+  .wk__img::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); background: var(--color-brass); clip-path: var(--hid-b); }
+  .wk__img :global(.sq) { position: absolute; inset: 0; clip-path: var(--hid); }
+  .is-base .wk__img { z-index: 1; } .is-base .wk__img :global(.sq) { clip-path: var(--shown); }
+  .is-in .wk__img { z-index: 2; } .is-in .wk__img::before, .is-in .wk__img :global(.sq) { clip-path: var(--shown); }
+  /* Le filet doré a 6 % d'avance sur la photo et se résorbe à l'arrivée. */
+  .is-in .wk__img::before, .is-in .wk__img :global(.sq) { transition: clip-path 0.42s var(--ease-io); }
+  .is-base .wk__img::before { clip-path: var(--hid-b); }
+  /* Tactile et petits écrans : liens illustrés dans le flux, sans survol. */
+  @media (max-width: 900px), (hover: none) {
+    .wk { display: block; } .wk__stage { display: none; }
+    .wk__a { grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 18px; padding: 14px 0; } .wk__a.on { padding-left: 0; background-size: 0 0; } .wk__go { opacity: 1; transform: none; } .wk__a.on b { color: inherit; }
+    .wk__img { position: relative; width: 96px; } .wk__img::before { display: none; } .wk__img :global(.sq), .is-base .wk__img :global(.sq), .is-in .wk__img :global(.sq) { clip-path: none; transition: none; }
+  }
 
-  .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; border-top: 1px solid var(--line-2); }
-  .st__i { display: grid; align-content: start; padding: 28px 24px 10px 0; } .st__i + .st__i { padding-left: 24px; border-left: 1px solid var(--line); }
-  .st__n { font-size: clamp(6rem, 3rem + 7vw, 11rem); color: var(--color-text); } .st__l { font: 500 1.375rem/1.2 var(--font-head); margin-top: 14px; } .st__s { color: var(--color-text-2); font-size: 0.9375rem; margin-top: 4px; }
-  .st__src { margin-top: 28px; text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+  /* ── Références ── */
+  .refs { background: var(--color-bg-2); }
+  .rf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .rf a { display: grid; grid-template-rows: 84px auto 1fr; gap: 4px; height: 100%; padding: 22px 0 30px; border-top: 1px solid var(--line-2); text-decoration: none; }
+  .rf__l { display: flex; align-items: center; } .rf__n { font-weight: 700; font-size: 1.125rem; margin-top: 10px; } .rf__d { color: var(--color-text-2); font-size: 0.9375rem; } .rf a:hover .rf__n, .rf a:hover :global(.lm--t) { color: var(--color-blue); }
 
-  .real { padding-top: var(--space-6); } .real__pin { position: sticky; top: var(--head-h); min-height: calc(100vh - var(--head-h)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-block: 24px 40px; }
-  .real__h { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 12px 40px; margin-bottom: 36px; } .real__h h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem); max-width: 16ch; }
-  .real__t { display: flex; gap: 28px; padding-inline: var(--gutter) 12vw; width: max-content; will-change: transform; }
-  .rc { position: relative; display: grid; align-content: start; width: clamp(300px, 30vw, 440px); text-decoration: none; }
-  .rc__i { display: block; height: min(56vh, 560px); overflow: hidden; background: var(--color-bg-2); border: 1px solid var(--line-2); } .rc__i :global(picture), .rc__i :global(img) { display: block; width: 100%; height: 100%; } .rc__i :global(img) { object-fit: cover; transition: transform 0.9s var(--ease-out), filter 0.6s; filter: saturate(0.85); } .rc:hover .rc__i :global(img) { transform: scale(1.05); filter: none; }
-  .rc__n { position: absolute; top: 12px; left: 12px; background: var(--color-bg); padding: 4px 8px; text-transform: none; } .rc__k { margin-top: 16px; text-transform: none; letter-spacing: 0.02em; } .rc b { font: 500 1.375rem/1.18 var(--font-head); margin-top: 6px; max-width: 22ch; } .rc:hover b { color: var(--color-blue); }
-  .rc--all { align-content: center; justify-items: start; height: min(56vh, 560px); border: 1px solid var(--line-2); padding: 32px; gap: 12px; } .rc--all .thin { font-size: 9rem; color: var(--color-brass); }
-  .real__bar { margin-top: 32px; } .real__bar span { display: block; height: 1px; background: var(--line-2); position: relative; } .real__bar span::after { content: ""; position: absolute; inset: 0; background: var(--color-brass); transform: scaleX(var(--p, 0)); transform-origin: 0; }
-  /* Sans animation : défilement horizontal natif */
-  :global(html:not(.motion)) .real__pin { position: static; min-height: 0; } :global(html:not(.motion)) .real__t { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; } :global(html:not(.motion)) .rc { flex: none; scroll-snap-align: start; }
-  @media (max-width: 1000px) { .real__pin { position: static; min-height: 0; } .real__h { grid-template-columns: 1fr; } .real__t { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; } .rc { scroll-snap-align: start; width: min(78vw, 440px); flex: none; } .real__bar { display: none; } }
+  /* ── Maintenance (papier) ── */
+  .mt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
+  .mt h2 { max-width: 17ch; } .mt .lead { margin-top: 20px; max-width: 44ch; }
+  .mt__l { margin: 32px 0 36px; border-top: 1px solid var(--line-2); } .mt__l div { display: grid; grid-template-columns: minmax(170px, 15rem) 1fr; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line-2); } .mt__l dt { font-weight: 700; } .mt__l dd { color: var(--color-text-2); }
+  .mt__a { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .mt__f { width: 100%; max-width: 520px; justify-self: end; } .mt__f figcaption { margin-top: 12px; font-size: 0.875rem; color: var(--color-text-2); }
 
-  .rf { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
-  .rf li { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); } .rf a { display: grid; grid-template-rows: 92px auto 1fr; height: 100%; padding: 26px 24px 28px; text-decoration: none; position: relative; overflow: hidden; transition: background 0.4s; }
-  .rf a::before { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-brass); transform: scaleX(0); transform-origin: 0; transition: transform 0.5s var(--ease-out); } .rf a:hover::before { transform: scaleX(1); } .rf a:hover { background: var(--color-bg-2); } .rf a:hover :global(.lm) { opacity: 1; }
-  .rf__l { display: flex; align-items: center; } .rf__n { font: 500 1.25rem/1.2 var(--font-head); margin-top: 18px; } .rf__d { color: var(--color-text-2); font-size: 0.875rem; margin-top: 6px; }
+  /* ── Marques : une rangée, sans légende ── */
+  .brands { background: var(--color-deep); padding-block: clamp(48px, 5vw, 72px); }
+  .br { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px clamp(28px, 3.2vw, 56px); }
+  .br li { display: flex; align-items: center; justify-content: center; min-height: 48px; } .br :global(.lm) { opacity: 0.88; } .br :global(.lm--t) { height: 32px; font-size: 1.5rem; }
 
-  .mt { display: grid; grid-template-columns: 7fr 5fr; gap: 48px clamp(40px, 7vw, 120px); align-items: center; } .mt h2 { margin: 18px 0 22px; font-size: clamp(2.25rem, 1.3rem + 2.6vw, 3.75rem); max-width: 16ch; }
-  .mt__l { margin: 32px 0; border-top: 1px solid var(--line-2); } .mt__l li { display: grid; grid-template-columns: 44px 220px 1fr; gap: 6px 16px; padding: 18px 0; border-bottom: 1px solid var(--line-2); align-items: baseline; } .mt__l b { font: 500 1.25rem/1.2 var(--font-head); } .mt__l li > span:last-child { color: var(--color-text-2); font-size: 0.9375rem; }
-  .mt__f { overflow: hidden; border: 1px solid var(--line-2); width: 100%; max-width: 500px; justify-self: end; } .mt__f > div { aspect-ratio: 4 / 5; overflow: hidden; position: relative; } .mt__p { position: absolute; inset: -6% 0; } .mt__p :global(picture), .mt__p :global(img) { display: block; width: 100%; height: 100%; } .mt__p :global(img) { object-fit: cover; } .mt__f figcaption { padding: 10px 14px; text-transform: none; letter-spacing: 0.01em; font-size: 0.75rem; border-top: 1px solid var(--line-2); background: var(--color-mineral); position: relative; }
+  /* ── Prise de contact ── */
+  .sx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 7vw, 120px); align-items: start; }
+  .sx__h { position: sticky; top: calc(var(--head-h) + 32px); } .sx__h .lead { margin-top: 18px; max-width: 34ch; } .sx__a { margin-top: 28px; } .sx__tel { margin-top: 18px; color: var(--color-text-2); } .sx__tel a { font-weight: 700; color: var(--color-text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; } .sx__tel a:hover { color: var(--color-blue); text-decoration: underline; text-underline-offset: 5px; }
+  .nd { border-top: 1px solid var(--line-2); } .nd a { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 6px 20px; padding: 24px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; transition: padding 0.25s var(--ease-out); }
+  .nd b { font: 700 clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem)/1.2 var(--font-head); letter-spacing: -0.02em; } .nd span { grid-column: 1; color: var(--color-text-2); max-width: 52ch; } .nd i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 1.375rem; color: var(--color-brass); transition: transform 0.2s var(--ease-out); }
+  .nd a:hover { padding-left: 14px; } .nd a:hover b { color: var(--color-blue); } .nd a:hover i { transform: translateX(5px); }
+  .md { margin-top: clamp(64px, 7vw, 104px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 40px; align-items: start; padding-top: 28px; border-top: 1px solid var(--line); }
+  .md h3 { font-size: 1.125rem; padding-top: 2px; } .md ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } .md li { display: grid; gap: 4px; align-content: start; } .md__n { font-weight: 800; color: var(--color-brass); } .md b { font-weight: 700; } .md li > span:last-child { color: var(--color-text-2); font-size: 0.9375rem; } .md .go { margin-top: -10px; }
 
-  .nd { border-top: 1px solid var(--line-2); } .nd a { display: grid; grid-template-columns: 110px 5fr 6fr 40px; gap: 8px var(--gap); align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; position: relative; transition: padding 0.5s var(--ease-out); }
-  .nd__n { font-size: 3.5rem; color: var(--color-text-2); transition: color 0.4s; } .nd b { font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.1 var(--font-head); } .nd a > span:not(.nd__n) { color: var(--color-text-2); } .nd i { font-style: normal; color: var(--color-brass); font-size: 1.5rem; justify-self: end; transition: transform 0.4s var(--ease-out); }
-  .nd a:hover { padding-left: 18px; } .nd a:hover .nd__n { color: var(--color-brass); } .nd a:hover i { transform: translateX(6px); }
-
-  .mtd { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line-2); } .mtd li { display: grid; align-content: start; gap: 8px; padding: 22px 18px 6px 0; } .mtd li + li { padding-left: 18px; border-left: 1px solid var(--line); } .mtd .thin { font-size: 4rem; color: var(--color-brass); } .mtd b { font: 500 1.25rem/1.2 var(--font-head); } .mtd li > span:last-child { color: var(--color-text-2); font-size: 0.9375rem; }
-
-  .brands { padding-block: var(--space-5); border-top: 1px solid var(--line); overflow: hidden; } .brands__h { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 40px; } .brands__h .mono { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
-  .mq { display: flex; width: max-content; } .mq__t { display: flex; align-items: flex-end; gap: 88px; padding-right: 88px; animation: mq 42s linear infinite; } .mq:hover .mq__t { animation-play-state: paused; } @keyframes mq { to { transform: translateX(-100%); } }
-  .mq__i { display: grid; justify-items: start; gap: 12px; } .mq__i .mono { text-transform: none; letter-spacing: 0.02em; font-size: 0.75rem; }
-  :global(html:not(.motion)) .mq { flex-wrap: wrap; width: auto; padding-inline: var(--gutter); } :global(html:not(.motion)) .mq__t { animation: none; flex-wrap: wrap; gap: 40px 64px; } :global(html:not(.motion)) .mq__t[aria-hidden] { display: none; }
-
-  .end { position: relative; overflow: hidden; } .end__i { position: absolute; inset: 0; overflow: hidden; } .end__i > div { position: absolute; inset: -10% 0; } .end__i::after { content: ""; position: absolute; inset: 0; background: var(--veil-l); } .end__in { position: relative; padding-block: clamp(120px, 15vw, 220px); } .end h2 { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5rem); max-width: 15ch; } .end__a { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 36px; } .end__tel { font: 500 1.5rem/1.2 var(--font-head); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-
-  @media (max-width: 1100px) { .rf { grid-template-columns: repeat(2, 1fr); } .mtd { grid-template-columns: repeat(3, 1fr); } .mtd li:nth-child(4) { border-left: 0; padding-left: 0; } .st { grid-template-columns: repeat(2, 1fr); } .st__i:nth-child(3) { border-left: 0; padding-left: 0; } }
-  @media (max-width: 900px) { .tr, .mt { grid-template-columns: 1fr; } .mt__f { justify-self: start; } .nd a { grid-template-columns: 64px 1fr 24px; } .nd a > span:not(.nd__n) { grid-column: 2; } .nd i { grid-row: 1; grid-column: 3; } .nd__n { font-size: 2.5rem; } .mt__l li { grid-template-columns: 40px 1fr; } .mt__l li > span:last-child { grid-column: 2; } }
-  @media (max-width: 760px) { .circuit__svg, .node { display: none; } .hero { min-height: 0; flex-direction: column; } .hero__img { position: relative; aspect-ratio: 4 / 3; } .hero__img::after { background: linear-gradient(0deg, var(--color-bg), rgba(11, 21, 32, 0) 40%); } .hero__in { padding-block: 8px 48px; } .hero__cue, .hero__c { display: none; } .hero__a .btn { width: 100%; } .rf, .st, .mtd { grid-template-columns: 1fr; } .st__i + .st__i, .mtd li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } .end__i { position: relative; aspect-ratio: 4 / 3; } .end__i::after { background: linear-gradient(0deg, var(--color-bg), rgba(11, 21, 32, 0) 50%); } .end__in { padding-block: 8px 72px; } }
+  @media (max-width: 1100px) { .rf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md { grid-template-columns: 1fr; } .md ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md .go { margin-top: 0; } }
+  @media (max-width: 900px) { .th, .mt, .sx { grid-template-columns: 1fr; } .th .lead { justify-self: start; } .mt__f { justify-self: start; } .sx__h { position: static; } .tr { grid-template-columns: 1fr; gap: 28px; } .tr a { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); align-items: center; gap: 20px; } }
+  @media (max-width: 760px) {
+    .hero { align-items: flex-end; min-height: min(calc(100svh - var(--head-h)), 780px); }
+    .hero__img :global(img) { object-position: 50% 50%; }
+    .hero__img::after { background: linear-gradient(0deg, rgba(7, 16, 26, 0.96) 0%, rgba(7, 16, 26, 0.88) 38%, rgba(7, 16, 26, 0.25) 66%, rgba(7, 16, 26, 0) 82%); }
+    .hero__in { padding-block: 40px 32px; } .hero__a .btn { flex: 1 1 100%; }
+    .tr a { grid-template-columns: 120px minmax(0, 1fr); align-items: start; } .tr__go { display: none; }
+    .mt__l div { grid-template-columns: 1fr; } .mt__a .btn { flex: 1 1 100%; } .rf { grid-template-columns: 1fr 1fr; } .rf a { grid-template-rows: 56px auto 1fr; padding-block: 18px 24px; } .rf__d { font-size: 0.875rem; overflow-wrap: anywhere; }
+    .md ol { grid-template-columns: 1fr; gap: 14px; } .md li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; } .md li > span:last-child { grid-column: 2; }
+    .br { gap: 32px 36px; }
+  }
+  @media (max-width: 340px) { .rf { grid-template-columns: 1fr; } }
 </style>

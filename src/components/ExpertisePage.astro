@@ -1,12 +1,14 @@
 ---
 /** Structure partagée : sommaire collant + sections par sous-service. Chaque page compose ses propres éléments autour. */
-import Figure from "./Figure.astro";
+import Square from "./Square.astro";
+import Lightbox from "./Lightbox.astro";
+import { photo } from "../data/photos";
 import type { Expertise } from "../data/site";
 interface Props { e: Expertise; split?: boolean }
 const { e, split = false } = Astro.props;
 const multi = e.groups.length > 1;
 ---
-<div class="wrap ex">
+<div class="paper"><div class="wrap ex">
   <nav class="ex__n" aria-label="Sommaire"><p class="mono">Sur cette page</p>{e.groups.map((g) => <>{multi && <a class="ex__g" href={`#${g.id}`}>{g.title}</a>}<ul>{g.subs.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul></>)}</nav>
   <div class="ex__c">
     {e.groups.map((g) => <section class:list={{ split }} id={multi ? g.id : undefined}>
@@ -14,18 +16,19 @@ const multi = e.groups.length > 1;
       {multi && <header class="ex__h"><h2>{g.title}</h2><p class="lead">{g.intro}</p></header>}
       {g.subs.map((s) => <article class:list={["svc", { "svc--p": s.photo }]} id={s.id}>
         <div><h3>{s.label}</h3><p>{s.text}</p><div class="gets"><p class="mono mono--brass">Ce que vous recevez</p><ul>{s.gets.map((x) => <li>{x}</li>)}</ul></div></div>
-        {s.photo && <Figure name={s.photo} sizes="(max-width: 760px) 92vw, 400px" />}
+        {s.photo && <figure class="svc__f"><Square name={s.photo} zoom sizes="(max-width: 760px) 92vw, 400px" /><figcaption>{photo(s.photo).caption}</figcaption></figure>}
       </article>)}
     </section>)}
     <slot />
   </div>
-</div>
+</div></div>
+<Lightbox />
 <style>
-  .ex { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); padding-block: var(--space-6); align-items: start; } .ex__n { position: sticky; top: calc(var(--head-h) + 28px); } .ex__n ul { margin: 8px 0 18px; border-left: 1px solid var(--line-2); } .ex__n a { display: block; padding: 7px 0 7px 16px; font-size: 0.9375rem; line-height: 1.35; text-decoration: none; color: var(--color-text-2); margin-left: -1px; border-left: 1px solid transparent; } .ex__n a:hover, .ex__n a.now { color: var(--color-text); border-color: var(--color-brass); } .ex__n .ex__g { font: 500 1.125rem/1.3 var(--font-head); color: var(--color-text); padding-left: 0; border: 0; margin: 0; }
+  .ex { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); padding-block: var(--space-6); align-items: start; } .ex__n { position: sticky; top: calc(var(--head-h) + 28px); } .ex__n ul { margin: 8px 0 18px; border-left: 1px solid var(--line-2); } .ex__n a { display: block; padding: 7px 0 7px 16px; font-size: 0.9375rem; line-height: 1.35; text-decoration: none; color: var(--color-text-2); margin-left: -1px; border-left: 1px solid transparent; } .ex__n a:hover, .ex__n a.now { color: var(--color-text); border-color: var(--color-brass); } .ex__n .ex__g { font: 700 1.125rem/1.3 var(--font-head); color: var(--color-text); padding-left: 0; border: 0; margin: 0; }
   .ex__c > section + section { margin-top: var(--space-6); } .ex__h { margin-bottom: 36px; } .ex__h .lead { color: var(--color-text-2); margin-top: 14px; max-width: 40ch; }
-  .svc { border-top: 1px solid var(--line-2); padding: 32px 0 52px; position: relative; } .svc::before { content: ""; position: absolute; top: -1px; left: 0; width: 48px; height: 1px; background: var(--color-brass); } .svc--p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(24px, 4vw, 60px); align-items: start; } .svc :global(.fig) { justify-self: end; } h3 { font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2.125rem); margin-bottom: 14px; }
+  .svc { border-top: 1px solid var(--line-2); padding: 32px 0 52px; position: relative; }  .svc--p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(24px, 4vw, 60px); align-items: start; } .svc__f { justify-self: end; width: 100%; max-width: 400px; } .svc__f figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--color-text-2); } h3 { font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2.125rem); margin-bottom: 14px; }
   .gets { margin-top: 22px; } .gets li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9688rem; } .gets ul { margin-top: 4px; } .svc:not(.svc--p) > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 0 clamp(24px, 4vw, 60px); } .svc:not(.svc--p) h3 { grid-column: 1 / -1; } .svc:not(.svc--p) .gets { margin-top: 0; }
-  .split { padding: clamp(28px, 3.6vw, 56px); background: var(--color-bg-2); } .split + .split { background: var(--color-mineral); }
+  .split { padding: clamp(28px, 3.6vw, 56px); background: var(--color-bg-2); border-radius: var(--radius); }
   @media (max-width: 1080px) { .ex { grid-template-columns: 1fr; } .ex__n { position: static; } .ex__n ul { columns: 2; } .ex__n a { min-height: 44px; } .ex__n .ex__g { padding-top: 10px; } } @media (max-width: 760px) { .svc--p, .svc:not(.svc--p) > div { display: block; } .svc--p > div { margin-bottom: 26px; } .gets, .svc:not(.svc--p) .gets { margin-top: 22px; } .split { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } } @media (max-width: 520px) { .ex__n ul { columns: 1; } }
 </style>
 <script>

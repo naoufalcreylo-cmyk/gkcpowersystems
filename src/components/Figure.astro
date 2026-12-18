@@ -1,10 +1,10 @@
 ---
-/** Photo réelle fournie par le client. Cadre « plaque » ; largeur affichée ≤ pixels utiles / 1,5 : jamais d'agrandissement. */
+/** Photo réelle fournie par le client, au format d'origine (photo principale d'un dossier). Largeur affichée ≤ pixels utiles / 1,5 : jamais d'agrandissement. Pour les petites photos, utiliser Square. */
 import { Picture } from "astro:assets";
 import { photo, type PhotoKey } from "../data/photos";
 import { PREVIEW_CASES } from "../config";
-interface Props { name: PhotoKey; ratio?: "3 / 2" | "4 / 5" | "16 / 9"; fig?: string; caption?: string | false; pos?: string; priority?: boolean; sizes?: string; zoom?: boolean; alt?: string; class?: string }
-const { name, ratio = "3 / 2", fig, caption, pos, priority = false, sizes: hint, zoom = false, alt, class: cls } = Astro.props;
+interface Props { name: PhotoKey; ratio?: "3 / 2" | "4 / 5" | "16 / 9"; caption?: string | false; pos?: string; priority?: boolean; sizes?: string; zoom?: boolean; alt?: string; class?: string }
+const { name, ratio = "3 / 2", caption, pos, priority = false, sizes: hint, zoom = false, alt, class: cls } = Astro.props;
 const p = photo(name);
 const show = p.src && (!p.sensitive || PREVIEW_CASES);
 const src = p.src as ImageMetadata;
@@ -23,17 +23,16 @@ const cap = caption === undefined ? p.caption : caption;
       <Picture src={src} alt={alt ?? p.alt} widths={[400, 640, 900].filter((w) => w < src.width).concat(src.width)} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} />
       {zoom && <button type="button" class="fig__z" data-zoom aria-label={`Agrandir : ${p.caption}`}><span aria-hidden="true">+</span></button>}
     </div>
-    {cap && <figcaption class="mono">{fig && <span>{fig}</span>}{cap}</figcaption>}
+    {cap && <figcaption>{cap}</figcaption>}
   </figure>
 )}
 <style>
-  .fig { width: 100%; max-width: var(--max); border: 1px solid var(--line-2); background: var(--color-bg-2); }
-  .fig__f { position: relative; aspect-ratio: var(--r); overflow: hidden; }
+  .fig { width: 100%; max-width: var(--max); }
+  .fig__f { position: relative; aspect-ratio: var(--r); overflow: hidden; border-radius: var(--radius); background: var(--color-bg-2); }
   .fig__f :global(picture), .fig__f :global(img) { display: block; width: 100%; height: 100%; }
   .fig__f :global(img) { object-fit: cover; object-position: var(--pos); transform: scale(1.015); }
-  figcaption { padding: 11px 14px; border-top: 1px solid var(--line-2); text-transform: none; letter-spacing: 0.01em; font-size: 0.8125rem; }
-  figcaption span { color: var(--color-brass); margin-right: 12px; letter-spacing: 0.06em; }
+  figcaption { margin-top: 12px; font-size: 0.875rem; line-height: 1.45; color: var(--color-text-2); }
   .fig__z { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: zoom-in; }
-  .fig__z span { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; display: grid; place-items: center; background: var(--color-bg); font: 400 1.25rem/1 var(--font-mono); color: var(--color-brass); }
+  .fig__z span { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: rgba(11, 21, 32, 0.78); color: #fff; font-size: 1.375rem; line-height: 1; }
   .fig__z:focus-visible { outline-offset: -4px; }
 </style>

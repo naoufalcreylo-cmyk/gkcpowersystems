@@ -1,11 +1,5 @@
 ---
-import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-500.css";
-import "@fontsource/ibm-plex-sans-condensed/latin-500.css";
-import "@fontsource/ibm-plex-sans-condensed/latin-200.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import fBody from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
-import fHead from "@fontsource/ibm-plex-sans-condensed/files/ibm-plex-sans-condensed-latin-500-normal.woff2?url";
+import fManrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import { getImage } from "astro:assets";
@@ -32,8 +26,8 @@ const org = { "@context": "https://schema.org", "@type": "LocalBusiness", name: 
     <meta name="theme-color" content="#0b1520" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="preload" href={fHead} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fBody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fManrope} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:200 800;src:url(${fManrope}) format("woff2-variations"),url(${fManrope}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`} />
     <meta property="og:type" content="website" /><meta property="og:locale" content="fr_MA" />
     <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(card.src, Astro.site)} />

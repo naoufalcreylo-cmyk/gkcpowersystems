@@ -3,9 +3,9 @@ import Site from "../../layouts/Site.astro"; import PageHero from "../../compone
 const e = expertises[0];
 ---
 <Site title="Courant fort : postes, TGBT, protections, secours" description="Postes HTA/BT, tableaux généraux, sélectivité, groupes électrogènes, onduleurs, éclairage et diagnostic électrique : études, installation et maintenance." og="armoires-orange">
-  <PageHero img="armoires-orange" crumbs={[["Expertises", "/expertises/"], [e.name]]} index={`${e.n} / ${e.name}`} title={e.h1} intro={e.intro} />
+  <PageHero img="armoires-orange" crumbs={[["Expertises", "/expertises/"], [e.name]]} title={e.h1} intro={e.intro} />
   <section class="wrap path" aria-label="Parcours de l’énergie"><EnergyPath /></section>
   <ExpertisePage e={e}><p class="next">Un exemple complet, du relevé au plan d’action : <a class="go" href="/realisations/diagnostic-electrique/" data-track="case_open" data-track-label="diagnostic-electrique">lire le diagnostic de Tanger</a></p></ExpertisePage>
-  <CtaBand title="Un tableau à reprendre, une puissance à vérifier ?" text="Indiquez le type de bâtiment et ce que vous constatez. Une photo du tableau aide déjà beaucoup." href="/contact/?besoin=courant-fort" />
+  <CtaBand title="Un tableau à reprendre, une puissance à vérifier ?" text="Indiquez le type de bâtiment et ce que vous constatez. Une photo du tableau aide déjà beaucoup." href="/contact/?besoin=courant-fort#devis" />
 </Site>
 <style>.path { padding-top: var(--space-5); } .next { border-top: 1px solid var(--line-2); padding-top: 24px; }</style>

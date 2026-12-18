@@ -9,7 +9,8 @@ const a = illus(name);
 const scale = (sz: string, k: number) => sz.replace(/(\d+(?:\.\d+)?)(vw|px)/g, (_m, n, u) => `${Math.ceil(+n * k)}${u}`);
 const kD = Math.max(1, frame ? a.d.width / a.d.height / frame : 1) * zoom, kM = Math.max(1, frameM ? a.m.width / a.m.height / frameM : 1) * zoom;
 const sizesD = scale(hint, kD), sizesM = scale(hint, kM);
-const set = async (src: ImageMetadata, format: "avif" | "webp") => { const W = [640, 960, 1280, 1920, 2560].filter((w) => w < src.width).concat(Math.min(src.width, 2880)); return (await getImage({ src, format, widths: W, quality: format === "avif" ? 52 : 72 })).srcSet.attribute; };
+// Bannière prioritaire (LCP) : compression un peu plus forte, invisible sous le dégradé et à la taille d'affichage.
+const set = async (src: ImageMetadata, format: "avif" | "webp") => { const W = [640, 960, 1280, 1920, 2560].filter((w) => w < src.width).concat(Math.min(src.width, 2880)); return (await getImage({ src, format, widths: W, quality: format === "avif" ? (priority ? 44 : 52) : (priority ? 66 : 72) })).srcSet.attribute; };
 const fb = await getImage({ src: a.d, format: "jpg", width: 1280, quality: 78 });
 ---
 <picture class:list={["illus", cls]}>

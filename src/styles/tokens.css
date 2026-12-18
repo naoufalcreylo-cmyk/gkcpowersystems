@@ -1,19 +1,30 @@
-/* Salle technique : seul fichier où des couleurs sont déclarées. */
+/* Seul fichier où des couleurs sont déclarées. Bleu nuit du logo, or des commandes, papier pour les sections métier.
+   Manrope Variable est déclarée dans layouts/Site.astro (fichier local haché + preload ; licence : public/fonts/Manrope-OFL.txt). */
+/* Repli métrique : limite le décalage de mise en page pendant le chargement de Manrope. */
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 103%; ascent-override: 103%; descent-override: 29%; line-gap-override: 0%; }
 :root {
-  --color-bg: #0b1520; --color-bg-2: #111f2e; --color-raised: #172a3d; --color-mineral: #1e2933; --color-deep: #07101a;
-  --color-plate: #eef1f3; --color-concrete: #dadfe3;
-  --color-text: #e8eef3; --color-text-2: #9ba9b6; --color-ink: #0b1520; --color-ink-2: #3a4a59;
-  --color-brass: #d4a24c; --color-brass-hi: #e2b768; --color-blue: #8db4e2; /* teinte du bleu du logo, éclaircie pour le contraste */
-  --color-error: #ff9d8f;
-  --line: rgba(232, 238, 243, 0.1); --line-2: rgba(232, 238, 243, 0.18); --line-field: rgba(232, 238, 243, 0.42);
-  --veil-l: linear-gradient(78deg, rgba(11, 21, 32, 0.98) 0%, rgba(11, 21, 32, 0.88) 34%, rgba(11, 21, 32, 0.1) 62%, rgba(11, 21, 32, 0) 100%);
-  --veil-b: linear-gradient(0deg, rgba(11, 21, 32, 0.85) 0%, rgba(11, 21, 32, 0) 46%);
-  --font-head: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
-  --font-body: "IBM Plex Sans", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --color-bg: #0b1520; --color-bg-2: #101d2b; --color-raised: #172a3d; --color-mineral: #13212f; --color-deep: #07101a;
+  --color-paper: #f3f0ea; --color-paper-2: #e9e5dc; --color-plate: #eef1f3; --color-concrete: #dadfe3;
+  --color-text: #eef2f5; --color-text-2: #9ba9b6; --color-ink: #0b1520; --color-ink-2: #3a4a59;
+  --color-brass: #d4a24c; --color-brass-hi: #e3b86a; --color-brass-lo: #bf8d38; --color-accent: #d4a24c; --color-blue: #9cc0ea;
+  --color-error: #ff9d8f; --focus: #d4a24c;
+  --line: rgba(238, 242, 245, 0.1); --line-2: rgba(238, 242, 245, 0.18); --line-field: rgba(238, 242, 245, 0.42);
+  --veil-l: linear-gradient(90deg, rgba(11, 21, 32, 0.94) 0%, rgba(11, 21, 32, 0.78) 34%, rgba(11, 21, 32, 0.18) 62%, rgba(11, 21, 32, 0) 100%);
+  --font-head: "Manrope", "Manrope Fallback", Arial, sans-serif;
+  --font-body: "Manrope", "Manrope Fallback", Arial, sans-serif;
+  --font-mono: var(--font-body);
   --ratio-wide: 21 / 9; --ratio-page: 16 / 9; --ratio-card: 3 / 2; --ratio-tall: 4 / 5; --ratio-mob: 4 / 3;
-  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: clamp(72px, 8.5vw, 128px);
-  --gutter: clamp(20px, 4vw, 56px); --gap: clamp(20px, 2.4vw, 36px); --maxw: 1400px;
-  --head-h: 80px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: clamp(72px, 8vw, 128px);
+  --gutter: clamp(18px, 1rem + 2.4vw, 56px); --gap: clamp(20px, 2.4vw, 36px); --maxw: 1400px;
+  --radius: 16px; --radius-btn: 10px;
+  --head-h: 76px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
-@media (max-width: 1179px) { :root { --head-h: 64px; } }
+@media (max-width: 1279px) { :root { --head-h: 64px; } }
+@media (max-width: 760px) { :root { --radius: 12px; } }
+/* Section claire : mêmes composants, couleurs inversées. */
+.paper {
+  --color-bg: #f3f0ea; --color-bg-2: #e9e5dc; --color-raised: #ffffff; --color-mineral: #e9e5dc;
+  --color-text: #0b1520; --color-text-2: #4a5866; --color-blue: #1d4f8a; --color-accent: #8a5c10; --focus: #0b1520;
+  --line: rgba(11, 21, 32, 0.12); --line-2: rgba(11, 21, 32, 0.2); --line-field: rgba(11, 21, 32, 0.45);
+  background: var(--color-bg); color: var(--color-text); color-scheme: light;
+}

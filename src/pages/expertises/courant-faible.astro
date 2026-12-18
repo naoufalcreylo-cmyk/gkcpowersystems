@@ -3,9 +3,9 @@ import Site from "../../layouts/Site.astro"; import PageHero from "../../compone
 const e = expertises[1];
 ---
 <Site title="Courant faible : accès, vidéo, incendie, réseaux" description="Contrôle d’accès, interphonie, intrusion, vidéosurveillance, détection incendie, câblage, fibre, Wi-Fi et domotique : des systèmes conçus ensemble." og="camera-mur">
-  <PageHero img="camera-mur" crumbs={[["Expertises", "/expertises/"], [e.name]]} index={`${e.n} / ${e.name}`} title={e.h1} intro={e.intro} />
+  <PageHero img="camera-mur" crumbs={[["Expertises", "/expertises/"], [e.name]]} title={e.h1} intro={e.intro} />
   <ol class="wrap q3">{e.groups.map((g, i) => <li><a href={`#${g.id}`}><span class="mono mono--brass">Question {i + 1}</span><b>{g.title}</b></a></li>)}</ol>
   <ExpertisePage e={e} />
-  <CtaBand title="Combien de portes, de caméras, de prises ?" text="Un plan, même annoté à la main, permet de commencer l’étude." href="/contact/?besoin=courant-faible" />
+  <CtaBand title="Combien de portes, de caméras, de prises ?" text="Un plan, même annoté à la main, permet de commencer l’étude." href="/contact/?besoin=courant-faible#devis" />
 </Site>
-<style>.q3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-top: var(--space-5); } .q3 a { display: block; text-decoration: none; border-top: 1px solid var(--color-brass); padding-top: 16px; } .q3 b { display: block; font: 500 clamp(1.375rem, 1rem + 1.2vw, 2rem)/1.12 var(--font-head); margin-top: 10px; max-width: 14em; } .q3 a:hover b { color: var(--color-blue); } @media (max-width: 760px) { .q3 { grid-template-columns: 1fr; } }</style>
+<style>.q3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-top: var(--space-5); } .q3 a { display: block; text-decoration: none; border-top: 1px solid var(--color-brass); padding-top: 16px; } .q3 b { display: block; font: 700 clamp(1.375rem, 1rem + 1.2vw, 2rem)/1.12 var(--font-head); margin-top: 10px; max-width: 14em; } .q3 a:hover b { color: var(--color-blue); } @media (max-width: 760px) { .q3 { grid-template-columns: 1fr; } }</style>
