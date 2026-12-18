@@ -20,8 +20,8 @@ const featured: [string, PhotoKey][] = [["barry-callebaut", "bc-hall"], ["frdisi
 const works = featured.map(([slug, img]) => ({ c: cases.find((x) => x.slug === slug)!, img }));
 const care = [["Visites préventives", "Contrôles, serrage, essais des détecteurs, sirènes et secours, selon un calendrier convenu."], ["Interventions correctives", "Recherche de la cause, réparation et essais."], ["Comptes rendus écrits", "Ce qui a été vu, fait et recommandé, à chaque passage."]];
 const dg = company.people[0];
-// Chiffres tirés des références clients (ancien site de l'entreprise) : rien d'arrondi ni d'extrapolé.
-const figures = [["2010", "Année de nos premières installations de sécurité électronique"], ["122", "agences Western Union équipées : vidéosurveillance et alarme"], ["10", "centres emplisseurs Afriquia Gaz sous vidéosurveillance"], [String(references.length), "références clients, de l’usine à l’université"]];
+// Chiffres tirés des références clients (ancien site de l'entreprise) ; « plus de 50 clients » : donnée fournie par l'entreprise (18 déc. 2026).
+const figures = [["2010", "Année de nos premières installations de sécurité électronique"], ["122", "agences Western Union équipées : vidéosurveillance et alarme"], ["10", "centres emplisseurs Afriquia Gaz sous vidéosurveillance"], ["50+", "clients, de l’usine à l’université"]];
 const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger", "Marrakech", "Essaouira", "Fqih Ben Salah"];
 ---
 <Site title="GKC Power Systems | Électricité, sûreté et fluides du bâtiment" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité et des réseaux de fluides du bâtiment.">
@@ -72,7 +72,7 @@ const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger"
 
   <section class="paper sec refs" aria-labelledby="r-t" id="references">
     <div class="wrap">
-      <div class="wh"><h2 id="r-t">Ils nous ont fait confiance</h2><p class="sub">{references.length} clients : énergie, industrie, réseaux d’agences, enseignement, assurance et résidentiel. Et de nombreux particuliers.</p></div>
+      <div class="wh"><h2 id="r-t">Ils nous ont fait confiance</h2><p class="sub">Plus de 50 clients : énergie, industrie, réseaux d’agences, enseignement, assurance et résidentiel. Et de nombreux particuliers.</p></div>
       <ul class="rf">{references.map((r, i) => { const inner = <><span class="rf__l"><RefLogo c={r.c} name={r.name} named /></span>{r.c && <span class="rf__n">{r.name}</span>}</>; return <li data-fade style={`--d:${(i % 6) * 0.05}s`}>{r.href ? <a href={r.href}>{inner}</a> : <div>{inner}</div>}</li>; })}</ul>
       <p class="rf__more"><a class="go" href="/entreprise/#references">Ce que nous avons fait pour chacun</a></p>
     </div>
