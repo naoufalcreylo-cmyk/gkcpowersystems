@@ -1,0 +1,22 @@
+---
+/** Marques installées : défilement continu (pause au survol), rangée fixe si l'utilisateur réduit les animations. */
+import LogoMark from "./LogoMark.astro";
+import { brands } from "../data/site";
+---
+<section class="brands" aria-labelledby="b-t">
+  <h2 id="b-t" class="vh">Marques installées</h2>
+  <div class="mq">
+    {[0, 1].map((k) => <ul class="mq__t" aria-hidden={k ? "true" : undefined}>{brands.map((b) => <li><LogoMark logo={b.logo} name={b.name} area={3800} /></li>)}</ul>)}
+  </div>
+</section>
+<style>
+  .brands { background: var(--color-deep); padding-block: clamp(44px, 5vw, 68px); overflow: hidden; }
+  .mq { display: flex; width: max-content; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .mq__t { display: flex; align-items: center; gap: clamp(56px, 6vw, 104px); padding-right: clamp(56px, 6vw, 104px); animation: mq 36s linear infinite; }
+  .mq:hover .mq__t, .mq:focus-within .mq__t { animation-play-state: paused; }
+  .mq li { display: flex; align-items: center; min-height: 48px; } .mq :global(.lm) { opacity: 0.9; transition: opacity 0.2s; } .mq li:hover :global(.lm) { opacity: 1; } .mq :global(.lm--t) { height: 32px; font-size: 1.5rem; }
+  @keyframes mq { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mq { width: auto; -webkit-mask-image: none; mask-image: none; justify-content: center; padding-inline: var(--gutter); } .mq__t { animation: none; flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0; } .mq__t[aria-hidden] { display: none; }
+  }
+</style>

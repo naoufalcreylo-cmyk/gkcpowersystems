@@ -2,15 +2,17 @@
 import Site from "../layouts/Site.astro";
 import Illus from "../components/Illus.astro";
 import Square from "../components/Square.astro";
-import LogoMark from "../components/LogoMark.astro";
+import Brands from "../components/Brands.astro";
 import type { PhotoKey } from "../data/photos";
-import { expertises, allSubs, needs, cases, references, brands, method } from "../data/site";
+import type { SquareKey } from "../data/extra";
+import { expertises, allSubs, needs, cases, references, method, sectors } from "../data/site";
+import RefLogo from "../components/RefLogo.astro";
 import { company } from "../config";
 // Trois métiers : intitulés compréhensibles, vraie photo de chantier.
-const trades: Record<string, { t: string; img: PhotoKey }> = {
+const trades: Record<string, { t: string; img: SquareKey }> = {
   "courant-fort": { t: "Alimentation électrique", img: "poste-cellules" },
-  "courant-faible": { t: "Sûreté et réseaux", img: "fr-baie" },
-  fluides: { t: "Eau et ventilation", img: "hf-bride" },
+  "courant-faible": { t: "Sûreté et réseaux", img: "i-brassage" },
+  fluides: { t: "Eau et ventilation", img: "i-collecteur" },
 };
 const subCount = expertises.reduce((n, e) => n + allSubs(e).length, 0);
 // Six dossiers pour la galerie signature, avec leur meilleure photo carrée (côté ≥ 520 px).
@@ -18,6 +20,9 @@ const featured: [string, PhotoKey][] = [["barry-callebaut", "bc-hall"], ["frdisi
 const works = featured.map(([slug, img]) => ({ c: cases.find((x) => x.slug === slug)!, img }));
 const care = [["Visites préventives", "Contrôles, serrage, essais des détecteurs, sirènes et secours, selon un calendrier convenu."], ["Interventions correctives", "Recherche de la cause, réparation et essais."], ["Comptes rendus écrits", "Ce qui a été vu, fait et recommandé, à chaque passage."]];
 const dg = company.people[0];
+// Chiffres tirés des références clients (ancien site de l'entreprise) : rien d'arrondi ni d'extrapolé.
+const figures = [["2010", "Année de nos premières installations de sécurité électronique"], ["122", "agences Western Union équipées : vidéosurveillance et alarme"], ["10", "centres emplisseurs Afriquia Gaz sous vidéosurveillance"], [String(references.length), "références clients, de l’usine à l’université"]];
+const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger", "Marrakech", "Essaouira", "Fqih Ben Salah"];
 ---
 <Site title="GKC Power Systems | Électricité, sûreté et fluides du bâtiment" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité et des réseaux de fluides du bâtiment.">
   <section class="hero" aria-labelledby="h-t">
@@ -57,10 +62,26 @@ const dg = company.people[0];
     </div>
   </section>
 
-  <section class="sec refs" aria-labelledby="r-t" id="references">
+  <section class="sec scale" aria-labelledby="n-t">
     <div class="wrap">
-      <div class="wh"><h2 id="r-t">Ils nous ont fait confiance</h2><p class="sub">{references.length} clients : industrie, enseignement, assurance et résidentiel.</p></div>
-      <ul class="rf">{references.map((r, i) => <li data-fade style={`--d:${(i % 4) * 0.06}s`}><a href={r.href}><span class="rf__l"><LogoMark logo={r.logo} name={r.name} area={5200} /></span>{r.logo && <span class="rf__n">{r.name}</span>}<span class="rf__d">{r.detail}</span></a></li>)}</ul>
+      <div class="wh"><h2 id="n-t">Des réseaux entiers équipés, depuis 2010</h2><p class="sub">Une agence ou dix centres : le même standard de pose, site après site, partout au Maroc.</p></div>
+      <ul class="kp">{figures.map(([n, t], i) => <li data-reveal style={`--d:${i * 0.08}s`}><b>{n}</b><span>{t}</span></li>)}</ul>
+      <p class="kp__c"><span>Interventions à</span> {cities.join(" · ")}<a class="go" href="/zone/">Zone d’intervention</a></p>
+    </div>
+  </section>
+
+  <section class="paper sec refs" aria-labelledby="r-t" id="references">
+    <div class="wrap">
+      <div class="wh"><h2 id="r-t">Ils nous ont fait confiance</h2><p class="sub">{references.length} clients : énergie, industrie, réseaux d’agences, enseignement, assurance et résidentiel. Et de nombreux particuliers.</p></div>
+      <ul class="rf">{references.map((r, i) => { const inner = <><span class="rf__l"><RefLogo c={r.c} name={r.name} named /></span>{r.c && <span class="rf__n">{r.name}</span>}</>; return <li data-fade style={`--d:${(i % 6) * 0.05}s`}>{r.href ? <a href={r.href}>{inner}</a> : <div>{inner}</div>}</li>; })}</ul>
+      <p class="rf__more"><a class="go" href="/entreprise/#references">Ce que nous avons fait pour chacun</a></p>
+    </div>
+  </section>
+
+  <section class="sec sect" aria-labelledby="t-t">
+    <div class="wrap">
+      <div class="wh"><h2 id="t-t">Sept secteurs, des contraintes différentes</h2><a class="go" href="/secteurs/">Tous les secteurs</a></div>
+      <ul class="sl">{sectors.map((x) => <li><a href={`/secteurs/#${x.id}`}><b>{x.h}</b><span class="sl__l">{x.line}</span><span class="sl__r">{x.refs.join(", ")}</span><i aria-hidden="true">→</i></a></li>)}</ul>
     </div>
   </section>
 
@@ -76,11 +97,7 @@ const dg = company.people[0];
     </div>
   </section>
 
-  <section class="brands" aria-labelledby="b-t">
-    <div class="wrap"><h2 id="b-t" class="vh">Marques installées</h2>
-      <ul class="br">{brands.map((b) => <li><LogoMark logo={b.logo} name={b.name} area={3800} /></li>)}</ul>
-    </div>
-  </section>
+  <Brands />
 
   <section class="sec start" aria-labelledby="s-t">
     <div class="wrap sx">
@@ -180,11 +197,28 @@ const dg = company.people[0];
     .wk__img { position: relative; width: 96px; } .wk__img::before { display: none; } .wk__img :global(.sq), .is-base .wk__img :global(.sq), .is-in .wk__img :global(.sq) { clip-path: none; transition: none; }
   }
 
-  /* ── Références ── */
-  .refs { background: var(--color-bg-2); }
-  .rf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap); }
-  .rf a { display: grid; grid-template-rows: 84px auto 1fr; gap: 4px; height: 100%; padding: 22px 0 30px; border-top: 1px solid var(--line-2); text-decoration: none; }
-  .rf__l { display: flex; align-items: center; } .rf__n { font-weight: 700; font-size: 1.125rem; margin-top: 10px; } .rf__d { color: var(--color-text-2); font-size: 0.9375rem; } .rf a:hover .rf__n, .rf a:hover :global(.lm--t) { color: var(--color-blue); }
+  /* ── Chiffres et présence ── */
+  .scale { background: var(--color-bg-2); }
+  .kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); border-top: 1px solid var(--line-2); }
+  .kp li { display: grid; align-content: start; gap: 10px; padding-top: 26px; }
+  .kp b { font: 800 clamp(3.5rem, 2rem + 4.4vw, 6.5rem)/0.9 var(--font-head); letter-spacing: -0.05em; color: var(--color-brass); }
+  .kp span { color: var(--color-text-2); max-width: 26ch; }
+  .kp__c { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: clamp(36px, 4vw, 56px); padding-top: 22px; border-top: 1px solid var(--line); font-weight: 600; max-width: none; } .kp__c > span { color: var(--color-text-2); font-weight: 400; } .kp__c .go { margin-left: auto; }
+
+  /* ── Références (papier, logos couleur) ── */
+  .rf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+  .rf li { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .rf a, .rf li > div { display: grid; grid-template-rows: 96px auto; align-content: start; gap: 10px; height: 100%; padding: 22px 18px 20px; text-decoration: none; transition: background-color 0.2s var(--ease); }
+  .rf a:hover { background: var(--color-bg-2); } .rf a:hover .rf__n { color: var(--color-blue); text-decoration: underline; text-underline-offset: 4px; }
+  .rf__l { display: flex; align-items: center; justify-content: center; } .rf__n { font-weight: 650; font-size: 0.9375rem; text-align: center; color: var(--color-text-2); }
+  .rf__more { margin-top: 28px; }
+
+  /* ── Secteurs ── */
+  .sl { border-top: 1px solid var(--line-2); }
+  .sl a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr) 28px; gap: 6px var(--gap); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; transition: padding 0.25s var(--ease-out), background-color 0.25s; }
+  .sl b { font: 700 clamp(1.1875rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--font-head); letter-spacing: -0.02em; } .sl__l { color: var(--color-text-2); } .sl__r { font-weight: 600; font-size: 0.9375rem; color: var(--color-brass); }
+  .sl i { font-style: normal; font-size: 1.375rem; color: var(--color-brass); justify-self: end; transition: transform 0.2s var(--ease-out); }
+  .sl a:hover { padding-left: 14px; } .sl a:hover b { color: var(--color-blue); } .sl a:hover i { transform: translateX(5px); }
 
   /* ── Maintenance (papier) ── */
   .mt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
@@ -193,10 +227,6 @@ const dg = company.people[0];
   .mt__a { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
   .mt__f { width: 100%; max-width: 520px; justify-self: end; } .mt__f figcaption { margin-top: 12px; font-size: 0.875rem; color: var(--color-text-2); }
 
-  /* ── Marques : une rangée, sans légende ── */
-  .brands { background: var(--color-deep); padding-block: clamp(48px, 5vw, 72px); }
-  .br { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px clamp(28px, 3.2vw, 56px); }
-  .br li { display: flex; align-items: center; justify-content: center; min-height: 48px; } .br :global(.lm) { opacity: 0.88; } .br :global(.lm--t) { height: 32px; font-size: 1.5rem; }
 
   /* ── Prise de contact ── */
   .sx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 7vw, 120px); align-items: start; }
@@ -207,7 +237,7 @@ const dg = company.people[0];
   .md { margin-top: clamp(64px, 7vw, 104px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 40px; align-items: start; padding-top: 28px; border-top: 1px solid var(--line); }
   .md h3 { font-size: 1.125rem; padding-top: 2px; } .md ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } .md li { display: grid; gap: 4px; align-content: start; } .md__n { font-weight: 800; color: var(--color-brass); } .md b { font-weight: 700; } .md li > span:last-child { color: var(--color-text-2); font-size: 0.9375rem; } .md .go { margin-top: -10px; }
 
-  @media (max-width: 1100px) { .rf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md { grid-template-columns: 1fr; } .md ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md .go { margin-top: 0; } }
+  @media (max-width: 1100px) { .rf { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sl a { grid-template-columns: minmax(0, 1fr) 28px; } .sl__l, .sl__r { grid-column: 1; } .sl i { grid-row: 1 / span 3; grid-column: 2; } .md { grid-template-columns: 1fr; } .md ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md .go { margin-top: 0; } }
   @media (max-width: 900px) { .th, .mt, .sx { grid-template-columns: 1fr; } .th .lead { justify-self: start; } .mt__f { justify-self: start; } .sx__h { position: static; } .tr { grid-template-columns: 1fr; gap: 28px; } .tr a { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); align-items: center; gap: 20px; } }
   @media (max-width: 760px) {
     .hero { align-items: flex-end; min-height: min(calc(100svh - var(--head-h)), 780px); }
@@ -215,9 +245,8 @@ const dg = company.people[0];
     .hero__img::after { background: linear-gradient(0deg, rgba(7, 16, 26, 0.96) 0%, rgba(7, 16, 26, 0.88) 38%, rgba(7, 16, 26, 0.25) 66%, rgba(7, 16, 26, 0) 82%); }
     .hero__in { padding-block: 40px 32px; } .hero__a .btn { flex: 1 1 100%; }
     .tr a { grid-template-columns: 120px minmax(0, 1fr); align-items: start; } .tr__go { display: none; }
-    .mt__l div { grid-template-columns: 1fr; } .mt__a .btn { flex: 1 1 100%; } .rf { grid-template-columns: 1fr 1fr; } .rf a { grid-template-rows: 56px auto 1fr; padding-block: 18px 24px; } .rf__d { font-size: 0.875rem; overflow-wrap: anywhere; }
+    .mt__l div { grid-template-columns: 1fr; } .mt__a .btn { flex: 1 1 100%; } .rf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf a, .rf li > div { grid-template-rows: 72px auto; padding: 16px 12px; } .kp { grid-template-columns: 1fr 1fr; } .kp__c .go { margin-left: 0; }
     .md ol { grid-template-columns: 1fr; gap: 14px; } .md li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; } .md li > span:last-child { grid-column: 2; }
-    .br { gap: 32px 36px; }
   }
-  @media (max-width: 340px) { .rf { grid-template-columns: 1fr; } }
+  @media (max-width: 340px) { .kp { grid-template-columns: 1fr; } }
 </style>

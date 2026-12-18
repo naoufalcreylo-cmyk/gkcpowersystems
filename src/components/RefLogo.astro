@@ -1,0 +1,17 @@
+---
+/** Logo client en couleur, pour les fonds clairs ; sans fichier, le nom en Manrope. area : surface visuelle cible (px²). */
+import { getImage } from "astro:assets";
+interface Props { c?: string; name: string; area?: number; named?: boolean }
+const { c, name, area = 4200, named = false } = Astro.props;
+// named : le nom est écrit à côté du logo ; l’image devient décorative (pas de double lecture).
+const files = import.meta.glob<{ default: ImageMetadata }>(["../assets/logos-c/*.png", "../assets/logos/*.{svg,png}"], { eager: true });
+const f = c ? (files[`../assets/logos-c/${c}`] ?? files[`../assets/logos/${c}`])?.default : undefined;
+const ratio = f ? f.width / f.height : 4;
+const h = Math.round(Math.min(64, Math.sqrt(area / ratio))), w = Math.round(h * ratio);
+const img = f ? (f.format === "svg" ? { src: f.src } : await getImage({ src: f, height: Math.min(f.height, h * 3), format: "webp" })) : null;
+---
+{img ? <img class="rl" src={img.src} alt={named ? "" : name} width={w} height={h} loading="lazy" decoding="async" /> : <span class="rl rl--t">{name}</span>}
+<style>
+  .rl { display: block; max-width: 100%; height: auto; object-fit: contain; }
+  .rl--t { font: 800 1.125rem/1.15 var(--font-head); letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-text); }
+</style>

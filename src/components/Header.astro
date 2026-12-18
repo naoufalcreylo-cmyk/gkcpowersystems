@@ -4,7 +4,6 @@ import logo from "../assets/brand/gkc-logo-neg.png";
 import logoFull from "../assets/brand/gkc-logo-complet-neg.png";
 import { company } from "../config";
 import { expertises, allSubs, method, services, cases, sectors } from "../data/site";
-import { references } from "../data/private";
 import Illus from "./Illus.astro";
 import CaseThumb from "./CaseThumb.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -13,7 +12,7 @@ const at = (p: string) => path.startsWith(p);
 const societe = [
   { href: "/entreprise/", l: "Qui sommes-nous", d: "Trois métiers sous une même responsabilité" },
   { href: "/entreprise/#atouts", l: "Nos atouts", d: "Interlocuteur unique, protection, continuité, proximité" },
-  ...(references.length ? [{ href: "/entreprise/#references", l: "Références", d: "Ils nous ont fait confiance" }] : []),
+  { href: "/entreprise/#references", l: "Références", d: "Afriquia Gaz, Western Union, Barry Callebaut et quatorze autres clients" },
   { href: "/zone/", l: "Zone d’intervention", d: "Siège à Casablanca et chantiers documentés" },
 ];
 const menus = [

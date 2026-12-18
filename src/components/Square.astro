@@ -1,24 +1,28 @@
 ---
 /**
- * Photo éditoriale carrée 1:1 (coins 16 px, 12 px sur mobile). Le carré est généré par tools/squares.mjs
- * à partir de la photo du client, avec un point focal propre à chaque image : jamais d'agrandissement.
+ * Photo éditoriale carrée 1:1 (coins 16 px, 12 px sur mobile). Les carrés sont générés par tools/squares.mjs,
+ * avec un point focal propre à chaque image : jamais d'agrandissement.
+ * crisp : affichage plafonné aux 2/3 de la résolution réelle (photos de chantier en basse définition : nettes, jamais pixelisées).
  * Ne pas utiliser pour les bannières, logos, schémas ni vues agrandies.
  */
 import { Picture, getImage } from "astro:assets";
-import { photo, type PhotoKey } from "../data/photos";
-interface Props { name: PhotoKey; sizes: string; alt?: string; priority?: boolean; class?: string; zoom?: boolean }
-const { name, sizes, alt, priority = false, class: cls, zoom = false } = Astro.props;
+import { photo } from "../data/photos";
+import { isExtra, sqMeta, type SquareKey } from "../data/extra";
+interface Props { name: SquareKey; sizes: string; alt?: string; priority?: boolean; class?: string; zoom?: boolean; crisp?: boolean }
+const { name, sizes, alt, priority = false, class: cls, zoom = false, crisp = false } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/sq/*.jpg", { eager: true });
-const p = photo(name);
+const m = sqMeta(name);
+const orig = isExtra(name) ? undefined : photo(name).src;
 const src = files[`../assets/sq/${name}.jpg`]?.default;
 if (!src) throw new Error(`Carré manquant : ${name} (lancer tools/squares.mjs)`);
 // Vue agrandie : la photo entière, pas le carré.
-const full = zoom && p.src ? await getImage({ src: p.src, format: "webp", width: p.src.width, quality: 82 }) : null;
+const full = zoom && orig ? await getImage({ src: orig, format: "webp", width: orig.width, quality: 82 }) : null;
 const widths = [160, 240, 360, 480, 640].filter((w) => w < src.width - 40).concat(src.width);
+const max = Math.round(crisp ? src.width / 1.5 : src.width);
 ---
-<span class:list={["sq", cls]} style={`--side:${src.width}px`}>
-  <Picture src={src} alt={alt ?? p.alt} widths={widths} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} />
-  {zoom && <button type="button" class="sq__z" data-zoom data-src={full?.src} data-w={p.src?.width} aria-label={`Agrandir : ${p.caption}`}><span aria-hidden="true">+</span></button>}
+<span class:list={["sq", cls]} style={`--side:${max}px`}>
+  <Picture src={src} alt={alt ?? m.alt} widths={widths} sizes={sizes} formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} />
+  {zoom && <button type="button" class="sq__z" data-zoom data-src={full?.src} data-w={orig?.width} aria-label={`Agrandir : ${m.caption}`}><span aria-hidden="true">+</span></button>}
 </span>
 <style>
   .sq__z { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: zoom-in; border-radius: inherit; }

@@ -12,4 +12,11 @@ for (const f of fs.readdirSync(src)) {
   const left = Math.round((m.width - side) * px), top = Math.round((m.height - side) * py);
   await sharp(src + f).extract({ left, top, width: side, height: side }).jpeg({ quality: 92, mozjpeg: true }).toFile(out + f);
 }
+// Images nettes de remplacement (pages Expertises, accueil) : domaine public (src/assets/extra) et illustrations sous licence (crédits en page Contact).
+const extra = [...fs.readdirSync("../src/assets/extra").map((f) => ["../src/assets/extra/" + f, f]), ...["armoire-cablage", "station-pompage", "tuyauteries", "brassage", "collecteur"].map((k) => [`../src/assets/illus/${k}-d.jpg`, `i-${k}.jpg`])];
+for (const [file, name] of extra) {
+  const k = name.replace(".jpg", ""), m = await sharp(file).metadata(), side = Math.min(m.width, m.height);
+  const [px, py] = (focal[k] ?? "50% 50%").split(" ").map((v) => parseFloat(v) / 100);
+  await sharp(file).extract({ left: Math.round((m.width - side) * px), top: Math.round((m.height - side) * py), width: side, height: side }).resize({ width: Math.min(side, 960) }).jpeg({ quality: 88, mozjpeg: true }).toFile(out + name);
+}
 console.log(fs.readdirSync(out).length, "carrés");

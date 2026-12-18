@@ -8,11 +8,11 @@ import { cases } from "../data/site";
   <div class="wrap">
     <div class="foot__g">
       <div class="foot__id"><a class="logo" href="/" aria-label="GKC Power Systems, accueil"><Picture src={logo} alt="" widths={[240, 480, 720]} sizes="240px" formats={["webp"]} fallbackFormat="png" quality={92} /></a><p>Électricité, sûreté et fluides : une même équipe du relevé à la maintenance.</p><address>{company.street}<br />{company.city}, {company.country}</address></div>
-      <div><h2>Contact</h2><ul>{company.people.map((p) => <li><a href={p.phone.href} data-track="contact_click" data-track-label="phone">{p.phone.label}</a></li>)}{company.people.map((p) => <li><a href={`mailto:${p.email}`} data-track="contact_click" data-track-label="email">{p.email}</a></li>)}{company.whatsapp && <li><a href={`https://wa.me/${company.whatsapp}`} rel="noopener" data-track="contact_click" data-track-label="whatsapp">WhatsApp</a></li>}</ul></div>
+      <div><h2>Contact</h2><ul>{company.people.map((p) => <li><a href={p.phone.href} data-track="contact_click" data-track-label="phone">{p.phone.label}</a></li>)}<li><a href={`mailto:${company.email}`} data-track="contact_click" data-track-label="email">{company.email}</a></li>{company.whatsapp && <li><a href={`https://wa.me/${company.whatsapp}`} rel="noopener" data-track="contact_click" data-track-label="whatsapp">WhatsApp</a></li>}</ul></div>
       <div><h2>Société</h2><ul><li><a href="/entreprise/">Qui sommes-nous</a></li><li><a href="/entreprise/#references">Références</a></li><li><a href="/services/#contrats-maintenance">Contrats de maintenance</a></li><li><a href="/services/">Services & méthode</a></li><li><a href="/secteurs/">Secteurs</a></li><li><a href="/zone/">Zone d’intervention</a></li></ul></div>
       <div><h2>Réalisations</h2><ul>{cases.slice(0, 7).map((c) => <li><a href={`/realisations/${c.slug}/`}>{c.short}</a></li>)}<li><a href="/realisations/">Toutes les réalisations</a></li></ul></div>
     </div>
-    <div class="foot__b mono"><span>© {new Date().getFullYear()} GKC Power Systems · Casablanca</span><a href="/credits-photos/">Crédits photographiques</a></div>
+    <div class="foot__b mono"><span>© {new Date().getFullYear()} GKC Power Systems</span></div>
   </div>
 </footer>
 <style>

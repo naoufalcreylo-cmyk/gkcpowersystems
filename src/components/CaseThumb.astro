@@ -5,7 +5,7 @@ import type { Case } from "../data/site";
 interface Props { c: Case; sizes?: string }
 const { c, sizes = "(max-width: 760px) 92vw, 420px" } = Astro.props;
 ---
-{c.photo ? <Square name={c.photo} sizes={sizes} alt="" /> : <span class="sq th__t"><span>Photos à venir</span></span>}
+{c.photo ? <Square name={c.photo} sizes={sizes} alt="" crisp /> : <span class="sq th__t"><span>Photos à venir</span></span>}
 <style>
   .th__t { display: grid; place-items: center; background: var(--color-bg-2); border: 1px solid var(--line-2); color: var(--color-text-2); font-weight: 600; font-size: 0.9375rem; }
 </style>
