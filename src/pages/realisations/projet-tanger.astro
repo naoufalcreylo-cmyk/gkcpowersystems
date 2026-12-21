@@ -1,0 +1,35 @@
+---
+import CasePage from "../../components/CasePage.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+import { cases } from "../../data/site";
+// Page d'ensemble : chaque lot renvoie à son dossier détaillé.
+const lot = (slug: string) => cases.find((c) => c.slug === slug)!;
+const elec = ["poste-mt-bt", "coffrets-tanger", "diagnostic-electrique"].map(lot), eau = ["pompage-tanger", "fuites-eau-tanger"].map(lot);
+---
+<CasePage slug="projet-tanger" description="Projet de grande envergure à Tanger : poste de transformation, distribution électrique de 70 villas, diagnostic, pompage, réseau d’eau, étanchéité et peinture." intro="Un même site, des dizaines de bâtiments, et la plupart de nos métiers mobilisés : distribuer l’électricité, la remettre en sécurité, évacuer l’eau, reprendre les réseaux, puis les finitions." facts={[["Lieu", "Tanger"], ["Envergure", "70 villas, villa principale, administration, parking, locaux techniques"], ["Lots", "Électricité, eau, étanchéité, peinture"], ["Dossiers détaillés", "5"]]} lead={{ name: "tg-apres-1", ratio: "4 / 5" }} cta="Un grand site à prendre en charge ?" besoin="neuf">
+  <section>
+    <h2>En chiffres</h2>
+    <div class="kpis"><div><b>70</b><span>villas desservies</span></div><div><b>44</b><span>coffrets de distribution contrôlés</span></div><div><b>2</b><span>postes : livraison et transformation interne</span></div><div><b>2</b><span>fuites d’eau reprises</span></div></div>
+  </section>
+  <section>
+    <h2>Travaux électriques</h2>
+    <ul class="rows">{elec.map((c) => <li><b><a href={`/realisations/${c.slug}/`}>{c.short.replace(/^Tanger : /, "")}</a></b><span>{c.teaser}</span></li>)}</ul>
+  </section>
+  <section>
+    <h2>Eau et pompage</h2>
+    <ul class="rows">{eau.map((c) => <li><b><a href={`/realisations/${c.slug}/`}>{c.short.replace(/^Tanger : /, "")}</a></b><span>{c.teaser}</span></li>)}</ul>
+  </section>
+  <section>
+    <h2>Étanchéité et peinture</h2>
+    <ul class="rows"><li><b>Étanchéité</b><span>Travaux d’étanchéité réalisés sur le site.</span></li><li><b>Peinture</b><span>Travaux de peinture réalisés sur le site.</span></li></ul>
+    <p class="note">Ces lots ne sont pas encore documentés par un rapport publié ; leur détail sera ajouté avec les photos.</p>
+  </section>
+  <section>
+    <h2>Sur le chantier</h2>
+    <PhotoGrid names={["tg-apres-2", "poste-transfo-cellules", "tg-defaut-1", "hf-bride", "pompage-deux-pompes", "transformateur-poste"]} cols={3} />
+  </section>
+  <section class="res">
+    <h2>Pourquoi un seul intervenant</h2>
+    <p>Sur un site de cette taille, l’électricité, l’eau et le bâtiment se croisent : une fuite près d’un coffret, un poste hors service qui surcharge un autre départ, une tranchée à refermer proprement. Un même intervenant voit ces liens et traite les causes, pas seulement les symptômes.</p>
+  </section>
+</CasePage>

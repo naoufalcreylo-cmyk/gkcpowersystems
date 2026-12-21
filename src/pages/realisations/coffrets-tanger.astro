@@ -1,0 +1,69 @@
+---
+import CasePage from "../../components/CasePage.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+// Source : rapport de contrôle des coffrets de distribution PANINTER, projet de grande envergure à Tanger.
+const departs = [["Départ n° 1", "Villas 1 à 16", "8", "2 villas", "C01 à C08"], ["Départ n° 2", "Villas 17 à 28", "6", "2 villas", "C17 à C22"], ["Départ n° 3", "Villas 29 à 43", "15", "1 villa", "C29 à C43"]];
+const familles = [
+  ["Enveloppes et annexes", "Repérage absent ou insuffisant, portes et serrures défectueuses, poussière et corps étrangers, entrées de câbles non obturées, humidité et infiltrations."],
+  ["Échauffements et arcs électriques", "Traces d’arc, noircissement et brûlures sur les équipements et les raccordements."],
+  ["Raccordement et distribution", "Platines et répartiteurs desserrés, socles porte-fusibles fissurés ou carbonisés, cartouches dépannées, mauvais contacts, cloisons isolantes absentes ou détériorées."],
+  ["Connexions et câblage", "Borniers et boulons desserrés, isolants dégradés, cosses mal serties, absence de bornes bimétalliques cuivre/aluminium, oxydation et corrosion galvanique."],
+  ["Sécurité électrique", "Phases L1, L2, L3 non repérées, déséquilibre possible des courants, dérivations non protégées, continuité du conducteur de protection (PE) défaillante."],
+];
+---
+<CasePage slug="coffrets-tanger" description="Projet de grande envergure à Tanger : contrôle des coffrets de distribution PANINTER alimentant 70 villas, 25 types de défauts relevés, connexions reprises et plan d’actions en quatre priorités." intro="Soixante-dix villas alimentées par des coffrets de distribution exposés au soleil, à la poussière et à l’humidité. Nous les avons ouverts un par un, relevé chaque défaut, puis remis en ordre le câblage." facts={[["Projet", "Grande envergure, Tanger"], ["Équipements", "Coffrets de distribution PANINTER"], ["Villas", "70 (n° 1 à 70)"], ["Coffrets", "44 (29 + 15)"], ["Défauts relevés", "25 types, 5 familles"], ["Intervention", "Contrôle, remise en ordre, plan d’actions"]]} lead={{ name: "tg-apres-2", ratio: "4 / 5" }} cta="Des coffrets ou tableaux à contrôler ?" besoin="diagnostic">
+  <section>
+    <h2>En chiffres</h2>
+    <div class="kpis"><div><b>70</b><span>villas alimentées</span></div><div><b>44</b><span>coffrets de distribution</span></div><div><b>3</b><span>départs depuis le TGBT n° 1</span></div><div><b>25</b><span>types de défauts relevés</span></div></div>
+  </section>
+  <section>
+    <h2>Ce que nous avons contrôlé</h2>
+    <ul class="rows">
+      <li><b>Enveloppes</b><span>Intégrité des portes et serrures, étanchéité des entrées de câbles, propreté intérieure, repérage des coffrets et des villas.</span></li>
+      <li><b>Raccordement et distribution</b><span>Plaques de raccordement, platines, répartiteurs, socles porte-fusibles, cartouches fusibles et cloisons isolantes.</span></li>
+      <li><b>Connexions et câblage</b><span>Serrage des borniers, boulons, rondelles et étriers ; isolants ; sertissage des cosses ; transitions cuivre/aluminium ; oxydation et échauffements.</span></li>
+      <li><b>Sécurité électrique</b><span>Repérage des phases L1, L2, L3, équilibre des courants, conformité des dérivations, continuité du conducteur de protection (PE) jusqu’aux barrettes de terre.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Comment le site est alimenté</h2>
+    <p>Les villas n° 1 à 43 sont alimentées par le TGBT n° 1, au poste de livraison. Trois départs desservent 29 coffrets :</p>
+    <div class="tw"><table class="tbl"><thead><tr><th>Départ</th><th>Villas</th><th>Coffrets</th><th>Par coffret</th><th>Repères</th></tr></thead><tbody>{departs.map(([a, b, c, d, e]) => <tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody></table></div>
+    <p class="note">Les villas n° 44 à 70 (15 coffrets) devraient être alimentées par le TGBT n° 2 du poste de transformation interne. Ce poste étant hors service, elles sont en réalité raccordées au poste de livraison, avec l’administration, la villa principale, le parking et les locaux techniques : une charge supplémentaire qui accentue les échauffements sur des connexions déjà fragilisées.</p>
+  </section>
+  <section>
+    <h2>État constaté avant intervention</h2>
+    <PhotoGrid names={["tg-avant-1", "tg-avant-2", "tg-avant-3", "tg-avant-4"]} />
+  </section>
+  <section>
+    <h2>Les défauts, par famille</h2>
+    <ul class="rows">{familles.map(([h, d]) => <li><b>{h}</b><span>{d}</span></li>)}</ul>
+    <PhotoGrid names={["tg-defaut-1", "tg-defaut-2", "tg-defaut-3", "tg-defaut-4"]} />
+  </section>
+  <section>
+    <h2>Causes et risques</h2>
+    <ul class="rows">
+      <li><b>Cuivre / aluminium</b><span>Sans borne bimétallique, la corrosion galvanique et la dilatation différentielle desserrent peu à peu les connexions.</span></li>
+      <li><b>Serrage relâché</b><span>Une connexion desserrée chauffe, s’oxyde, chauffe davantage, jusqu’à la fusion de l’isolant et la carbonisation du support.</span></li>
+      <li><b>Ambiance agressive</b><span>Poussière, humidité, végétation et entrées de câbles ouvertes accélèrent l’oxydation et réduisent l’isolement.</span></li>
+      <li><b>Absence de maintenance</b><span>Ni contrôle périodique, ni thermographie, ni resserrage.</span></li>
+    </ul>
+    <p class="note">Risques associés : incendie (échauffements, arcs, socles carbonisés), électrisation (cloisons et isolants dégradés, continuité du PE), coupure d’alimentation des villas, dysfonctionnement des équipements en cas de déséquilibre des phases.</p>
+  </section>
+  <section>
+    <h2>Après intervention</h2>
+    <p>Le câblage de plusieurs coffrets a été remis en ordre : conducteurs rangés, connexions reprises, coffrets repérés par groupe de villas.</p>
+    <PhotoGrid names={["tg-apres-1", "tg-apres-3", "tg-apres-4", "tg-apres-5"]} />
+  </section>
+  <section class="res">
+    <h2>Plan d’actions proposé</h2>
+    <div class="prio">
+      <h3>Priorité 1 : sécurité, immédiat</h3><ul><li>Remplacer les socles porte-fusibles fissurés, carbonisés ou échauffés, et les cartouches détériorées.</li><li>Refaire les connexions brûlées : recouper les conducteurs, remplacer cosses, étriers et boulons.</li><li>Remettre en place les cloisons isolantes ; contrôler la continuité du PE.</li></ul>
+      <h3>Priorité 2 : fiabilité, court terme</h3><ul><li>Bornes bimétalliques sur toutes les transitions cuivre/aluminium.</li><li>Resserrage au couple préconisé et protection contre l’oxydation.</li><li>Mesure des courants par phase aux départs et rééquilibrage.</li></ul>
+      <h3>Priorité 3 : pérennité, moyen terme</h3><ul><li>Portes et serrures réparées, entrées de câbles obturées, coffrets nettoyés.</li><li>Repérage durable des coffrets, des villas et des phases.</li></ul>
+      <h3>Priorité 4 : organisation</h3><ul><li>Statuer sur la remise en service du poste de transformation interne et du TGBT n° 2.</li><li>Maintenance préventive : contrôle visuel et thermographie annuels, resserrage périodique, rapport de suivi.</li></ul>
+    </div>
+    <p class="note">Ce plan est déduit des constats et des photos ; il s’ajuste dès que des relevés de courants et une thermographie sont disponibles.</p>
+  </section>
+  <p><a class="go" href="/realisations/projet-tanger/">Tout le projet de Tanger</a></p>
+</CasePage>

@@ -11,12 +11,12 @@ import { company } from "../config";
 // Trois métiers : intitulés compréhensibles, vraie photo de chantier.
 const trades: Record<string, { t: string; img: SquareKey }> = {
   "courant-fort": { t: "Alimentation électrique", img: "poste-cellules" },
-  "courant-faible": { t: "Sûreté et réseaux", img: "i-brassage" },
-  fluides: { t: "Eau et ventilation", img: "i-collecteur" },
+  "courant-faible": { t: "Sûreté et réseaux", img: "bc-pose" },
+  fluides: { t: "Eau, climatisation et ventilation", img: "clim-g-levage" },
 };
 const subCount = expertises.reduce((n, e) => n + allSubs(e).length, 0);
 // Six dossiers pour la galerie signature, avec leur meilleure photo carrée (côté ≥ 520 px).
-const featured: [string, PhotoKey][] = [["barry-callebaut", "bc-hall"], ["frdisi", "fr-mosaique"], ["poste-mt-bt", "poste-transfo-cellules"], ["hist-fuites", "services-en-hauteur-tableaux"], ["diagnostic-electrique", "transformateur-poste"], ["plateau-bureaux", "bureaux-1"]];
+const featured: [string, PhotoKey][] = [["projet-tanger", "poste-transfo-cellules"], ["coffrets-tanger", "tg-apres-2"], ["isolement-hta", "hta-cellule"], ["barry-callebaut", "bc-hall"], ["frdisi", "fr-mosaique"], ["climatisation-gainable", "clim-g-fixation"]];
 const works = featured.map(([slug, img]) => ({ c: cases.find((x) => x.slug === slug)!, img }));
 const care = [["Visites préventives", "Contrôles, serrage, essais des détecteurs, sirènes et secours, selon un calendrier convenu."], ["Interventions correctives", "Recherche de la cause, réparation et essais."], ["Comptes rendus écrits", "Ce qui a été vu, fait et recommandé, à chaque passage."]];
 const dg = company.people[0];
@@ -93,7 +93,7 @@ const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger"
         <dl class="mt__l">{care.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl>
         <p class="mt__a"><a class="btn" href="/contact/?besoin=maintenance#devis" data-track="contact_click" data-track-label="maintenance">Demander un contrat de maintenance</a><a class="go" href="/realisations/agma/">Exemple : AGMA</a></p>
       </div>
-      <figure class="mt__f" data-reveal><Square name="bc-pose" sizes="(max-width: 900px) 92vw, 540px" /><figcaption>Barry Callebaut : fixation d’un déclencheur manuel.</figcaption></figure>
+      <figure class="mt__f" data-reveal><Square name="tg-apres-5" sizes="(max-width: 900px) 92vw, 540px" /><figcaption>Projet de Tanger : coffret de distribution remis en ordre après contrôle.</figcaption></figure>
     </div>
   </section>
 

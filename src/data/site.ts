@@ -47,9 +47,9 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "fluides", n: "03", name: "Fluides",
-    line: "Distribuer l’eau, ventiler les locaux et réguler la température.",
+    line: "Distribuer l’eau, climatiser et ventiler les locaux.",
     mission: "L’eau qui arrive, celle qu’il faut évacuer, l’air que l’on renouvelle et la température que l’on tient.",
-    h1: "L’eau et l’air sous contrôle",
+    h1: "L’eau, la climatisation et l’air sous contrôle",
     intro: "Réseaux, pompes, ventilation et climatisation : des installations discrètes tant qu’elles sont bien réglées.",
     groups: [
       { id: "eau", title: "Eau", intro: "Amener, mettre en pression, évacuer.", subs: [
@@ -60,7 +60,7 @@ export const expertises: Expertise[] = [
       ] },
       { id: "air", title: "Air", intro: "Renouveler, traiter, tempérer.", subs: [
         { id: "ventilation", label: "Ventilation (VMC) et traitement d’air", text: "La ventilation mécanique contrôlée (VMC) renouvelle l’air des locaux fermés. Nous partons des besoins du bâtiment, puis réglons les débits une fois le réseau posé.", gets: ["Étude des besoins", "Gaines et équipements installés", "Réglage et entretien"] },
-        { id: "climatisation", label: "Climatisation (split, multi-split, VRV)", photo: "x-climatisation", text: "Du split individuel au système à débit de réfrigérant variable (VRV) qui alimente plusieurs zones. Nous assurons aussi le dépannage : recherche de fuite, circuit frigorifique, coffret électrique associé.", gets: ["Choix du système selon les zones", "Installation, mise en service", "Entretien, diagnostic et réparation"] },
+        { id: "climatisation", label: "Climatisation (split, gainable, multi-split, VRV)", photo: "clim-g-levage", text: "Du split individuel au système à débit de réfrigérant variable (VRV) qui alimente plusieurs zones. Nous assurons aussi le dépannage : recherche de fuite, circuit frigorifique, coffret électrique associé.", gets: ["Choix du système selon les zones", "Installation, mise en service", "Entretien, diagnostic et réparation", "Climatiseurs Hitachi posés et entretenus"] },
       ] },
     ],
   },
@@ -91,23 +91,27 @@ export const services = [
 export type Lot = "courant-fort" | "courant-faible" | "fluides";
 export interface Case { slug: string; lots: Lot[]; client?: string; kind: string; title: string; short: string; teaser: string; photo?: PhotoKey; tall?: PhotoKey }
 export const cases: Case[] = [
-  { slug: "barry-callebaut", lots: ["courant-faible", "courant-fort"], client: "Barry Callebaut", kind: "Industrie · Détection incendie", short: "Barry Callebaut : détection incendie", title: "Une détection incendie adressable dans une usine en activité", teaser: "Centrale, détecteurs, déclencheurs, sirènes et éclairage de sécurité, posés entre les cuves et les tuyauteries.", photo: "bc-declencheur", tall: "bc-echelle" },
-  { slug: "frdisi", lots: ["courant-faible"], client: "FRDISI · SUPTECH Santé", kind: "Enseignement · Vidéosurveillance", short: "FRDISI : précâblage et vidéosurveillance", title: "Trois établissements câblés et placés sous vidéosurveillance", teaser: "Mohammedia, Essaouira et Fquih Ben Salah : baies, câblage certifié, caméras IP et formation des responsables.", photo: "fr-mosaique", tall: "fr-baie" },
-  { slug: "poste-mt-bt", lots: ["courant-fort"], kind: "Moyenne tension", short: "Poste de transformation MT/BT", title: "Équiper un poste de transformation, du transformateur aux cellules", teaser: "Mise en place du transformateur, montage des cellules et raccordements dans un local dédié.", photo: "poste-cellules", tall: "poste-raccordement" },
-  { slug: "pompage-tanger", lots: ["fluides"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Pompage", short: "HIST : pompage et évacuation", title: "Remettre au sec un site traversé par les réseaux électriques", teaser: "Détection de niveau, commande, pompes submersibles et refoulement après de fortes pluies.", photo: "pompage-coffret-interieur" },
-  { slug: "hist-fuites", lots: ["fluides"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Réseau d’eau", short: "HIST : deux fuites d’eau reprises", title: "Deux regards ouverts, deux fuites reprises", teaser: "Jonctions déposées, coudes et brides remontés, contrôle sans fuite apparente, le 16 décembre 2026.", photo: "hf-apres", tall: "hf-bride" },
-  { slug: "diagnostic-electrique", lots: ["courant-fort"], client: "Projet HIST, Tanger", kind: "HIST Tanger · Diagnostic", short: "HIST : diagnostic électrique", title: "Lire un réseau électrique avant d’y toucher", teaser: "Deux postes, un réseau enterré, des constats classés et un plan d’action proposé.", photo: "transformateur-poste", tall: "transformateur-poste" },
+  { slug: "projet-tanger", lots: ["courant-fort", "fluides"], client: "Projet de grande envergure, Tanger", kind: "Projet de grande envergure · Tanger", short: "Projet de grande envergure à Tanger", title: "Un grand projet à Tanger : électricité, eau, étanchéité et peinture", teaser: "Poste de transformation, distribution de 70 villas, contrôle HTA, pompage, réseau d’eau, étanchéité et peinture sur un même site.", photo: "tg-apres-2", tall: "tg-apres-1" },
+  { slug: "coffrets-tanger", lots: ["courant-fort"], client: "Projet de grande envergure, Tanger", kind: "Tanger · Distribution des villas", short: "Tanger : coffrets de distribution de 70 villas", title: "70 villas, 44 coffrets de distribution contrôlés", teaser: "25 types de défauts relevés, connexions brûlées reprises, câblage remis en ordre et plan d’actions en quatre priorités.", photo: "tg-apres-3", tall: "tg-defaut-1" },
+  { slug: "isolement-hta", lots: ["courant-fort"], kind: "Moyenne tension · Mesures", short: "Contrôle d’isolement HTA et transformateur 630 kVA", title: "Mesurer l’isolement d’une liaison HTA et d’un transformateur 630 kVA", teaser: "Mégohmmètre sous 5 000 et 10 000 V DC : trois phases conformes, dont une à surveiller, et un transformateur sain, le 7 novembre 2026.", photo: "hta-cellule", tall: "hta-l1" },
+  { slug: "barry-callebaut", lots: ["courant-faible", "courant-fort"], client: "Barry Callebaut", kind: "Industrie · Incendie et vidéosurveillance", short: "Barry Callebaut : détection incendie et vidéosurveillance", title: "Détection incendie adressable et vidéosurveillance dans une usine en activité", teaser: "Centrale, détecteurs, déclencheurs, sirènes, éclairage de sécurité et caméras, posés entre les cuves et les tuyauteries.", photo: "bc-declencheur", tall: "bc-echelle" },
+  { slug: "frdisi", lots: ["courant-faible"], client: "FRDISI · SUPTECH Santé", kind: "Enseignement · Précâblage et vidéosurveillance", short: "FRDISI et SUPTECH Santé : précâblage et vidéosurveillance", title: "Trois établissements câblés et placés sous vidéosurveillance", teaser: "Mohammedia, Essaouira et Fquih Ben Salah : baies, câblage certifié, caméras IP et formation des responsables.", photo: "fr-mosaique", tall: "fr-baie" },
+  { slug: "poste-mt-bt", lots: ["courant-fort"], client: "Projet de grande envergure, Tanger", kind: "Tanger · Moyenne tension", short: "Tanger : poste de transformation MT/BT", title: "Équiper un poste de transformation, du transformateur aux cellules", teaser: "Mise en place du transformateur, montage des cellules et raccordements dans un local dédié.", photo: "poste-cellules", tall: "poste-raccordement" },
+  { slug: "pompage-tanger", lots: ["fluides"], client: "Projet de grande envergure, Tanger", kind: "Tanger · Pompage", short: "Tanger : pompage et évacuation", title: "Remettre au sec un site traversé par les réseaux électriques", teaser: "Détection de niveau, commande, pompes submersibles et refoulement après de fortes pluies.", photo: "pompage-coffret-interieur" },
+  { slug: "fuites-eau-tanger", lots: ["fluides"], client: "Projet de grande envergure, Tanger", kind: "Tanger · Réseau d’eau", short: "Tanger : deux fuites d’eau reprises", title: "Deux regards ouverts, deux fuites reprises", teaser: "Jonctions déposées, coudes et brides remontés, contrôle sans fuite apparente, le 16 décembre 2026.", photo: "hf-apres", tall: "hf-bride" },
+  { slug: "diagnostic-electrique", lots: ["courant-fort"], client: "Projet de grande envergure, Tanger", kind: "Tanger · Diagnostic", short: "Tanger : diagnostic électrique", title: "Lire un réseau électrique avant d’y toucher", teaser: "Deux postes, un réseau enterré, des constats classés et un plan d’action proposé.", photo: "transformateur-poste", tall: "transformateur-poste" },
+  { slug: "climatisation-gainable", lots: ["fluides"], kind: "Climatisation · Gainable", short: "Climatisation gainable en faux plafond", title: "Poser une unité gainable dans un faux plafond habillé de bois", teaser: "Unité préparée au sol, trappe ouverte sans abîmer l’habillage, levage, fixation et raccordement à deux.", photo: "clim-g-levage", tall: "clim-g-fixation" },
   { slug: "agma", lots: ["courant-faible"], client: "AGMA", kind: "Tertiaire · Maintenance incendie", short: "AGMA : détection incendie remise en service", title: "Une boucle de détection défaillante, un bâtiment de nouveau protégé", teaser: "Diagnostic de la boucle, câble remplacé, essais de chaque étage et remise en service.", photo: "ag-sirene" },
   { slug: "plateau-bureaux", lots: ["courant-fort", "courant-faible"], kind: "Tertiaire", short: "Plateau de bureaux", title: "Éclairer et protéger un plateau de bureaux", teaser: "Dalles LED encastrées et détection incendie, dans les bureaux et la salle de réunion.", photo: "bureaux-2", tall: "bureaux-3" },
   { slug: "climatisation", lots: ["fluides"], kind: "Août 2026 · Climatisation", short: "Climatisation : fuite et remise en service", title: "Deux pannes sous un même symptôme", teaser: "Une fuite frigorifique le premier jour, un défaut électrique le second.", photo: "clim-unites-exterieures" },
-  { slug: "residentiel", lots: ["courant-fort"], client: "El Fath · Dar Bouazza", kind: "Résidentiel", short: "Projets El Fath et Dar Bouazza", title: "Deux projets résidentiels, à Marrakech et Dar Bouazza", teaser: "Projet El Fath à Marrakech et projet Dar Bouazza." },
+  { slug: "residentiel", lots: ["courant-fort"], client: "El Fath · DAB", kind: "Résidentiel", short: "Projet El Fath (Marrakech) et projet DAB", title: "Deux projets résidentiels : El Fath à Marrakech et DAB", teaser: "Projet El Fath sur Marrakech et projet DAB à Dar Bouazza." },
 ];
 
 /* ───────── Références (liste validée avec le client) et matériel ───────── */
 /** Références clients. logo : version blanche (fonds sombres) ; c : logo couleur (fonds clairs). */
 export interface Ref { name: string; detail: string; logo?: string; c?: string; href?: string }
 export const references: Ref[] = [
-  { name: "Barry Callebaut", detail: "Détection incendie adressable de l’usine", logo: "barry-callebaut.svg", c: "barry-callebaut.png", href: "/realisations/barry-callebaut/" },
+  { name: "Barry Callebaut", detail: "Détection incendie adressable et vidéosurveillance de l’usine", logo: "barry-callebaut.svg", c: "barry-callebaut.png", href: "/realisations/barry-callebaut/" },
   { name: "Afriquia Gaz", detail: "Vidéosurveillance de 10 centres emplisseurs à travers le Maroc, du siège et de la filiale National Gaz", c: "afriquia-gaz.png" },
   { name: "Western Union", detail: "122 agences équipées : vidéosurveillance et système d’alarme", c: "western-union.png" },
   { name: "Shell · Tadlagaz", detail: "Vidéosurveillance de la filiale Tadlagaz", c: "shell.png" },
@@ -121,19 +125,22 @@ export const references: Ref[] = [
   { name: "SOMAS", detail: "Vidéosurveillance du site de Mohammedia", c: "somas.png" },
   { name: "Cochepa", detail: "Vidéosurveillance et détection d’intrusion", c: "cochepa.png" },
   { name: "Colorado", detail: "Détection incendie de l’usine de Dar Bouazza", c: "colorado.png" },
-  { name: "Projet HIST", detail: "Tanger : pompage, diagnostic électrique, réseau d’eau", href: "/realisations/pompage-tanger/" },
-  { name: "Projet El Fath", detail: "Résidentiel, Marrakech", href: "/realisations/residentiel/" },
-  { name: "Projet Dar Bouazza", detail: "Résidentiel, Dar Bouazza", href: "/realisations/residentiel/" },
+  { name: "Projet de grande envergure à Tanger", detail: "Poste de transformation, 70 villas, contrôle HTA, pompage, réseau d’eau, étanchéité et peinture", href: "/realisations/projet-tanger/" },
+  { name: "Projet El Fath sur Marrakech", detail: "Résidentiel, Marrakech", href: "/realisations/residentiel/" },
+  { name: "Projet DAB", detail: "Résidentiel, Dar Bouazza", href: "/realisations/residentiel/" },
 ];
 /** Prestations déjà réalisées, par sous-service (id) : noms de clients de la liste ci-dessus. */
 export const doneFor: Record<string, string[]> = {
-  videosurveillance: ["Afriquia Gaz", "Western Union", "Shell · Tadlagaz", "Ingelec", "Cash Plus", "Université Mundiapolis", "FRDISI", "SOMAS", "Cochepa", "Deco Center"],
+  videosurveillance: ["Barry Callebaut", "Afriquia Gaz", "Western Union", "Shell · Tadlagaz", "Ingelec", "Cash Plus", "Université Mundiapolis", "FRDISI", "SOMAS", "Cochepa", "Deco Center"],
   intrusion: ["Western Union", "Cash Plus", "Cochepa", "Deco Center"],
   incendie: ["Barry Callebaut", "AGMA Assurance", "Colorado", "Deco Center"],
   "controle-acces": ["Université Mundiapolis"],
   cablage: ["FRDISI", "SUPTECH Santé"],
   secours: ["Deco Center"],
-  diagnostic: ["Projet HIST"],
+  diagnostic: ["Projet de grande envergure à Tanger"],
+  tgbt: ["Projet de grande envergure à Tanger : 70 villas"],
+  "postes-hta": ["Projet de grande envergure à Tanger"],
+  pompage: ["Projet de grande envergure à Tanger"],
   domotique: ["Particuliers : automatismes de portes"],
 };
 export const brands: { name: string; use: string; logo?: string }[] = [
@@ -144,11 +151,12 @@ export const brands: { name: string; use: string; logo?: string }[] = [
   { name: "IMOU", use: "Caméras", logo: "imou.png" },
   { name: "Nexans", use: "Câbles", logo: "nexans.svg" },
   { name: "Finsecur", use: "Centrales incendie adressables", logo: "finsecur.svg" },
+  { name: "Hitachi", use: "Climatiseurs" },
 ];
 
 /* ───────── Secteurs ───────── */
 export const sectors = [
-  { id: "residentiel", h: "Résidentiel et ensembles immobiliers", line: "Parties communes, logements, espaces extérieurs", q: ["Qui coupe et rétablit l’alimentation des parties communes ?", "La pression d’eau tient-elle au dernier étage ?", "Comment les visiteurs s’annoncent-ils ?"], refs: ["Projet El Fath", "Projet Dar Bouazza", "Particuliers"], s: "Une résidence en construction : tableaux des logements, interphonie, surpression et arrosage à coordonner avant la livraison.", l: ["courant-fort#tgbt", "courant-faible#controle-acces", "fluides#surpression"] },
+  { id: "residentiel", h: "Résidentiel et ensembles immobiliers", line: "Parties communes, logements, espaces extérieurs", q: ["Qui coupe et rétablit l’alimentation des parties communes ?", "La pression d’eau tient-elle au dernier étage ?", "Comment les visiteurs s’annoncent-ils ?"], refs: ["Projet El Fath sur Marrakech", "Projet DAB", "Projet de grande envergure à Tanger", "Particuliers"], s: "Une résidence en construction : tableaux des logements, interphonie, surpression et arrosage à coordonner avant la livraison.", l: ["courant-fort#tgbt", "courant-faible#controle-acces", "fluides#surpression"] },
   { id: "hotellerie", h: "Hôtellerie", line: "Des sites occupés jour et nuit", q: ["Quelles charges doivent rester alimentées en cas de coupure ?", "Peut-on entretenir la climatisation sans fermer d’étage ?", "Les alarmes arrivent-elles à la bonne personne, la nuit ?"], refs: [], s: "Un hôtel en exploitation : essais de basculement du secours et entretien des unités, planifiés zone par zone.", l: ["courant-fort#secours", "courant-faible#incendie", "fluides#climatisation"] },
   { id: "tertiaire", h: "Bureaux et tertiaire", line: "Confort, réseaux et sécurité des occupants", q: ["Le tableau a-t-il la réserve pour un nouvel aménagement ?", "Le câblage suit-il les cloisons ?", "La détection incendie couvre-t-elle chaque bureau ?"], refs: ["AGMA Assurance", "Deco Center"], s: "Un plateau réaménagé : éclairage, câblage et détection repris en même temps que le faux plafond.", l: ["courant-fort#eclairage", "courant-faible#cablage", "fluides#ventilation"] },
   { id: "industrie", h: "Industrie et locaux techniques", line: "Puissance, continuité, accès en hauteur", q: ["Quelle puissance reste disponible avant une extension ?", "Un défaut sur une machine arrête-t-il toute la ligne ?", "Les réseaux restent-ils accessibles pour la maintenance ?"], refs: ["Barry Callebaut", "Ingelec", "Cochepa", "Colorado"], s: "Un atelier qui s’étend : bilan de puissance, nouveaux départs et cheminements en hauteur.", l: ["courant-fort#protection", "courant-fort#diagnostic", "fluides#pompage"] },

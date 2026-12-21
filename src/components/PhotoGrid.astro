@@ -1,0 +1,13 @@
+---
+/** Série de photos de chantier carrées, nettes (jamais au-delà de leur résolution), avec légende et agrandissement. */
+import Square from "./Square.astro";
+import { sqMeta, type SquareKey } from "../data/extra";
+interface Props { names: SquareKey[]; cols?: 3 | 4 }
+const { names, cols = 4 } = Astro.props;
+---
+<ul class:list={["pg", `pg--${cols}`]}>{names.map((n) => <li><figure><Square name={n} zoom crisp sizes="(max-width: 600px) 46vw, (max-width: 1100px) 30vw, 320px" /><figcaption>{sqMeta(n).caption}</figcaption></figure></li>)}</ul>
+<style>
+  .pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: 22px; } .pg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  figcaption { margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--color-text-2); }
+  @media (max-width: 1100px) { .pg, .pg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 600px) { .pg, .pg--3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; } }
+</style>

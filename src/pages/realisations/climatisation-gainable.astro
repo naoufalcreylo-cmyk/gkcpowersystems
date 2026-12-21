@@ -1,0 +1,25 @@
+---
+import CasePage from "../../components/CasePage.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+---
+<CasePage slug="climatisation-gainable" description="Pose d’une unité de climatisation gainable dans un faux plafond habillé de bois : préparation, levage, fixation et raccordement." intro="Une climatisation gainable disparaît dans le faux plafond : seules les grilles restent visibles. Encore faut-il l’y loger sans abîmer un habillage en bois déjà posé." facts={[["Équipement", "Unité intérieure gainable"], ["Emplacement", "Faux plafond habillé de bois"], ["Intervention", "Préparation, pose, fixation, raccordement"]]} lead={{ name: "clim-g-levage", ratio: "4 / 5" }} cta="Une climatisation à installer ou à remplacer ?" besoin="fluides">
+  <section>
+    <h2>Pourquoi une gainable</h2>
+    <p>L’unité gainable se loge dans le faux plafond et souffle l’air par des grilles, pièce par pièce. Elle convient quand on veut un intérieur sans appareil apparent, mais elle demande un accès propre au plénum et une pose soignée : l’unité est lourde, et elle doit rester accessible pour l’entretien.</p>
+  </section>
+  <section>
+    <h2>Le déroulé, en photos</h2>
+    <ol class="steps">
+      <li>Déballage et préparation de l’unité au sol, sur son carton, outillage à portée.</li>
+      <li>Protection des menuiseries sous film et ouverture de la trappe dans le faux plafond.</li>
+      <li>Levage de l’unité à deux, jusqu’à son emplacement.</li>
+      <li>Fixation de l’unité et passage des liaisons et des gaines.</li>
+      <li>Raccordement de l’unité dans le faux plafond.</li>
+    </ol>
+    <PhotoGrid names={["clim-g-unite", "clim-g-faux-plafond", "clim-g-fixation", "clim-g-raccordement"]} />
+  </section>
+  <section class="res">
+    <h2>Ce que nous soignons</h2>
+    <p>Un chantier de climatisation se fait souvent dans un intérieur fini. Protéger les menuiseries, ouvrir juste ce qu’il faut et laisser l’unité accessible pour l’entretien comptent autant que le raccordement lui-même.</p>
+  </section>
+</CasePage>

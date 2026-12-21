@@ -2,8 +2,8 @@
 import Site from "../../layouts/Site.astro"; import PageHero from "../../components/PageHero.astro"; import CaseThumb from "../../components/CaseThumb.astro"; import Figure from "../../components/Figure.astro"; import CtaBand from "../../components/CtaBand.astro"; import { cases, expertises } from "../../data/site";
 const [a, ...rest] = cases;
 ---
-<Site title="Réalisations" description="Dix dossiers : Barry Callebaut, FRDISI, AGMA, projet HIST à Tanger, poste de transformation, bureaux, climatisation, résidentiel." og="chantier-grues">
-  <PageHero img="chantier-grues" crumbs={[["Réalisations"]]} title="Dix dossiers à ouvrir" intro="Ce qui était demandé, ce qui a été fait, ce que les images montrent. Les points en attente sont signalés." />
+<Site title="Réalisations" description="Projet de grande envergure à Tanger, Barry Callebaut, FRDISI et SUPTECH Santé, AGMA, contrôle HTA, climatisation, bureaux, résidentiel." og="chantier-grues">
+  <PageHero img="chantier-grues" crumbs={[["Réalisations"]]} title={`${cases.length} dossiers à ouvrir`} intro="Ce qui était demandé, ce qui a été fait, ce que les images montrent. Les points en attente sont signalés." />
   <section class="sec wrap">
     <div class="flt" role="group" aria-label="Filtrer par métier" data-flt hidden><button type="button" aria-pressed="true" data-f="">Tous</button>{expertises.map((e) => <button type="button" aria-pressed="false" data-f={e.slug}>{e.name}</button>)}<span class="vh" role="status" data-st></span></div>
     <article class="big" data-l={a.lots.join(" ")}><div><Figure name={a.photo!} ratio="3 / 2" caption={false} sizes="(max-width: 900px) 92vw, 733px" /></div><div><p class="mono mono--brass">{a.kind}</p><h2><a href={`/realisations/${a.slug}/`} data-track="case_open" data-track-label={a.slug}>{a.title}</a></h2><p class="sub">{a.teaser}</p></div></article>
