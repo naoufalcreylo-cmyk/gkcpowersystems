@@ -11,7 +11,7 @@ import { company } from "../config";
 // Trois métiers : intitulés compréhensibles, vraie photo de chantier.
 const trades: Record<string, { t: string; img: SquareKey }> = {
   "courant-fort": { t: "Alimentation électrique", img: "poste-cellules" },
-  "courant-faible": { t: "Sûreté et réseaux", img: "bc-pose" },
+  "courant-faible": { t: "Sécurité électronique et réseaux", img: "bc-pose" },
   fluides: { t: "Eau, climatisation et ventilation", img: "clim-g-levage" },
 };
 const subCount = expertises.reduce((n, e) => n + allSubs(e).length, 0);
@@ -24,12 +24,12 @@ const dg = company.people[0];
 const figures = [["2010", "Année de nos premières installations de sécurité électronique"], ["122", "agences Western Union équipées : vidéosurveillance et alarme"], ["10", "centres emplisseurs Afriquia Gaz sous vidéosurveillance"], ["50+", "clients, de l’usine à l’université"]];
 const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger", "Marrakech", "Essaouira", "Fqih Ben Salah"];
 ---
-<Site title="GKC Power Systems | Électricité, sûreté et fluides du bâtiment" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité et des réseaux de fluides du bâtiment.">
+<Site title="GKC Power Systems | Courant fort, courant faible et fluides" description="GKC Power Systems, à Casablanca : études, installation et maintenance des équipements électriques, des systèmes de sécurité électronique et des réseaux de fluides du bâtiment.">
   <section class="hero" aria-labelledby="h-t">
     <div class="hero__img"><Illus name="salle-tgbt" priority frame={1440 / 824} frameM={390 / 780} /></div>
     <div class="wrap hero__in">
-      <h1 id="h-t"><span>Électricité,</span> <span>sûreté et fluides</span> <span>du bâtiment</span></h1>
-      <p class="lead">Depuis Casablanca, GKC Power Systems étudie, installe et entretient vos équipements électriques, vos systèmes de sécurité et vos réseaux de fluides.</p>
+      <h1 id="h-t"><span>Courant fort</span> <span>Courant faible</span> <span>Fluides</span></h1>
+      <p class="lead">Depuis Casablanca, GKC Power Systems étudie, installe et entretient vos équipements électriques, vos systèmes de sécurité électronique et vos réseaux de fluides.</p>
       <p class="hero__a"><a class="btn" href="/contact/#devis" data-track="contact_click" data-track-label="hero">Demander un devis</a><a class="go" href="/realisations/">Voir nos réalisations</a></p>
     </div>
   </section>
@@ -158,7 +158,7 @@ const cities = ["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Tanger"
   .hero__in { position: relative; padding-block: clamp(40px, 7vh, 88px); }
   .hero h1 { max-width: 12ch; } .hero .lead { max-width: 31em; margin-top: clamp(18px, 2.4vh, 28px); color: #dfe6ec; }
   .hero__a { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; margin-top: clamp(24px, 3.6vh, 40px); }
-  @media (min-width: 1024px) { .hero h1 { max-width: none; } .hero h1 span { display: block; } }
+  .hero h1 span { display: block; } @media (min-width: 1024px) { .hero h1 { max-width: none; } }
 
   /* ── Métiers (papier) ── */
   .th { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 16px var(--gap); align-items: end; margin-bottom: clamp(36px, 4.4vw, 64px); } .th h2 { max-width: 15ch; } .th .lead { max-width: 34ch; justify-self: end; }

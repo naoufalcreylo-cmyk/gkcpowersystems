@@ -1,8 +1,12 @@
 ---
 import CasePage from "../../components/CasePage.astro";
 import PhotoGrid from "../../components/PhotoGrid.astro";
+import Synoptique from "../../components/Synoptique.astro";
 // Source : rapport de contrôle des coffrets de distribution PANINTER, projet de grande envergure à Tanger.
 const departs = [["Départ n° 1", "Villas 1 à 16", "8", "2 villas", "C01 à C08"], ["Départ n° 2", "Villas 17 à 28", "6", "2 villas", "C17 à C22"], ["Départ n° 3", "Villas 29 à 43", "15", "1 villa", "C29 à C43"]];
+// Liste « Défauts majeurs » du rapport, numérotation d'origine conservée.
+const defauts = ["Absence de repérage des coffrets ou identification insuffisante (numéros des coffrets et des villas).", "Portes endommagées, déformées ou fermant mal.", "Serrures défectueuses ou absence de verrouillage.", "Poussière, saletés ou corps étrangers à l’intérieur des coffrets.", "Défauts d’étanchéité : entrées de câbles non obturées, presse-étoupes manquants.", "Humidité, condensation et traces d’infiltration d’eau.", "Traces d’arc électrique.", "Traces d’échauffement, de noircissement ou de brûlure sur les équipements et les raccordements.", "Platines et répartiteurs mal fixés, desserrés ou détériorés.", "Boîtiers et socles de fusibles mal fixés, endommagés ou échauffés.", "Borniers desserrés ou connexions mal serrées.", "Câbles mal fixés ou connexions desserrées.", "Isolants détériorés, défauts de sertissage ou embouts manquants.", "Brins coupés, cosses mal serties ou conducteurs mal raccordés.", "Boulons, rondelles et étriers des plaques de raccordement desserrés ou avec du jeu.", "Absence de bornes bimétalliques sur les raccordements cuivre/aluminium.", "Oxydation ou corrosion galvanique des connexions.", "Phases L1, L2 et L3 non repérées depuis le poste de livraison.", "Déséquilibre possible des courants entre les phases.", "Raccordements non conformes ou dérivations non protégées.", "Socles porte-fusibles fissurés, carbonisés ou détériorés.", "Cartouches fusibles détériorées, dépannées ou échauffées.", "Mauvais contact entre les fusibles et les contacts des socles.", "Cloisons isolantes de protection absentes ou détériorées.", "Défauts de continuité du conducteur de protection (PE) ou mauvais raccordement aux barrettes de terre."];
+const numeros = ["1 à 6", "7, 8", "9, 10, 21 à 24", "11 à 17", "18, 19, 20, 25"];
 const familles = [
   ["Enveloppes et annexes", "Repérage absent ou insuffisant, portes et serrures défectueuses, poussière et corps étrangers, entrées de câbles non obturées, humidité et infiltrations."],
   ["Échauffements et arcs électriques", "Traces d’arc, noircissement et brûlures sur les équipements et les raccordements."],
@@ -29,16 +33,23 @@ const familles = [
     <h2>Comment le site est alimenté</h2>
     <p>Les villas n° 1 à 43 sont alimentées par le TGBT n° 1, au poste de livraison. Trois départs desservent 29 coffrets :</p>
     <div class="tw"><table class="tbl"><thead><tr><th>Départ</th><th>Villas</th><th>Coffrets</th><th>Par coffret</th><th>Repères</th></tr></thead><tbody>{departs.map(([a, b, c, d, e]) => <tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody></table></div>
+    <Synoptique v="villas-1-43" />
+    <p>Les villas n° 44 à 70 (15 coffrets) devraient être alimentées par le TGBT n° 2 du poste de transformation interne. Ce poste étant hors service, elles sont raccordées au poste de livraison :</p>
+    <Synoptique v="villas-44-70" />
     <p class="note">Les villas n° 44 à 70 (15 coffrets) devraient être alimentées par le TGBT n° 2 du poste de transformation interne. Ce poste étant hors service, elles sont en réalité raccordées au poste de livraison, avec l’administration, la villa principale, le parking et les locaux techniques : une charge supplémentaire qui accentue les échauffements sur des connexions déjà fragilisées.</p>
   </section>
   <section>
     <h2>État constaté avant intervention</h2>
-    <PhotoGrid names={["tg-avant-1", "tg-avant-2", "tg-avant-3", "tg-avant-4"]} />
+    <p>Coffrets ouverts un par un : végétation, poussière, conducteurs en vrac, entrées de câbles ouvertes.</p>
+    <PhotoGrid names={["tg-avant-1", "tg-avant-2", "tg-avant-3", "tg-avant-4", "tg-avant-5", "tg-avant-6", "tg-avant-7", "tg-avant-8", "tg-avant-9", "tg-avant-10", "tg-avant-11", "tg-avant-12"]} />
   </section>
   <section>
     <h2>Les défauts, par famille</h2>
-    <ul class="rows">{familles.map(([h, d]) => <li><b>{h}</b><span>{d}</span></li>)}</ul>
-    <PhotoGrid names={["tg-defaut-1", "tg-defaut-2", "tg-defaut-3", "tg-defaut-4"]} />
+    <ul class="rows">{familles.map(([h, d], i) => <li><b>{h}</b><span>{d} <em class="nums">Défauts n° {numeros[i]}</em></span></li>)}</ul>
+    <h3>Les 25 défauts relevés</h3>
+    <div class="tw"><table class="tbl"><thead><tr><th>N°</th><th>Défaut ou anomalie constaté</th></tr></thead><tbody>{defauts.map((d, i) => <tr><td class="n">{i + 1}</td><td>{d}</td></tr>)}</tbody></table></div>
+    <h3>En photos</h3>
+    <PhotoGrid names={["tg-defaut-5", "tg-defaut-1", "tg-defaut-2", "tg-defaut-3", "tg-defaut-4", "tg-defaut-6", "tg-defaut-7", "tg-defaut-8", "tg-defaut-9", "tg-defaut-10", "tg-defaut-11", "tg-defaut-12"]} />
   </section>
   <section>
     <h2>Causes et risques</h2>
@@ -46,6 +57,7 @@ const familles = [
       <li><b>Cuivre / aluminium</b><span>Sans borne bimétallique, la corrosion galvanique et la dilatation différentielle desserrent peu à peu les connexions.</span></li>
       <li><b>Serrage relâché</b><span>Une connexion desserrée chauffe, s’oxyde, chauffe davantage, jusqu’à la fusion de l’isolant et la carbonisation du support.</span></li>
       <li><b>Ambiance agressive</b><span>Poussière, humidité, végétation et entrées de câbles ouvertes accélèrent l’oxydation et réduisent l’isolement.</span></li>
+      <li><b>Charge reportée</b><span>Le poste de transformation interne étant hors service, les villas n° 44 à 70 chargent le poste de livraison : des courants plus élevés sur des connexions déjà fragilisées.</span></li>
       <li><b>Absence de maintenance</b><span>Ni contrôle périodique, ni thermographie, ni resserrage.</span></li>
     </ul>
     <p class="note">Risques associés : incendie (échauffements, arcs, socles carbonisés), électrisation (cloisons et isolants dégradés, continuité du PE), coupure d’alimentation des villas, dysfonctionnement des équipements en cas de déséquilibre des phases.</p>
@@ -53,7 +65,7 @@ const familles = [
   <section>
     <h2>Après intervention</h2>
     <p>Le câblage de plusieurs coffrets a été remis en ordre : conducteurs rangés, connexions reprises, coffrets repérés par groupe de villas.</p>
-    <PhotoGrid names={["tg-apres-1", "tg-apres-3", "tg-apres-4", "tg-apres-5"]} />
+    <PhotoGrid names={["tg-apres-1", "tg-apres-2", "tg-apres-3", "tg-apres-4", "tg-apres-5", "tg-apres-6", "tg-apres-7", "tg-apres-8", "tg-apres-9", "tg-apres-10", "tg-apres-11", "tg-apres-12"]} />
   </section>
   <section class="res">
     <h2>Plan d’actions proposé</h2>
@@ -66,4 +78,5 @@ const familles = [
     <p class="note">Ce plan est déduit des constats et des photos ; il s’ajuste dès que des relevés de courants et une thermographie sont disponibles.</p>
   </section>
   <p><a class="go" href="/realisations/projet-tanger/">Tout le projet de Tanger</a></p>
+<style>.nums { display: block; margin-top: 4px; font-style: normal; font-size: 0.8125rem; font-weight: 650; color: var(--color-brass); }</style>
 </CasePage>

@@ -6,7 +6,7 @@ const terre = [["Phase L1 / terre", "5 000 V DC", "28 GΩ", "Conforme", ""], ["P
 const phases = [["L1 / L2", "2,30 GΩ"], ["L1 / L3", "2,09 GΩ"], ["L2 / L3", "1,08 GΩ"]];
 const transfo = [["Primaire (IN)", "5 000 V DC", "112 GΩ", "113 GΩ", "112 GΩ"], ["Secondaire (OUT)", "1 000 V DC", "155 GΩ", "155 GΩ", "157 GΩ"]];
 ---
-<CasePage slug="isolement-hta" description="Contrôle d’isolement d’une liaison moyenne tension (HTA) et d’un transformateur 630 kVA au mégohmmètre 10 kV, le 7 novembre 2026 : mesures, analyse et recommandations." intro="Avant de remettre une liaison moyenne tension en service, on mesure son isolement : chaque phase par rapport à la terre, les phases entre elles, puis le transformateur. Les valeurs deviennent l’état de référence des contrôles futurs." facts={[["Date", "7 novembre 2026"], ["Ouvrages", "Liaison HTA, poste de livraison et poste de transformation interne"], ["Cellules", "Merlin Gerin SM6, Schneider RM6"], ["Transformateur", "Triphasé 630 kVA"], ["Appareil", "Mégohmmètre ULKE-2670A, 10 kV"], ["Seuil retenu", "≥ 1 GΩ"]]} lead={{ name: "hta-cellule", ratio: "4 / 5" }} cta="Une liaison HTA ou un transformateur à contrôler ?" besoin="diagnostic">
+<CasePage slug="isolement-hta" description="Projet de grande envergure à Tanger : contrôle d’isolement d’une liaison moyenne tension (HTA) et d’un transformateur 630 kVA au mégohmmètre 10 kV, le 7 novembre 2026 : mesures, analyse et recommandations." intro="Avant de remettre une liaison moyenne tension en service, on mesure son isolement : chaque phase par rapport à la terre, les phases entre elles, puis le transformateur. Les valeurs deviennent l’état de référence des contrôles futurs." facts={[["Projet", "Grande envergure, Tanger"], ["Date", "7 novembre 2026"], ["Ouvrages", "Liaison HTA, poste de livraison et poste de transformation interne"], ["Cellules", "Merlin Gerin SM6, Schneider RM6"], ["Transformateur", "Triphasé 630 kVA"], ["Appareil", "Mégohmmètre ULKE-2670A, 10 kV"], ["Seuil retenu", "≥ 1 GΩ"]]} lead={{ name: "hta-cellule", ratio: "4 / 5" }} cta="Une liaison HTA ou un transformateur à contrôler ?" besoin="diagnostic">
   <section>
     <h2>Objet de la mission</h2>
     <ul class="rows">
@@ -31,18 +31,20 @@ const transfo = [["Primaire (IN)", "5 000 V DC", "112 GΩ", "113 GΩ", "112 GΩ"
     <h2>Isolement des phases par rapport à la terre</h2>
     <div class="tw"><table class="tbl"><thead><tr><th>Mesure</th><th>Tension</th><th>Résultat</th><th>État</th></tr></thead><tbody>{terre.map(([a, b, c, d, w]) => <tr><td>{a}</td><td>{b}</td><td class="n">{c}</td><td class={w || undefined}>{d}</td></tr>)}</tbody></table></div>
     <p class="note">La phase L2 présente une résistance 5 à 6,5 fois plus faible que L1 et L3 : signe probable d’un léger courant de fuite en surface, au niveau des boîtes d’extrémité (poussière ou humidité résiduelle).</p>
-    <PhotoGrid names={["hta-l1", "hta-l2", "hta-extremite"]} cols={3} />
+    <PhotoGrid names={["hta-l1", "hta-l2", "hta-l2-10kv", "hta-l3"]} />
+    <PhotoGrid names={["hta-extremite", "hta-cellule"]} />
   </section>
   <section>
     <h2>Isolement entre phases</h2>
     <div class="tw"><table class="tbl"><thead><tr><th>Mesure</th><th>Durée</th><th>Résultat</th></tr></thead><tbody>{phases.map(([a, b]) => <tr><td>Phase {a}</td><td>1 minute</td><td class="n">{b}</td></tr>)}</tbody></table></div>
     <p class="note">Les trois valeurs sont de l’ordre du gigaohm. La mesure L2 / L3, sensiblement plus basse, appelle une vérification complémentaire.</p>
+    <PhotoGrid names={["hta-l1l2", "hta-l1l3", "hta-l2l3"]} cols={3} />
   </section>
   <section>
     <h2>Transformateur triphasé 630 kVA</h2>
     <div class="tw"><table class="tbl"><thead><tr><th>Côté</th><th>Tension</th><th>T / L1</th><th>T / L2</th><th>T / L3</th></tr></thead><tbody>{transfo.map(([a, b, c, d, e]) => <tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody></table></div>
     <p class="note">Valeurs très élevées et homogènes entre les trois phases, au primaire comme au secondaire : aucun déséquilibre relevé.</p>
-    <PhotoGrid names={["hta-transfo-primaire", "hta-transfo-secondaire"]} />
+    <PhotoGrid names={["hta-transfo-primaire", "hta-primaire-l2", "hta-transfo-secondaire", "hta-secondaire-l3"]} />
   </section>
   <section class="res">
     <h2>Avis et recommandations</h2>
@@ -55,4 +57,5 @@ const transfo = [["Primaire (IN)", "5 000 V DC", "112 GΩ", "113 GΩ", "112 GΩ"
     </ul>
     <p class="note">Un essai d’isolement ne suffit pas à garantir le fonctionnement en charge : mesures des tensions et courants sur les trois phases, chutes de tension et thermographie des raccordements sont préconisées en complément.</p>
   </section>
+  <p><a class="go" href="/realisations/huiles-transformateurs/">Analyse des huiles des deux transformateurs</a> · <a class="go" href="/realisations/projet-tanger/">Tout le projet de Tanger</a></p>
 </CasePage>

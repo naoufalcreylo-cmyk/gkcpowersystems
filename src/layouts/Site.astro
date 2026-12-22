@@ -13,7 +13,7 @@ const { title, description, og = "salle-tgbt" } = Astro.props;
 const full = title.includes("GKC") ? title : `${title} | GKC Power Systems`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const card = await getImage({ src: illus(og).d, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 78 });
-const org = { "@context": "https://schema.org", "@type": "LocalBusiness", name: company.name, description: "Électricité, sûreté et fluides du bâtiment.", telephone: company.phones.map((p) => p.label), email: company.email, address: { "@type": "PostalAddress", streetAddress: company.street, addressLocality: company.city, addressCountry: "MA" } };
+const org = { "@context": "https://schema.org", "@type": "LocalBusiness", name: company.name, description: "Courant fort, courant faible et fluides du bâtiment.", telephone: company.phones.map((p) => p.label), email: company.email, address: { "@type": "PostalAddress", streetAddress: company.street, addressLocality: company.city, addressCountry: "MA" } };
 ---
 <!doctype html>
 <html lang="fr-MA">

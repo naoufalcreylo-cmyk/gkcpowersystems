@@ -1,0 +1,71 @@
+---
+import CasePage from "../../components/CasePage.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+// Source : rapport d'analyse des huiles de transformateurs, projet de grande envergure à Tanger (prélèvements du 21 novembre 2026).
+// Numéros de série et coordonnées du laboratoire volontairement omis.
+const plaques = [
+  ["Constructeur", "Energy Transfo (Casablanca)", "Merlin Gerin – Maroc Transfo, sous licence France Transfo"],
+  ["Année", "2018", "2003"],
+  ["Puissance", "630 kVA", "630 kVA"],
+  ["Couplage", "Dyn11", "Dyn11"],
+  ["Tensions primaires", "21 000 / 20 000 / 19 000 V", "21 000 / 20 000 / 19 000 V"],
+  ["Secondaire à vide", "400 V", "400 V"],
+  ["Courants primaire / secondaire", "18,19 A / 909,33 A", "18,19 A / 909,35 A"],
+  ["Tension de court-circuit", "4,3 %", "4 %"],
+  ["Tension d’isolement", "24 kV", "Non indiquée"],
+  ["Refroidissement", "ONAN", "ONAN"],
+  ["Masse totale / masse d’huile", "2 260 kg / 620 kg", "1 680 kg / 385 kg"],
+];
+const resultats = [
+  ["Rigidité diélectrique (moyenne de 6 essais)", "≥ 30 kV", "70,4 kV", "70,7 kV"],
+  ["Teneur en eau mesurée", "–", "10,2 mg/kg", "10,3 mg/kg"],
+  ["Teneur en eau corrigée", "≤ 25 mg/kg", "6,9 mg/kg", "6,9 mg/kg"],
+  ["Indice d’acidité", "≤ 0,3 mg KOH/g", "0,01 mg KOH/g", "0,01 mg KOH/g"],
+  ["État du fluide", "–", "Correct", "Correct"],
+  ["Prochain contrôle du fluide", "–", "12 mois", "12 mois"],
+];
+---
+<CasePage slug="huiles-transformateurs" description="Projet de grande envergure à Tanger : prélèvement et analyse en laboratoire de l’huile de deux transformateurs 630 kVA, résultats selon la CEI 60422, avis technique et recommandations." intro="L’huile d’un transformateur isole et refroidit. Son analyse dit si elle remplit encore ces deux rôles, avant de remettre le poste en service. Nous avons prélevé l’huile des deux transformateurs du poste interne et fait analyser les échantillons en laboratoire." facts={[["Projet", "Grande envergure, Tanger"], ["Prélèvements", "21 novembre 2026"], ["Ouvrage", "Poste de transformation interne"], ["Transformateurs", "2 × 630 kVA, triphasés, Dyn11"], ["Fluide", "Huile minérale, prélevée en bas de cuve à 30 °C"], ["Référentiel", "CEI 60422 et CEI 60599"]]} lead={{ name: "huile-transfo-1", ratio: "4 / 3" }} cta="Des transformateurs à contrôler avant une remise en service ?" besoin="diagnostic">
+  <section>
+    <h2>En chiffres</h2>
+    <div class="kpis"><div><b>2</b><span>transformateurs 630 kVA</span></div><div><b>70,7 kV</b><span>rigidité diélectrique, pour 30 kV minimum</span></div><div><b>6,9</b><span>mg/kg d’eau, pour 25 au maximum</span></div><div><b>0,01</b><span>mg KOH/g d’acidité, pour 0,3 au maximum</span></div></div>
+  </section>
+  <section>
+    <h2>Les deux transformateurs</h2>
+    <p>Données relevées sur les plaques signalétiques.</p>
+    <div class="tw"><table class="tbl"><thead><tr><th>Caractéristique</th><th>Transformateur 1</th><th>Transformateur 2</th></tr></thead><tbody>{plaques.map(([a, b, c]) => <tr><td class="n">{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div>
+    <PhotoGrid names={["huile-transfo-1", "huile-transfo-2", "huile-plaque-1", "huile-plaque-2"]} />
+  </section>
+  <section>
+    <h2>Prélèvement et analyses</h2>
+    <ol class="steps">
+      <li>Prélèvement d’huile diélectrique en bas de cuve, sur chaque transformateur.</li>
+      <li>Flacons adaptés et propres, un par appareil.</li>
+      <li>Étiquetage de chaque échantillon : marque, puissance, année, numéro de série, tension, date et client.</li>
+      <li>Analyses en laboratoire : rigidité diélectrique, teneur en eau, indice d’acidité.</li>
+      <li>Synthèse des résultats, avis technique et recommandations.</li>
+    </ol>
+    <PhotoGrid names={["huile-prelevement", "huile-ris"]} />
+  </section>
+  <section>
+    <h2>Résultats</h2>
+    <div class="tw"><table class="tbl"><thead><tr><th>Paramètre</th><th>Limite CEI 60422 (U &lt; 72,5 kV)</th><th>Transfo 1, 2018</th><th>Transfo 2, 2003</th></tr></thead><tbody>{resultats.map(([a, b, c, d]) => <tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody></table></div>
+    <p class="note">Les deux huiles sont très proches malgré quinze ans d’écart entre les appareils : rigidité diélectrique supérieure au double du minimum, eau et acidité très en dessous des maxima.</p>
+  </section>
+  <section>
+    <h2>Un point d’attention : le niveau d’huile du transformateur 2</h2>
+    <p>Le détecteur intégré de sécurité R.I.S. du transformateur 2 indique un niveau bas : le flotteur rouge est en partie basse, loin du repère MAX. Cela peut s’expliquer par l’absence de dilatation de l’huile, le transformateur étant hors tension depuis longtemps.</p>
+  </section>
+  <section class="res">
+    <h2>Avis et recommandations</h2>
+    <p>L’état du fluide des deux transformateurs est jugé correct par le laboratoire : l’huile remplit son rôle de caloporteur et d’isolant électrique.</p>
+    <ul class="rows">
+      <li><b>Suivi de l’huile</b><span>Contrôler à nouveau rigidité, teneur en eau et acidité dans 12 mois.</span></li>
+      <li><b>Niveau du transformateur 2</b><span>Le contrôler après remise sous tension, à température de service, et compléter avec une huile de même nature s’il reste bas. En cas de baisse persistante, rechercher une fuite (joints, bouchons, traversées).</span></li>
+      <li><b>Gaz dissous</b><span>Réaliser l’analyse des gaz dissous sur les deux appareils, en priorité le plus ancien : c’est elle qui renseigne sur l’état interne du transformateur.</span></li>
+      <li><b>Traçabilité</b><span>Conserver ces résultats comme point zéro dans le carnet d’entretien.</span></li>
+    </ul>
+    <p class="note">Ces analyses portent sur le fluide. Elles complètent le <a href="/realisations/isolement-hta/">contrôle d’isolement</a> du 7 novembre 2026 ; l’analyse des gaz dissous et des dérivés furaniques reste à faire.</p>
+  </section>
+  <p><a class="go" href="/realisations/projet-tanger/">Tout le projet de Tanger</a></p>
+</CasePage>

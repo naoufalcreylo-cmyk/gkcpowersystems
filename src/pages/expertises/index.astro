@@ -2,7 +2,7 @@
 import Site from "../../layouts/Site.astro"; import Illus from "../../components/Illus.astro"; import Breadcrumb from "../../components/Breadcrumb.astro"; import CtaBand from "../../components/CtaBand.astro"; import { expertises, allSubs } from "../../data/site"; import type { IllusKey } from "../../data/illus";
 const im: IllusKey[] = ["chemin-cables-2", "camera-jaune", "manometres-2"];
 ---
-<Site title="Expertises : courant fort, courant faible, fluides" description="Les trois métiers de GKC Power Systems et leurs sous-services : électricité, sûreté et réseaux, eau et air.">
+<Site title="Expertises : courant fort, courant faible, fluides" description="Les trois métiers de GKC Power Systems et leurs sous-services : électricité, sécurité électronique et réseaux, eau et air.">
   <section class="wrap top"><Breadcrumb items={[["Expertises"]]} /><h1>Trois métiers, un même bâtiment</h1><p class="lead sub">Une pompe dépend d’un tableau, une caméra d’un réseau, une alarme d’un secours. Choisissez une entrée ; nous relierons le reste.</p></section>
   <section class="pan" aria-label="Les trois métiers">{expertises.map((e, i) => <a href={`/expertises/${e.slug}/`}><Illus name={im[i]} frame={0.75} frameM={1.1} sizes="(max-width: 900px) 100vw, (max-width: 1700px) 600px, 40vw" /><span class="pan__t"><span class="mono mono--brass">{e.n}</span><b>{e.name}</b><span>{e.line}</span></span></a>)}</section>
   <section class="sec wrap idx">{expertises.map((e) => <div><h2>{e.name}</h2><ul class="lines">{allSubs(e).map((s) => <li><a href={`/expertises/${e.slug}/#${s.id}`}>{s.label}</a></li>)}</ul></div>)}</section>
