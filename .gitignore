@@ -13,3 +13,4 @@ src/assets/photos-private/
 src/data/private-details.ts
 _private/
 !.env.apercu
+wordpress/
