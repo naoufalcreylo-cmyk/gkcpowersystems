@@ -3,13 +3,12 @@ export const company = {
   name: "GKC Power Systems", city: "Casablanca", street: "88, rue Ouled Ziane", country: "Maroc",
   phones: [
     { label: "+212 665 19 61 41", href: "tel:+212665196141" },
-    { label: "+212 664 50 70 22", href: "tel:+212664507022" },
   ],
   // Adresse unique affichée et destinataire du formulaire.
   email: "contact@gkcsystems.ma",
   /** Interlocuteurs communiqués par le client (signature du courrier de présentation, déc. 2026). */
   people: [
-    { role: "Directeur général", name: "M. Said Eddahbi", phone: { label: "+212 664 50 70 22", href: "tel:+212664507022" } },
+    { role: "Directeur général", name: "M. Said Eddahbi", phone: { label: "+212 665 19 61 41", href: "tel:+212665196141" } },
     { role: "Assistante de direction, contact administratif", name: "Imane Elkabir", phone: { label: "+212 665 19 61 41", href: "tel:+212665196141" } },
   ],
   maps: "https://www.google.com/maps/search/?api=1&query=88%20Rue%20Ouled%20Ziane%2C%20Casablanca",
